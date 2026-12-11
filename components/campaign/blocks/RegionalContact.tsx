@@ -1,7 +1,8 @@
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import { offices, whatsappLink, type Office } from '@/data/company'
 import { campaignWhatsappText, type CampaignContext } from '../context'
 import { SectionShell } from './SectionShell'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 interface Props {
   id: string
@@ -51,7 +52,7 @@ export function RegionalContact({ id, tone, title, intro, office, whatsappText, 
                 data-cta="lp_whatsapp"
                 data-cta-location="section"
               >
-                <MessageCircle size={15} aria-hidden />
+                <WhatsAppIcon size={15} />
                 WhatsApp
               </a>
               <a href={`mailto:${o.email}`} className="btn-ghost !px-5 !py-2.5" data-cta="lp_email" data-cta-location="section">

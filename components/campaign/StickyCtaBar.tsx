@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { MessageCircle, Phone } from 'lucide-react'
+import { Phone } from 'lucide-react'
 import { FORM_ANCHOR } from './context'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 interface StickyCtaBarProps {
   formLabel: string
@@ -56,7 +57,7 @@ export function StickyCtaBar({ formLabel, hasForm, meetingsUrl, whatsappHref, te
           data-cta-location="sticky"
           tabIndex={hidden ? -1 : undefined}
         >
-          <MessageCircle size={20} aria-hidden />
+          <WhatsAppIcon size={20} color="currentColor" />
         </a>
         <a
           href={telHref}

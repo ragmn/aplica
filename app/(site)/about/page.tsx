@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Check, MessageCircle } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { JsonLd } from '@/components/common/JsonLd'
 import { ConversionBlock } from '@/components/sections/ConversionBlock'
 import { breadcrumbSchema } from '@/lib/schema'
 import { offices, markets, stats, credentials, primaryOffice, whatsappLink, type OfficeId } from '@/data/company'
 import { PRIMARY_CTA, SECONDARY_CTA_LABEL } from '@/data/navigation'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 export const metadata: Metadata = {
   title: 'About Us – Dynamics 365 Partner for the GCC and India',
@@ -97,7 +98,7 @@ export default function AboutPage() {
                 className="btn-ghost"
                 data-cta="about_hero_whatsapp"
               >
-                <MessageCircle size={15} aria-hidden />
+                <WhatsAppIcon size={15} />
                 {SECONDARY_CTA_LABEL}
               </a>
             </div>

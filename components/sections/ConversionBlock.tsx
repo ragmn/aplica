@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import { ArrowRight, MessageCircle } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { offices, whatsappLink, type OfficeId } from '@/data/company'
 import { PRIMARY_CTA, RESOURCES_HREF, RESPONSE_PROMISE, SECONDARY_CTA_LABEL } from '@/data/navigation'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 /**
  * End-of-page conversion block (marketing/content-strategy.md §3–4).
@@ -62,7 +63,7 @@ export function ConversionBlock({
             className="btn-ghost"
             data-cta={`${location}_final_whatsapp`}
           >
-            <MessageCircle size={15} aria-hidden />
+            <WhatsAppIcon size={15} />
             {SECONDARY_CTA_LABEL}
           </a>
         </div>

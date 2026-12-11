@@ -1,7 +1,8 @@
-import { ArrowRight, CheckCircle, MessageCircle } from 'lucide-react'
+import { ArrowRight, CheckCircle } from 'lucide-react'
 import { primaryOffice, stats, whatsappLink } from '@/data/company'
 import { PRIMARY_CTA, SECONDARY_CTA_LABEL } from '@/data/navigation'
 import { EcosystemGraphic } from './EcosystemGraphic'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 /**
  * Homepage hero (section 1 of 5). Server component, no animation library: the
@@ -60,7 +61,7 @@ export function HeroSection() {
                 className="btn-ghost"
                 data-cta="hero_whatsapp"
               >
-                <MessageCircle size={15} aria-hidden />
+                <WhatsAppIcon size={15} />
                 {SECONDARY_CTA_LABEL}
               </a>
             </div>

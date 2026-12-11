@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowRight, CalendarDays, CheckCircle2, MessageCircle } from 'lucide-react'
+import { ArrowRight, CalendarDays, CheckCircle2 } from 'lucide-react'
 import { offices, whatsappLink } from '@/data/company'
 import { BOOKING_IS_EXTERNAL, BOOKING_URL } from '@/lib/leads/client'
 import { ThankYouDynamic } from './ThankYouDynamic'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 const TYPES = ['contact', 'download', 'newsletter', 'campaign'] as const
 type ThankYouType = (typeof TYPES)[number]
@@ -123,7 +124,7 @@ export default async function ThankYouPage({ params }: PageProps) {
               data-cta-location="thank_you"
               className="group flex flex-col rounded-2xl border border-slate-200 p-6 transition-colors hover:border-cta"
             >
-              <MessageCircle size={22} className="text-cta" aria-hidden />
+              <WhatsAppIcon size={22} />
               <span className="mt-3 font-semibold text-slate-900">WhatsApp our GCC team</span>
               <span className="mt-1 text-sm text-slate-500">{offices.uae.whatsappDisplay}</span>
             </a>
@@ -135,7 +136,7 @@ export default async function ThankYouPage({ params }: PageProps) {
               data-cta-location="thank_you"
               className="group flex flex-col rounded-2xl border border-slate-200 p-6 transition-colors hover:border-cta"
             >
-              <MessageCircle size={22} className="text-cta" aria-hidden />
+              <WhatsAppIcon size={22} />
               <span className="mt-3 font-semibold text-slate-900">WhatsApp our India team</span>
               <span className="mt-1 text-sm text-slate-500">{offices.india.whatsappDisplay}</span>
             </a>

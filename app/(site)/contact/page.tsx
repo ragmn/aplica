@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
-import { Mail, Phone, Clock, MessageCircle, MapPin } from 'lucide-react'
+import { Mail, Phone, Clock, MapPin } from 'lucide-react'
 import { ContactForm } from '@/components/common/ContactForm'
 import { JsonLd } from '@/components/common/JsonLd'
 import { breadcrumbSchema, faqSchema, homepageFaqs, localBusinessSchema } from '@/lib/schema'
 import { offices, markets, whatsappLink, type OfficeId } from '@/data/company'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 export const metadata: Metadata = {
   title: 'Contact Us – Talk to a Dynamics 365 Consultant',
@@ -153,7 +154,7 @@ export default function ContactPage() {
                         data-cta={`contact_whatsapp_${o.id}`}
                         className="flex items-center gap-2 text-xs text-slate-600 hover:text-blue-600 transition-colors"
                       >
-                        <MessageCircle size={11} aria-hidden /> WhatsApp {o.whatsappDisplay}
+                        <WhatsAppIcon size={11} /> WhatsApp {o.whatsappDisplay}
                       </a>
                       <a
                         href={`mailto:${o.email}`}

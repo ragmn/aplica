@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Check, MessageCircle } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { coreServices, relatedServices, deliveryPrinciples } from '@/data/services'
 import { caseStudies } from '@/data/caseStudies'
 import { implementationSteps } from '@/data/content'
@@ -11,6 +11,7 @@ import { JsonLd } from '@/components/common/JsonLd'
 import { ServiceIcon } from '@/components/sections/ServiceIcon'
 import { ConversionBlock } from '@/components/sections/ConversionBlock'
 import { serviceSchema, faqSchema, breadcrumbSchema, homepageFaqs } from '@/lib/schema'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 export const metadata: Metadata = {
   title: 'Dynamics 365 Services – Business Central, F&O, CRM and Support',
@@ -88,7 +89,7 @@ export default function SolutionsPage() {
               className="btn-ghost"
               data-cta="solutions_hero_whatsapp"
             >
-              <MessageCircle size={15} aria-hidden />
+              <WhatsAppIcon size={15} />
               {SECONDARY_CTA_LABEL}
             </a>
           </div>

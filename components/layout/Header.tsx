@@ -5,11 +5,12 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, Menu, X, ArrowRight, MessageCircle } from 'lucide-react'
+import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { navigation, PRIMARY_CTA, SECONDARY_CTA_LABEL } from '@/data/navigation'
 import { NavItem } from '@/types'
 import { company, whatsappLink } from '@/data/company'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -82,7 +83,7 @@ export function Header() {
             data-cta="header_whatsapp"
             aria-label="Chat with us on WhatsApp"
           >
-            <MessageCircle size={15} aria-hidden />
+            <WhatsAppIcon size={15} />
             WhatsApp
           </a>
           <Link href={PRIMARY_CTA.href} className="btn-primary text-sm" data-cta="header_primary">
@@ -141,7 +142,7 @@ export function Header() {
                   style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12)' }}
                   data-cta="mobile_whatsapp"
                 >
-                  <MessageCircle size={15} aria-hidden />
+                  <WhatsAppIcon size={15} />
                   {SECONDARY_CTA_LABEL}
                 </a>
               </div>

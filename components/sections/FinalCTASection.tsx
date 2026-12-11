@@ -1,8 +1,9 @@
 import Link from 'next/link'
-import { ArrowRight, Mail, MessageCircle, Phone } from 'lucide-react'
+import { ArrowRight, Mail, Phone } from 'lucide-react'
 import { ContactForm } from '@/components/common/ContactForm'
 import { company, offices, whatsappLink } from '@/data/company'
 import { PRIMARY_CTA, RESOURCES_HREF, RESPONSE_PROMISE } from '@/data/navigation'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 /**
  * Homepage final CTA (section 5 of 5, id="contact"): contact form, direct lines
@@ -57,7 +58,7 @@ export function FinalCTASection({
                       className="inline-flex items-center gap-2 font-semibold text-slate-200 hover:text-white"
                       data-cta={`final_whatsapp_${office.id}`}
                     >
-                      <MessageCircle size={14} className="text-blue-400" aria-hidden />
+                      <WhatsAppIcon size={14} />
                       WhatsApp {office.whatsappDisplay}
                     </a>
                     <a

@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Mail, Phone, MessageCircle, BadgeCheck } from 'lucide-react'
+import { Mail, Phone, BadgeCheck } from 'lucide-react'
 import { footerLinks, PRIMARY_CTA, RESPONSE_PROMISE } from '@/data/navigation'
 import { company, offices, credentials, whatsappLink } from '@/data/company'
 import { NewsletterForm } from '@/components/common/NewsletterForm'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 // Only claims we can evidence. The Solutions Partner designation is shown only
 // once verified in Partner Center (data/company.ts credentials).
@@ -73,7 +74,7 @@ export function Footer() {
                 data-cta="footer_whatsapp_icon"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-400 transition-colors hover:border-slate-300 hover:text-slate-700"
               >
-                <MessageCircle size={15} aria-hidden />
+                <WhatsAppIcon size={15} />
               </a>
               <a
                 href={`mailto:${company.primaryEmail}`}
@@ -174,7 +175,7 @@ export function Footer() {
                     data-cta={`footer_whatsapp_${o.id}`}
                     className="flex items-center gap-2 text-sm text-slate-500 transition-colors hover:text-slate-900"
                   >
-                    <MessageCircle size={13} aria-hidden />
+                    <WhatsAppIcon size={13} />
                     WhatsApp {o.whatsappDisplay}
                   </a>
                 </div>

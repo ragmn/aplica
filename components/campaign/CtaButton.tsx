@@ -2,6 +2,7 @@ import type { Office } from '@/data/company'
 import type { CmsCta } from '@/lib/cms/types'
 import { cn } from '@/lib/utils'
 import { resolveCta, type CampaignContext } from './context'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 interface CtaButtonProps {
   cta: CmsCta
@@ -28,6 +29,7 @@ export function CtaButton({ cta, ctx, location, variant = 'primary', office, cla
       data-cta-location={location}
       {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
+      {cta.action === 'whatsapp' && <WhatsAppIcon size={16} color={variant === 'primary' ? 'currentColor' : undefined} />}
       {cta.label}
     </a>
   )

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Script from 'next/script'
-import { ArrowRight, Layers, Building2, BookOpen, Briefcase, MessageCircle, Phone, Mail } from 'lucide-react'
+import { ArrowRight, Layers, Building2, BookOpen, Briefcase, Phone, Mail } from 'lucide-react'
 import { company, primaryOffice, whatsappLink } from '@/data/company'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 
 export const metadata: Metadata = {
   title: 'Page not found',
@@ -112,7 +113,7 @@ export default function NotFound() {
                 className="btn-ghost"
                 data-cta="404_whatsapp"
               >
-                <MessageCircle size={16} aria-hidden="true" />
+                <WhatsAppIcon size={16} />
                 WhatsApp us
               </a>
             </div>
