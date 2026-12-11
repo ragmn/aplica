@@ -1,4 +1,4 @@
-import { Testimonial } from '@/types'
+import type { ClientCountry, Testimonial } from '@/types'
 import { cn } from '@/lib/utils'
 
 interface TestimonialCardProps {
@@ -6,10 +6,13 @@ interface TestimonialCardProps {
   className?: string
 }
 
-const countryFlag: Record<string, string> = {
-  UK: '🇬🇧',
-  US: '🇺🇸',
+const countryFlag: Record<ClientCountry, string> = {
   UAE: '🇦🇪',
+  KSA: '🇸🇦',
+  Qatar: '🇶🇦',
+  Oman: '🇴🇲',
+  Kuwait: '🇰🇼',
+  Bahrain: '🇧🇭',
   India: '🇮🇳',
 }
 
@@ -34,6 +37,10 @@ export function TestimonialCard({ testimonial, className }: TestimonialCardProps
             <img
               src={testimonial.avatarSrc}
               alt={testimonial.author}
+              width={64}
+              height={64}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>
@@ -68,7 +75,7 @@ export function TestimonialCard({ testimonial, className }: TestimonialCardProps
           className="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs text-slate-400"
           style={{ backgroundColor: 'rgba(255,255,255,0.05)' }}
         >
-          <span>{countryFlag[testimonial.country]}</span>
+          <span aria-hidden>{countryFlag[testimonial.country]}</span>
           <span className="font-medium">{testimonial.country}</span>
         </div>
       </figcaption>

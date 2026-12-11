@@ -1,0 +1,211 @@
+Campaign,Ad Group,Keyword,Criterion Type,Max CPC,Final URL,Status
+Brand – All [all_brand],Brand – Aplica,aplica technologies,Exact,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplicatech,Exact,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplica tech,Exact,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplica technologies,Phrase,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplicatech,Phrase,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplica dynamics 365,Phrase,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplica business central,Phrase,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplica erp,Phrase,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplica technologies dubai,Phrase,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplica technologies bangalore,Phrase,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplica technologies bengaluru,Phrase,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplica dubai,Exact,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplica bangalore,Exact,,,Enabled
+Brand – All [all_brand],Brand – Aplica,aplica bengaluru,Exact,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,business central partner uae,Exact,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,business central partner dubai,Exact,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,business central partner uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,business central partner dubai,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,dynamics 365 business central dubai,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,dynamics 365 business central uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,business central implementation uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,business central consultant dubai,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,microsoft business central uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,business central abu dhabi,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,business central sharjah,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,business central implementation partner,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,business central partner,Exact,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 partner – UAE generic,dynamics 365 partner uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 partner – UAE generic,dynamics 365 partner dubai,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 partner – UAE generic,microsoft dynamics partner dubai,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 partner – UAE generic,microsoft dynamics partner uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 partner – UAE generic,dynamics 365 implementation partner,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 partner – UAE generic,microsoft erp partner uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 partner – UAE generic,dynamics 365 consultants dubai,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 partner – UAE generic,microsoft dynamics 365 partner,Exact,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 partner – UAE generic,dynamics 365 partner uae,Exact,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central pricing – UAE,business central pricing uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central pricing – UAE,business central price uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central pricing – UAE,business central license cost,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central pricing – UAE,dynamics 365 business central pricing,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central pricing – UAE,business central cost uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Business Central pricing – UAE,business central licence price,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Finance & Operations partner – UAE,dynamics 365 finance and operations partner,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Finance & Operations partner – UAE,d365 f&o implementation,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Finance & Operations partner – UAE,dynamics 365 finance implementation uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Finance & Operations partner – UAE,dynamics 365 supply chain partner,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Finance & Operations partner – UAE,d365 finance and operations dubai,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Finance & Operations partner – UAE,dynamics 365 finance partner uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 CRM partner – UAE,dynamics crm partner dubai,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 CRM partner – UAE,dynamics 365 sales implementation,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 CRM partner – UAE,dynamics 365 customer service partner,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 CRM partner – UAE,dynamics 365 crm consultant uae,Phrase,,,Enabled
+UAE – High intent [ae_bc_partner],Dynamics 365 CRM partner – UAE,dynamics 365 crm partner uae,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,uae e-invoicing erp,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,uae e invoicing erp,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,uae e-invoicing integration,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,peppol uae erp integration,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,pint ae e-invoicing,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,uae e-invoicing asp integration,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,uae e-invoicing readiness,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,e-invoicing uae 2027,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,uae e-invoicing deadline,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,uae e-invoicing july 2027,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,e invoicing software uae,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,uae e-invoicing erp,Exact,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,uae e-invoicing integration,Exact,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],E-invoicing for Dynamics 365 / NAV,business central e-invoicing uae,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],E-invoicing for Dynamics 365 / NAV,dynamics 365 e-invoicing uae,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],E-invoicing for Dynamics 365 / NAV,d365 finance e-invoicing uae,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],E-invoicing for Dynamics 365 / NAV,dynamics nav e-invoicing uae,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],E-invoicing for Dynamics 365 / NAV,erp e-invoicing compliance uae,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],E-invoicing for Dynamics 365 / NAV,business central peppol uae,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Rescue – AED 50M+ go-live,uae e-invoicing january 2027,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Rescue – AED 50M+ go-live,e-invoicing go-live uae,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Rescue – AED 50M+ go-live,uae e-invoicing asp onboarding,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Rescue – AED 50M+ go-live,e-invoicing hypercare uae,Phrase,,,Enabled
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Rescue – AED 50M+ go-live,uae e-invoicing 1 january 2027,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Dynamics 365 partner – KSA,dynamics 365 partner saudi arabia,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Dynamics 365 partner – KSA,dynamics 365 partner riyadh,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Dynamics 365 partner – KSA,microsoft dynamics partner saudi,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Dynamics 365 partner – KSA,dynamics 365 consultants riyadh,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Dynamics 365 partner – KSA,dynamics 365 partner jeddah,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Dynamics 365 partner – KSA,dynamics 365 implementation saudi arabia,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Dynamics 365 partner – KSA,microsoft erp partner ksa,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Dynamics 365 partner – KSA,dynamics 365 partner ksa,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Dynamics 365 partner – KSA,dynamics 365 partner saudi arabia,Exact,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Business Central partner – KSA,business central partner saudi arabia,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Business Central partner – KSA,business central partner riyadh,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Business Central partner – KSA,business central consultant saudi,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Business Central partner – KSA,business central ksa,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Business Central partner – KSA,dynamics 365 business central saudi arabia,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Business Central partner – KSA,business central jeddah,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Business Central partner – KSA,business central dammam,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Finance & Operations partner – KSA,d365 f&o saudi arabia,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Finance & Operations partner – KSA,dynamics 365 finance and operations saudi,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Finance & Operations partner – KSA,dynamics 365 finance riyadh,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Finance & Operations partner – KSA,dynamics 365 supply chain saudi arabia,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],Finance & Operations partner – KSA,d365 finance and operations partner ksa,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],ZATCA-ready ERP upgrade – KSA,zatca e-invoicing business central,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],ZATCA-ready ERP upgrade – KSA,zatca integration dynamics 365,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],ZATCA-ready ERP upgrade – KSA,zatca phase 2 erp integration,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],ZATCA-ready ERP upgrade – KSA,fatoora integration dynamics,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],ZATCA-ready ERP upgrade – KSA,zatca dynamics nav,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],ZATCA-ready ERP upgrade – KSA,zatca dynamics ax,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],ZATCA-ready ERP upgrade – KSA,zatca compliant erp,Phrase,,,Enabled
+KSA – High intent (EN) [sa_d365_partner],ZATCA-ready ERP upgrade – KSA,zatca integration erp,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Qatar,dynamics 365 partner qatar,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Qatar,business central partner qatar,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Qatar,dynamics 365 doha,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Qatar,microsoft dynamics partner qatar,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Qatar,business central doha,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Qatar,dynamics 365 implementation qatar,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Oman,dynamics 365 partner oman,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Oman,business central partner oman,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Oman,dynamics 365 muscat,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Oman,microsoft dynamics partner oman,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Oman,business central muscat,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Oman,dynamics 365 implementation oman,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Oman,oman e-invoicing erp,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Oman,fawtara erp integration,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Oman,oman fawtara dynamics 365,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Kuwait,dynamics 365 partner kuwait,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Kuwait,business central partner kuwait,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Kuwait,dynamics 365 kuwait,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Kuwait,microsoft dynamics partner kuwait,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Kuwait,business central kuwait,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Kuwait,dynamics 365 implementation kuwait,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Bahrain,dynamics 365 partner bahrain,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Bahrain,business central partner bahrain,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Bahrain,dynamics 365 manama,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Bahrain,microsoft dynamics partner bahrain,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Bahrain,business central manama,Phrase,,,Enabled
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Bahrain,dynamics 365 implementation bahrain,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – India,business central partner india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – India,business central implementation india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – India,dynamics 365 business central india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – India,microsoft business central partner india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – India,business central consultant india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – India,business central partner india,Exact,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,business central partner bangalore,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,business central bengaluru,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,business central bangalore,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,business central partner mumbai,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,business central pune,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,business central partner delhi,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,business central gurgaon,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,business central hyderabad,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,business central chennai,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,business central ahmedabad,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,dynamics 365 partner bangalore,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,dynamics 365 partner mumbai,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Dynamics 365 partner – India generic,dynamics 365 partner india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Dynamics 365 partner – India generic,microsoft dynamics partner india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Dynamics 365 partner – India generic,dynamics 365 implementation partner india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Dynamics 365 partner – India generic,microsoft erp partner india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Dynamics 365 partner – India generic,dynamics 365 consultants bangalore,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Dynamics 365 partner – India generic,dynamics 365 consultants india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central pricing – India,business central price india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central pricing – India,business central pricing india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central pricing – India,business central license cost india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Business Central pricing – India,dynamics 365 business central cost india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Finance & Operations – India,dynamics 365 finance and operations partner india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Finance & Operations – India,d365 f&o implementation india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Finance & Operations – India,dynamics 365 finance india,Phrase,,,Enabled
+India – High intent (metros) [in_bc_partner],Finance & Operations – India,dynamics 365 supply chain india,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Tally to ERP,tally to erp,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Tally to ERP,tally to business central,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Tally to ERP,migrate from tally to erp,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Tally to ERP,tally to dynamics 365,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Tally to ERP,tally data migration to erp,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Tally to ERP,erp after tally,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Tally to ERP,tally to erp migration,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Tally to ERP,tally to business central,Exact,,,Enabled
+India – Tally upgrade [in_tally_bc],Outgrown Tally,tally alternative for large business,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Outgrown Tally,tally alternative erp,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Outgrown Tally,replace tally with erp,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Outgrown Tally,erp for growing business india,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Outgrown Tally,zoho books alternative erp,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],Outgrown Tally,busy accounting to erp,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],GST e-invoicing ERP,gst e-invoicing erp,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],GST e-invoicing ERP,e invoice erp integration india,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],GST e-invoicing ERP,gst e-invoicing business central,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],GST e-invoicing ERP,erp with gst e-invoicing,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],GST e-invoicing ERP,irp integration erp,Phrase,,,Enabled
+India – Tally upgrade [in_tally_bc],GST e-invoicing ERP,e-invoicing erp india,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],NAV to Business Central,nav to business central upgrade,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],NAV to Business Central,navision to business central,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],NAV to Business Central,navision upgrade,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],NAV to Business Central,dynamics nav upgrade,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],NAV to Business Central,nav 2018 end of support,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],NAV to Business Central,nav 2018 upgrade,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],NAV to Business Central,dynamics nav to business central migration,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],NAV to Business Central,nav to bc migration,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],NAV to Business Central,nav to business central,Exact,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],NAV to Business Central,nav to bc,Exact,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],GP to Business Central,dynamics gp to business central,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],GP to Business Central,gp to business central migration,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],GP to Business Central,gp end of support,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],GP to Business Central,dynamics gp end of life,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],GP to Business Central,great plains to business central,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],GP to Business Central,dynamics gp replacement,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],GP to Business Central,dynamics gp migration,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],AX to Finance & Operations,dynamics ax to d365 migration,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],AX to Finance & Operations,ax 2012 upgrade,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],AX to Finance & Operations,ax 2012 to d365 finance and operations,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],AX to Finance & Operations,ax 2012 end of support,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],AX to Finance & Operations,dynamics ax upgrade,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],AX to Finance & Operations,ax to d365 f&o migration,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],AX to Finance & Operations,dynamics ax 2012 r3 upgrade,Phrase,,,Enabled
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],AX to Finance & Operations,ax 2012 upgrade,Exact,,,Enabled

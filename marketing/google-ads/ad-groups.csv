@@ -1,0 +1,29 @@
+Campaign,Ad Group,Ad Group Type,Max CPC,Ad Group Status,Final URL suffix,Comment (not imported)
+Brand – All [all_brand],Brand – Aplica,Standard,1.50,Enabled,,
+UAE – High intent [ae_bc_partner],Business Central partner – UAE,Standard,6.00,Enabled,,
+UAE – High intent [ae_bc_partner],Dynamics 365 partner – UAE generic,Standard,6.00,Enabled,,
+UAE – High intent [ae_bc_partner],Business Central pricing – UAE,Standard,6.00,Enabled,,
+UAE – High intent [ae_bc_partner],Finance & Operations partner – UAE,Standard,6.00,Paused,,Enable when /solutions/dynamics-365-finance-operations returns 200
+UAE – High intent [ae_bc_partner],Dynamics 365 CRM partner – UAE,Standard,6.00,Paused,,Enable when /solutions/dynamics-365-crm returns 200
+UAE – E-invoicing 2027 [ae_einvoicing_2027],UAE e-invoicing ERP,Standard,5.00,Enabled,,
+UAE – E-invoicing 2027 [ae_einvoicing_2027],E-invoicing for Dynamics 365 / NAV,Standard,5.00,Enabled,,
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Rescue – AED 50M+ go-live,Standard,5.00,Paused,,Time-bound: enable only if the LP has an AED 50M+ rescue variant; set end date 31 Mar 2027
+KSA – High intent (EN) [sa_d365_partner],Dynamics 365 partner – KSA,Standard,4.00,Enabled,,
+KSA – High intent (EN) [sa_d365_partner],Business Central partner – KSA,Standard,4.00,Enabled,,
+KSA – High intent (EN) [sa_d365_partner],Finance & Operations partner – KSA,Standard,4.00,Enabled,,
+KSA – High intent (EN) [sa_d365_partner],ZATCA-ready ERP upgrade – KSA,Standard,4.00,Enabled,,Repoint to /solutions/zatca-vat-e-invoicing when that page is live
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Qatar,Standard,5.00,Enabled,,
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Oman,Standard,5.00,Enabled,,
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Kuwait,Standard,5.00,Enabled,,
+GCC Other – High intent [gcc_d365_partner],Dynamics 365 partner – Bahrain,Standard,5.00,Enabled,,
+India – High intent (metros) [in_bc_partner],Business Central partner – India,Standard,2.50,Enabled,,
+India – High intent (metros) [in_bc_partner],Business Central partner – metros,Standard,2.50,Enabled,,
+India – High intent (metros) [in_bc_partner],Dynamics 365 partner – India generic,Standard,2.50,Enabled,,
+India – High intent (metros) [in_bc_partner],Business Central pricing – India,Standard,2.50,Enabled,,
+India – High intent (metros) [in_bc_partner],Finance & Operations – India,Standard,2.50,Paused,,Enable when /solutions/dynamics-365-finance-operations returns 200
+India – Tally upgrade [in_tally_bc],Tally to ERP,Standard,2.00,Enabled,,
+India – Tally upgrade [in_tally_bc],Outgrown Tally,Standard,2.00,Enabled,,
+India – Tally upgrade [in_tally_bc],GST e-invoicing ERP,Standard,2.00,Enabled,,
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],NAV to Business Central,Standard,6.00,Enabled,,
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],GP to Business Central,Standard,6.00,Enabled,,
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],AX to Finance & Operations,Standard,6.00,Enabled,utm_source=google&utm_medium=cpc&utm_campaign=gcc_ax_fo_upgrade&utm_term={keyword}&utm_content={creative},

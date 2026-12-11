@@ -5,11 +5,11 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react'
+import { ChevronDown, Menu, X, ArrowRight, MessageCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { navigation } from '@/data/navigation'
+import { navigation, PRIMARY_CTA, SECONDARY_CTA_LABEL } from '@/data/navigation'
 import { NavItem } from '@/types'
-
+import { company, whatsappLink } from '@/data/company'
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -26,10 +26,13 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [handleScroll])
 
-  useEffect(() => {
+  // Close menus on navigation: adjust state during render instead of in an effect.
+  const [lastPathname, setLastPathname] = useState(pathname)
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname)
     setMobileOpen(false)
     setActiveDropdown(null)
-  }, [pathname])
+  }
 
   return (
     <header
@@ -49,7 +52,7 @@ export function Header() {
         <Link href="/" className="group flex shrink-0 items-center" aria-label="Aplica homepage">
           <Image
             src="/logo.png"
-            alt="Aplica Technology"
+            alt={company.brand}
             width={1486}
             height={567}
             style={{ height: '2rem', width: 'auto' }}
@@ -69,21 +72,21 @@ export function Header() {
           ))}
         </ul>
 
-        {/* Desktop CTA */}
-        <div className="hidden items-center gap-3 lg:flex">
-          <Link
-            href="/contact"
-            className="text-sm font-semibold text-white/70 transition-colors hover:text-white"
+        {/* Desktop CTAs: WhatsApp (secondary) + one primary button */}
+        <div className="hidden items-center gap-4 lg:flex">
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-sm font-semibold text-white/70 transition-colors hover:text-white"
+            data-cta="header_whatsapp"
+            aria-label="Chat with us on WhatsApp"
           >
-            Contact
-          </Link>
-          <Link
-            href="/contact#book"
-            className="btn-primary text-sm"
-            data-cta="header-book-call"
-            aria-label="Book a free discovery call"
-          >
-            Book a Free Call
+            <MessageCircle size={15} aria-hidden />
+            WhatsApp
+          </a>
+          <Link href={PRIMARY_CTA.href} className="btn-primary text-sm" data-cta="header_primary">
+            {PRIMARY_CTA.label}
           </Link>
         </div>
 
@@ -127,20 +130,20 @@ export function Header() {
                 ))}
               </ul>
               <div className="mt-5 flex flex-col gap-3 pt-5" style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.07)' }}>
-                <Link
-                  href="/contact"
-                  className="rounded-xl px-4 py-3 text-center text-sm font-semibold text-white/70 hover:text-white"
+                <Link href={PRIMARY_CTA.href} className="btn-primary text-center text-sm" data-cta="mobile_primary">
+                  {PRIMARY_CTA.label}
+                </Link>
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-center text-sm font-semibold text-white/70 hover:text-white"
                   style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12)' }}
+                  data-cta="mobile_whatsapp"
                 >
-                  Talk to Our Team
-                </Link>
-                <Link
-                  href="/contact#book"
-                  className="btn-primary text-center text-sm"
-                  data-cta="mobile-book-call"
-                >
-                  Book a Free Discovery Call
-                </Link>
+                  <MessageCircle size={15} aria-hidden />
+                  {SECONDARY_CTA_LABEL}
+                </a>
               </div>
             </div>
           </motion.div>
@@ -232,7 +235,7 @@ function NavLink({
                 <div className="grid grid-cols-2">
                   {item.children.map((child) => (
                     <Link
-                      key={child.href}
+                      key={child.href + child.label}
                       href={child.href}
                       onClick={() => setActiveDropdown(null)}
                       className="group flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors hover:bg-slate-50"
@@ -250,12 +253,12 @@ function NavLink({
                 </div>
                 <div className="mt-1 border-t border-slate-100 px-3 pt-3 pb-2">
                   <Link
-                    href="/contact#book"
+                    href={PRIMARY_CTA.href}
                     onClick={() => setActiveDropdown(null)}
                     className="flex items-center gap-2 text-xs font-semibold text-cta hover:underline"
-                    data-cta="nav-book-call"
+                    data-cta="nav_primary"
                   >
-                    Book a free discovery call
+                    {PRIMARY_CTA.label}
                     <ArrowRight size={11} />
                   </Link>
                 </div>
@@ -264,7 +267,7 @@ function NavLink({
               <div className="p-2">
                 {item.children.map((child) => (
                   <Link
-                    key={child.href}
+                    key={child.href + child.label}
                     href={child.href}
                     onClick={() => setActiveDropdown(null)}
                     className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
@@ -309,7 +312,7 @@ function MobileAccordion({ item }: { item: NavItem }) {
             role="list"
           >
             {item.children?.map((child) => (
-              <li key={child.href}>
+              <li key={child.href + child.label}>
                 <Link
                   href={child.href}
                   className="block rounded-lg px-4 py-2.5 text-sm font-medium text-white/60 hover:bg-white/5 hover:text-white"

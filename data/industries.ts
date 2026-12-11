@@ -3,7 +3,7 @@ import { Industry } from '@/types'
 export const industries: Industry[] = [
   {
     id: 'construction',
-    title: 'Construction & Real Estate',
+    title: 'Construction & Contracting',
     subtitle: 'Built for project-driven businesses',
     description:
       'Manage BOQ creation, subcontractor payments, project cost tracking, and compliance with our E-Construct 365 accelerator — built on D365 Finance & Operations.',
@@ -12,7 +12,7 @@ export const industries: Industry[] = [
     challenges: [
       'Manual BOQ and subcontractor tracking in spreadsheets',
       'Cost overruns due to poor project visibility',
-      'Complex multi-site payroll and compliance',
+      'Complex multi-site payroll, WPS and end-of-service gratuity calculations',
     ],
     solutions: [
       'E-Construct 365: industry-specific project module',
@@ -23,7 +23,7 @@ export const industries: Industry[] = [
   },
   {
     id: 'distribution',
-    title: 'Trade & Distribution',
+    title: 'Trading & Distribution',
     subtitle: 'Inventory precision at scale',
     description:
       'Gain real-time stock visibility across warehouses, automate replenishment, and shrink order cycle times with D365 Supply Chain Management.',
@@ -43,7 +43,7 @@ export const industries: Industry[] = [
   },
   {
     id: 'real-estate',
-    title: 'Property Management',
+    title: 'Real Estate & Property',
     subtitle: 'Lease-to-cash, automated',
     description:
       'Manage residential and commercial portfolios with E-Property 365 — covering lease management, utility charge invoicing, and occupancy reporting.',
@@ -75,6 +75,7 @@ export const industries: Industry[] = [
       'No unified customer view across channels',
     ],
     solutions: [
+      // OWNER-CONFIRM: 'E-Comm 365' is a current Aplica product name.
       'E-Comm 365: Shopify/WooCommerce connector',
       'Automated order routing and fulfilment',
       'Unified customer 360 with purchase history',
@@ -86,7 +87,7 @@ export const industries: Industry[] = [
     title: 'Financial Services',
     subtitle: 'Compliance-first architecture',
     description:
-      'Deploy D365 Finance with UK MTD, GDPR, FCA, and EU regulatory-compliant configurations — multi-entity and IFRS reporting structures.',
+      'Deploy Dynamics 365 Finance with controls and reporting for regulated businesses in the GCC and India: audit trails, multi-entity IFRS reporting, VAT and GST e-invoicing, and data-protection-aware configurations.',
     icon: 'Shield',
     image: '/images/industries/financial-services.jpg',
     challenges: [
@@ -95,7 +96,7 @@ export const industries: Industry[] = [
       'Currency consolidation errors in multi-entity reports',
     ],
     solutions: [
-      'Pre-configured UK MTD, EU VAT, and IFRS reporting',
+      'UAE VAT and e-invoicing, KSA ZATCA Phase 2 and India GST e-invoicing configurations',
       'Automated audit trail and document management',
       'Multi-currency, multi-entity consolidation',
     ],

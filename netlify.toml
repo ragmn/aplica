@@ -1,0 +1,400 @@
+# =============================================================================
+# Netlify configuration for aplicatech.com (Next.js 16, App Router)
+#
+# Netlify detects Next.js and deploys it with its OpenNext adapter automatically
+# (no plugin entry needed; pinning @netlify/plugin-nextjs is not recommended).
+# Pages are generated at build time. A Contentful publish calls a Netlify build
+# hook, which rebuilds and redeploys the site (see DEPLOYMENT.md).
+#
+# Only /api/lead, /api/download/[token] and /api/draft* run as functions at
+# request time. There is no proxy.ts/middleware, so no edge function runs on
+# every request.
+#
+# Headers and redirects in this file apply to every deploy context (production,
+# deploy previews, branch deploys). Netlify rules run BEFORE the Next.js
+# redirects in next.config.ts.
+# =============================================================================
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[functions]
+  # Belt and braces: Next's output file tracing already adds these to the server
+  # bundle (outputFileTracingIncludes in next.config.ts). The adapter also copies
+  # files matched here into the Next.js server handler.
+  #   private/downloads -> gated lead magnets served by /api/download/[token]
+  #   content/insights  -> MDX read with fs for any insight not prerendered
+  included_files = ["private/downloads/**", "content/insights/**"]
+
+# --- Headers -----------------------------------------------------------------
+# These apply to files Netlify serves straight from its CDN (public/ files).
+# Page and API headers (security headers, X-Frame-Options, thank-you noindex)
+# are set in next.config.ts headers().
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/gone.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "public, max-age=3600"
+
+# --- Legacy WordPress URLs ---------------------------------------------------
+# 301/308/307 redirects for old pages live in next.config.ts (lib/redirects.json).
+# The block below is GENERATED from lib/redirects.json (`gone`, `stripQuery`).
+# Do not edit it by hand. Run: node scripts/netlify/sync-netlify-redirects.mjs
+#
+# BEGIN GENERATED LEGACY RULES
+# Source: lib/redirects.json. Regenerate with: node scripts/netlify/sync-netlify-redirects.mjs
+
+# 410 Gone (54 rules)
+
+[[redirects]]
+  from = "/spain"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/spain/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/egypt"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/egypt/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/logo"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/logo/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/tag"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/tag/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/author"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/author/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/our-team"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/our-team/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/our-works"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/our-works/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/faq"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/faq/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/pricing-tables"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/pricing-tables/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/wp-content"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/wp-content/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/wp-includes"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/wp-includes/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/wp-admin"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/wp-admin/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/wp-json"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/wp-json/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/feed"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/feed/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/comments/feed"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/comments/feed/*"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/wp-login.php"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/xmlrpc.php"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/post-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/page-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/our-team-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/our-works-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/testimonials-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/faq-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/pricing-tables-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/cst_testimonial-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/logocarousel-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/spucpt-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/category-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/post_tag-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/our-team-category-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/our-works-category-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/testimonials-category-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/faq-category-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/pricing-tables-category-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/cst_testimonial_cat-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/author-sitemap.xml"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/:a/feed"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/:a/:b/feed"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/:a/:b/:c/feed"
+  to = "/gone.html"
+  status = 410
+  force = true
+
+# ?action=login|register -> same path without the parameter
+
+[[redirects]]
+  from = "/*"
+  to = "/:splat"
+  status = 301
+  force = true
+  query = {action = "login"}
+
+[[redirects]]
+  from = "/*"
+  to = "/:splat"
+  status = 301
+  force = true
+  query = {action = "register"}
+
+# END GENERATED LEGACY RULES

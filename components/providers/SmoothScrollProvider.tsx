@@ -1,64 +1,46 @@
 'use client'
 
 import { useEffect } from 'react'
-import type LenisType from 'lenis'
 
-// Holds the live instance so other modules can call getLenis()
-let lenisInstance: LenisType | null = null
+/**
+ * Lightweight replacement for the old Lenis + GSAP smooth scroller.
+ *
+ * Native scrolling is kept everywhere (better INP, accessibility and touch
+ * behaviour). The only enhancement is smooth scrolling for same-page anchor
+ * links such as "#contact", skipped when the visitor prefers reduced motion.
+ * `scroll-padding-top` in globals.css keeps targets clear of the sticky header.
+ */
 
-export function getLenis() {
-  return lenisInstance
+/** Kept for backwards compatibility; Lenis is no longer used. */
+export function getLenis(): null {
+  return null
 }
 
-export function SmoothScrollProvider({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    const cleanups: Array<() => void> = []
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-    // Dynamic imports: gsap + lenis are NOT in the initial JS bundle.
-    // They are code-split into async chunks loaded after the page is interactive.
-    Promise.all([
-      import('lenis'),
-      import('gsap'),
-      import('gsap/ScrollTrigger'),
-    ]).then(([{ default: Lenis }, { gsap }, { ScrollTrigger }]) => {
-      gsap.registerPlugin(ScrollTrigger)
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
 
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        orientation: 'vertical',
-        smoothWheel: true,
-      })
+      const anchor = (event.target as Element | null)?.closest?.('a[href^="#"]')
+      if (!(anchor instanceof HTMLAnchorElement)) return
 
-      lenisInstance = lenis
+      const id = decodeURIComponent(anchor.getAttribute('href')?.slice(1) ?? '')
+      if (!id) return
+      const target = document.getElementById(id)
+      if (!target) return
 
-      const tlUpdate = (time: number) => {
-        lenis.raf(time * 1000)
+      event.preventDefault()
+      target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' })
+      if (window.location.hash !== `#${id}`) {
+        window.history.pushState(window.history.state, '', `#${id}`)
       }
-      gsap.ticker.add(tlUpdate)
-      gsap.ticker.lagSmoothing(0)
-
-      lenis.on('scroll', ScrollTrigger.update)
-
-      const onLoad = () => ScrollTrigger.refresh()
-      window.addEventListener('load', onLoad)
-
-      cleanups.push(() => {
-        gsap.ticker.remove(tlUpdate)
-        lenis.off('scroll', ScrollTrigger.update)
-        lenis.destroy()
-        lenisInstance = null
-        window.removeEventListener('load', onLoad)
-      })
-    })
-
-    return () => {
-      cleanups.forEach((fn) => fn())
     }
+
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
   }, [])
 
   return <>{children}</>

@@ -1,26 +1,24 @@
-'use client'
-
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { CaseStudy } from '@/types'
 
 interface CaseStudyCardProps {
   caseStudy: CaseStudy
+  /** Kept for API compatibility (was used for staggered animation). */
   index?: number
 }
 
-export function CaseStudyCard({ caseStudy, index = 0 }: CaseStudyCardProps) {
+/**
+ * Server-compatible case study card (no animation library, no client JS).
+ * Content is visible on first paint.
+ */
+export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
   // Lead with the strongest metric
   const lead = caseStudy.metrics[0]
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: index * 0.12 }}
+    <article
       className="group flex flex-col overflow-hidden"
       style={{
         backgroundColor: '#ffffff',
@@ -32,7 +30,7 @@ export function CaseStudyCard({ caseStudy, index = 0 }: CaseStudyCardProps) {
       <div className="relative h-52 overflow-hidden" style={{ borderRadius: '3rem 3rem 0 0' }}>
         <Image
           src={caseStudy.image}
-          alt={caseStudy.client}
+          alt={`${caseStudy.client}: ${caseStudy.industry} Dynamics 365 project`}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -71,25 +69,27 @@ export function CaseStudyCard({ caseStudy, index = 0 }: CaseStudyCardProps) {
         </h3>
 
         {/* Lead metric — BIG editorial number */}
-        <div
-          className="mb-5 rounded-2xl p-5"
-          style={{ backgroundColor: '#f8fafc' }}
-        >
-          <p
-            className="font-display font-extrabold leading-none"
-            style={{
-              fontSize: '3rem',
-              letterSpacing: '-0.03em',
-              backgroundImage: 'linear-gradient(135deg, #3b82f6 0%, #006CF7 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
+        {lead && (
+          <div
+            className="mb-5 rounded-2xl p-5"
+            style={{ backgroundColor: '#f8fafc' }}
           >
-            {lead.value}{lead.suffix}
-          </p>
-          <p className="mt-1 text-sm font-medium text-slate-500">{lead.label}</p>
-        </div>
+            <p
+              className="font-display font-extrabold leading-none"
+              style={{
+                fontSize: '3rem',
+                letterSpacing: '-0.03em',
+                backgroundImage: 'linear-gradient(135deg, #3b82f6 0%, #006CF7 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              {lead.value}{lead.suffix}
+            </p>
+            <p className="mt-1 text-sm font-medium text-slate-500">{lead.label}</p>
+          </div>
+        )}
 
         {/* Supporting metrics — compact chips */}
         {caseStudy.metrics.length > 1 && (
@@ -122,6 +122,6 @@ export function CaseStudyCard({ caseStudy, index = 0 }: CaseStudyCardProps) {
           </Link>
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }

@@ -1,179 +1,170 @@
-import { ServiceItem } from '@/types'
+/**
+ * Service catalogue for /solutions, the homepage services grid, the header menu
+ * and the footer (marketing/content-strategy.md §2).
+ *
+ * `id` is the anchor on /solutions. `aliases` are legacy anchors that redirects
+ * (lib/redirects.json), ads and old links still point at — they are rendered as
+ * extra anchors inside the block, so never remove one.
+ */
 
-export const services: ServiceItem[] = [
-  // ── ERP Solutions ────────────────────────────────────────────────────────
+export type ServiceIcon =
+  | 'Building2'
+  | 'Factory'
+  | 'Users'
+  | 'RefreshCw'
+  | 'Receipt'
+  | 'Headphones'
+  | 'PieChart'
+  | 'Smartphone'
+  | 'Globe'
+
+export interface CoreService {
+  id: string
+  aliases?: string[]
+  icon: ServiceIcon
+  /** Card / menu name */
+  name: string
+  /** One line for the homepage card */
+  oneLiner: string
+  /** Who it is for, shown on /solutions */
+  forWho: string
+  /** Max 3 bullets (content rule) */
+  bullets: [string, string, string] | [string, string]
+  /** Case study slugs that prove this service (first one is featured) */
+  caseStudySlugs: string[]
+  /** Value sent with the CTA so the form can be prefilled later */
+  productInterest:
+    | 'business_central'
+    | 'finance_operations'
+    | 'crm_customer_engagement'
+    | 'upgrade_migration'
+    | 'e_invoicing_compliance'
+    | 'support_amc'
+}
+
+export interface RelatedService {
+  id: string
+  aliases?: string[]
+  icon: ServiceIcon
+  name: string
+  summary: string
+}
+
+export const coreServices: CoreService[] = [
   {
-    id: 'implementation',
-    icon: 'Layers',
-    category: 'erp',
-    title: 'D365 Implementation',
-    excerpt:
-      'Full-cycle Dynamics 365 deployments delivered on time, on budget, with a proven 100-day Fast Track methodology.',
-    description:
-      'From requirements scoping to go-live, our certified architects deploy Finance, Supply Chain, Sales, and Customer Service modules across your organisation — reducing risk with pre-built industry configurations.',
-    benefits: [
-      'Fixed-scope, fixed-price engagements available',
-      'Pre-built industry accelerators cut configuration time',
-      '100-day Fast Track methodology for SMBs',
-      'Dedicated project manager throughout',
+    id: 'business-central',
+    aliases: ['smb'],
+    icon: 'Building2',
+    name: 'Dynamics 365 Business Central',
+    oneLiner: 'Cloud ERP for growing businesses that have outgrown Tally, QuickBooks, Sage or Zoho.',
+    forWho: 'Growing trading, distribution, manufacturing and services companies moving to their first real ERP.',
+    bullets: [
+      'Finance, inventory, sales, purchasing and light manufacturing in one system',
+      'UAE and KSA VAT, India GST and multi-company, multi-currency set-up',
+      'A phased plan and a fixed-scope proposal after a scoping workshop',
     ],
-    href: '/solutions#implementation',
-  },
-  {
-    id: 'crm-automation',
-    icon: 'BarChart3',
-    category: 'erp',
-    title: 'CRM Automation',
-    excerpt:
-      'Unify sales, marketing, and customer service with Dynamics 365 Sales and Customer Service.',
-    description:
-      'Eliminate manual follow-ups, automate lead scoring, and give your sales team real-time pipeline visibility — all inside Microsoft 365.',
-    benefits: [
-      'AI-driven lead scoring and next-best-action',
-      'Seamless Outlook & Teams integration',
-      'Omnichannel customer service hub',
-      'Power BI dashboards out of the box',
-    ],
-    href: '/solutions#crm-automation',
+    caseStudySlugs: ['food-manufacturer-d365-bc-traceability', 'gne-after-sales-service-d365-bc', 'bank-integration-d365-bc'],
+    productInterest: 'business_central',
   },
   {
     id: 'finance-operations',
-    icon: 'TrendingUp',
-    category: 'erp',
-    title: 'Finance & Operations',
-    excerpt:
-      'Streamline financial consolidation, compliance, and reporting with D365 Finance.',
-    description:
-      'Replace disconnected spreadsheets with real-time financial intelligence — multi-currency, multi-entity, and compliant with UK Making Tax Digital, EU VAT, and IFRS.',
-    benefits: [
-      'UK MTD, EU VAT and IFRS compliant',
-      'Multi-currency and multi-entity consolidation',
-      'Automated bank reconciliation',
-      'Real-time financial dashboards',
+    aliases: ['supply-chain'],
+    icon: 'Factory',
+    name: 'Dynamics 365 Finance & Operations',
+    oneLiner: 'Enterprise ERP for multi-entity, multi-country groups.',
+    forWho: 'Groups with several legal entities or countries, complex supply chains, manufacturing or property portfolios.',
+    bullets: [
+      'Group consolidation, intercompany and IFRS / Ind AS reporting',
+      'Supply chain, warehouse, MRP and production planning',
+      'Rental, lease and property processes (E-Property 365, E-Construct 365)',
     ],
-    href: '/solutions#finance-operations',
+    caseStudySlugs: ['sdpl-manufacturing-mrp-d365', 'seven-tides-property-uae'],
+    productInterest: 'finance_operations',
   },
   {
-    id: 'supply-chain',
-    icon: 'GitBranch',
-    category: 'erp',
-    title: 'Supply Chain Management',
-    excerpt:
-      'End-to-end supply chain visibility from procurement through fulfilment with D365 SCM.',
-    description:
-      'Reduce inventory costs, improve demand forecasting accuracy, and gain real-time supplier visibility with Dynamics 365 Supply Chain Management.',
-    benefits: [
-      'Demand forecasting with AI-powered planning',
-      'Smart Outsourcing & master capacity planning (MRP)',
-      'Warehouse management and mobile scanning',
-      'EDI and 3PL integrations',
+    id: 'crm-automation',
+    icon: 'Users',
+    name: 'Dynamics 365 CRM',
+    oneLiner: 'Sales, customer service and field service, connected to your ERP.',
+    forWho: 'Sales and service teams that need one view of the customer, from lead to invoice.',
+    bullets: [
+      'Dynamics 365 Sales, Customer Service and Field Service',
+      'Works inside Outlook and Teams',
+      'Power BI reporting across sales and finance',
     ],
-    href: '/solutions#supply-chain',
+    caseStudySlugs: ['gne-after-sales-service-d365-bc'],
+    productInterest: 'crm_customer_engagement',
   },
   {
     id: 'integration-migration',
-    icon: 'Shuffle',
-    category: 'erp',
-    title: 'Integration & Migration',
-    excerpt:
-      'Connect Dynamics 365 to your existing systems, or migrate from AX, NAV, or GP cleanly.',
-    description:
-      'Our integration architects build robust, documented connections between D365 and your ERP, e-commerce, payroll, and BI platforms — with zero data loss migration paths.',
-    benefits: [
-      'Legacy AX, NAV, GP, and Salesforce migrations',
-      'API & SFTP Bank Integrations (HDFC, ICICI, MT940 statement automation)',
-      'Clean data migration with validation gates',
-      'Post-migration hypercare support',
+    icon: 'RefreshCw',
+    name: 'Upgrades & migrations',
+    oneLiner: 'Move from Dynamics NAV, GP or AX 2012 (or Tally and others) to Business Central or F&O.',
+    forWho: 'Companies on older Dynamics versions or entry-level systems, and anyone with integrations to rebuild.',
+    bullets: [
+      'NAV 2018 extended support ends 11 Jan 2028; GP support ends 31 Dec 2029',
+      'AX 2012 R3 has been out of support since January 2023',
+      'Validated, reconciled data migration and bank, e-commerce and payroll integrations',
     ],
-    href: '/solutions#integration-migration',
+    caseStudySlugs: ['bank-integration-d365-bc'],
+    productInterest: 'upgrade_migration',
+  },
+  {
+    id: 'e-invoicing',
+    icon: 'Receipt',
+    name: 'E-invoicing & localisation',
+    oneLiner: 'UAE e-invoicing, ZATCA, Oman Fawtara and India GST configured inside Dynamics 365.',
+    forWho: 'Finance teams facing an e-invoicing or tax deadline on Dynamics 365, NAV or another ERP.',
+    bullets: [
+      'UAE e-invoicing (Peppol PINT-AE via an ASP) and Corporate Tax',
+      'KSA ZATCA Phase 2 (FATOORA) and Oman Fawtara',
+      'India GST e-invoicing, e-way bills and TDS/TCS',
+    ],
+    caseStudySlugs: [],
+    productInterest: 'e_invoicing_compliance',
   },
   {
     id: 'support',
     icon: 'Headphones',
-    category: 'erp',
-    title: 'Managed Support',
-    excerpt:
-      'Post-go-live support, training, and continuous optimisation — your partner for the long term.',
-    description:
-      'Annual Maintenance Contracts covering bug fixes, security patches, user training, minor enhancements, and strategic roadmap reviews — so you get maximum ROI from your investment.',
-    benefits: [
-      'Dedicated account manager',
-      'SLA-backed response times (2h critical)',
-      'Quarterly roadmap reviews',
-      'User training and change management',
+    name: 'Support & AMC',
+    oneLiner: 'Annual maintenance contracts after go-live, from a team that knows your system.',
+    forWho: 'Dynamics 365, NAV and AX users who need dependable support, including systems another partner implemented.',
+    bullets: [
+      'Response times agreed in your contract',
+      'Release-wave updates, testing and user training',
+      'Enhancements and regular roadmap reviews',
     ],
-    href: '/solutions#support',
+    caseStudySlugs: ['seven-tides-property-uae', 'awj-holding-digital-transformation'],
+    productInterest: 'support_amc',
   },
+]
 
-  // ── Microsoft Power BI ────────────────────────────────────────────────────
+/** Capabilities that support the core services. Compact list on /solutions only. */
+export const relatedServices: RelatedService[] = [
   {
     id: 'power-bi',
+    aliases: ['power-bi-analytics'],
     icon: 'PieChart',
-    category: 'powerbi',
-    title: 'Microsoft Power BI',
-    excerpt:
-      'Transform your D365 data into executive-grade dashboards and real-time insight across every business unit.',
-    description:
-      'We design and deploy Power BI reporting layers directly on top of your Dynamics 365 and Azure data estate — giving leadership clear, real-time visibility into finance, operations, and sales performance.',
-    benefits: [
-      'Pre-built D365 Finance & SCM report packs',
-      'Role-specific dashboards (CFO, Ops, Sales)',
-      'Azure Synapse / Dataverse integration',
-      'Self-service analytics training',
-    ],
-    href: '/solutions#power-bi',
+    name: 'Power BI & analytics',
+    summary: 'Finance, operations and sales dashboards built on your Dynamics 365 data.',
   },
-  {
-    id: 'power-bi-analytics',
-    icon: 'Activity',
-    category: 'powerbi',
-    title: 'Data & Analytics Strategy',
-    excerpt:
-      'From data modelling to governed data lakehouse — we architect your Microsoft analytics estate end to end.',
-    description:
-      'We help mid-market and enterprise teams build a scalable analytics foundation on Azure — connecting ERP, CRM, HR, and e-commerce data into a single, governed source of truth.',
-    benefits: [
-      'Azure Data Factory & Synapse pipelines',
-      'Semantic model design and governance',
-      'KPI framework workshops',
-      'Ongoing BAU report management',
-    ],
-    href: '/solutions#analytics',
-  },
-
-  // ── Web & Mobile Development ──────────────────────────────────────────────
   {
     id: 'power-apps',
     icon: 'Smartphone',
-    category: 'webmobile',
-    title: 'Power Apps & Portals',
-    excerpt:
-      'Custom low-code business apps and customer portals built on Microsoft Power Platform.',
-    description:
-      'Extend your Dynamics 365 investment with custom Power Apps — from mobile field-service tools to self-service customer portals that connect directly to your D365 data.',
-    benefits: [
-      'Canvas and model-driven app development',
-      'D365 Customer Portal configuration',
-      'Offline-capable mobile field apps',
-      'Power Automate workflow integration',
-    ],
-    href: '/solutions#power-apps',
+    name: 'Power Apps & portals',
+    summary: 'Low-code apps and customer or vendor portals connected to Dynamics 365.',
   },
   {
     id: 'web-development',
     icon: 'Globe',
-    category: 'webmobile',
-    title: 'Web & Mobile Development',
-    excerpt:
-      'Enterprise web and mobile applications built on Azure — designed to integrate natively with your D365 ecosystem.',
-    description:
-      'Our engineering team builds bespoke web and mobile applications on the Microsoft Azure stack — React frontends, .NET APIs, and Azure-hosted backends — all designed to speak natively with your Dynamics 365 environment.',
-    benefits: [
-      'React / Next.js web applications',
-      'React Native cross-platform mobile apps',
-      'Azure App Service + API Management',
-      'D365 / Dataverse API integration',
-    ],
-    href: '/solutions#web-development',
+    name: 'Custom integrations & apps',
+    summary: 'Web, mobile and API work on Azure that connects other systems to Dynamics 365.',
   },
 ]
+
+/** How we deliver (rendered at /solutions#implementation). */
+export const deliveryPrinciples = [
+  'A scoping workshop first, then a fixed-scope, fixed-price proposal',
+  'GCC and India localisation and industry templates from day one',
+  'One team from Dubai and Bengaluru, from design to hypercare and AMC',
+] as const

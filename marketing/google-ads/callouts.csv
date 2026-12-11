@@ -1,0 +1,59 @@
+Campaign,Callout text
+Brand – All [all_brand],Microsoft CSP Partner
+Brand – All [all_brand],Dubai & Bengaluru Offices
+Brand – All [all_brand],Fixed-Scope Proposals
+Brand – All [all_brand],Implementation & Support
+Brand – All [all_brand],Business Central & F&O
+Brand – All [all_brand],ZATCA & UAE E-Invoicing
+Brand – All [all_brand],GST E-Invoicing in Scope
+UAE – High intent [ae_bc_partner],Microsoft CSP Partner
+UAE – High intent [ae_bc_partner],Dubai & Bengaluru Offices
+UAE – High intent [ae_bc_partner],Fixed-Scope Proposals
+UAE – High intent [ae_bc_partner],Implementation & Support
+UAE – High intent [ae_bc_partner],Business Central & F&O
+UAE – High intent [ae_bc_partner],UAE E-Invoicing Planning
+UAE – High intent [ae_bc_partner],Licensing in AED
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Microsoft CSP Partner
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Dubai & Bengaluru Offices
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Fixed-Scope Proposals
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Implementation & Support
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Business Central & F&O
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Peppol PINT-AE Mapping
+UAE – E-invoicing 2027 [ae_einvoicing_2027],ASP Connector Setup
+UAE – E-invoicing 2027 [ae_einvoicing_2027],ASP Deadline 31 Mar 2027
+KSA – High intent (EN) [sa_d365_partner],Microsoft CSP Partner
+KSA – High intent (EN) [sa_d365_partner],Dubai & Bengaluru Offices
+KSA – High intent (EN) [sa_d365_partner],Fixed-Scope Proposals
+KSA – High intent (EN) [sa_d365_partner],Implementation & Support
+KSA – High intent (EN) [sa_d365_partner],Business Central & F&O
+KSA – High intent (EN) [sa_d365_partner],ZATCA Phase 2 in Scope
+KSA – High intent (EN) [sa_d365_partner],Licensing in SAR
+GCC Other – High intent [gcc_d365_partner],Microsoft CSP Partner
+GCC Other – High intent [gcc_d365_partner],Dubai & Bengaluru Offices
+GCC Other – High intent [gcc_d365_partner],Fixed-Scope Proposals
+GCC Other – High intent [gcc_d365_partner],Implementation & Support
+GCC Other – High intent [gcc_d365_partner],Business Central & F&O
+GCC Other – High intent [gcc_d365_partner],GCC Team in Dubai
+GCC Other – High intent [gcc_d365_partner],Oman Fawtara Planning
+India – High intent (metros) [in_bc_partner],Microsoft CSP Partner
+India – High intent (metros) [in_bc_partner],Dubai & Bengaluru Offices
+India – High intent (metros) [in_bc_partner],Fixed-Scope Proposals
+India – High intent (metros) [in_bc_partner],Implementation & Support
+India – High intent (metros) [in_bc_partner],Business Central & F&O
+India – High intent (metros) [in_bc_partner],GST E-Invoicing in Scope
+India – High intent (metros) [in_bc_partner],Licensing in INR
+India – Tally upgrade [in_tally_bc],Microsoft CSP Partner
+India – Tally upgrade [in_tally_bc],Dubai & Bengaluru Offices
+India – Tally upgrade [in_tally_bc],Fixed-Scope Proposals
+India – Tally upgrade [in_tally_bc],Implementation & Support
+India – Tally upgrade [in_tally_bc],Business Central & F&O
+India – Tally upgrade [in_tally_bc],GST E-Invoicing in Scope
+India – Tally upgrade [in_tally_bc],Tally Data Migration
+India – Tally upgrade [in_tally_bc],Licensing in INR
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],Microsoft CSP Partner
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],Dubai & Bengaluru Offices
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],Fixed-Scope Proposals
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],Implementation & Support
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],Business Central & F&O
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],Data Migration Planning
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],Customisation Review

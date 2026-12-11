@@ -1,107 +1,191 @@
 /**
- * HubSpot Forms API integration.
- * Submits to HubSpot's Forms v3 endpoint using portal ID and form GUIDs.
- * No HubSpot embed script required — full control over UI.
+ * HubSpot Forms v3 submission (server only).
  *
- * Lead magnet form credentials (from embed code):
- *   Portal ID : 148229316
- *   Form GUID : 45bde496-c61e-4a76-9430-99833be4224a
- *   Region    : eu1
+ * Config comes from env only — no hardcoded portal or form GUIDs:
+ *   HUBSPOT_PORTAL_ID, HUBSPOT_CONTACT_FORM_GUID, HUBSPOT_LEAD_MAGNET_FORM_GUID,
+ *   HUBSPOT_NEWSLETTER_FORM_GUID, HUBSPOT_SUBSCRIPTION_TYPE_ID, HUBSPOT_FORMS_ENDPOINT.
+ *
+ * Forms v3 rejects any field that is not on the HubSpot form
+ * (FIELD_NOT_IN_FORM_DEFINITION). We retry once without the flagged fields so a
+ * half-configured HubSpot form never loses a lead, and log what is missing.
  */
 
-interface HubSpotField {
-  objectTypeId?: string
-  name: string
-  value: string
+import type { LeadFormType } from '@/lib/leads/types'
+
+const DEFAULT_ENDPOINT = 'https://api.hsforms.com/submissions/v3/integration/submit'
+
+/** Standard HubSpot contact properties that exist on every portal. */
+export const CORE_FIELDS = [
+  'firstname',
+  'lastname',
+  'email',
+  'phone',
+  'mobilephone',
+  'company',
+  'jobtitle',
+  'country',
+  'message',
+] as const
+
+export interface HubSpotContext {
+  hutk?: string
+  ipAddress?: string
+  pageUri?: string
+  pageName?: string
 }
 
-interface HubSpotFormPayload {
-  portalId: string
+export interface HubSpotSubmission {
   formGuid: string
-  fields: HubSpotField[]
-  context?: {
-    pageUri?: string
-    pageName?: string
+  fields: Record<string, string>
+  context: HubSpotContext
+  consent: {
+    /** Notice shown next to the submit button. */
+    processingText: string
+    /** Marketing opt-in (only sent when HUBSPOT_SUBSCRIPTION_TYPE_ID is set). */
+    marketing: boolean
+    marketingText: string
   }
 }
 
-async function submitToHubSpot(payload: HubSpotFormPayload): Promise<void> {
-  const url = `https://api.hsforms.com/submissions/v3/integration/submit/${payload.portalId}/${payload.formGuid}`
+export type HubSpotResult =
+  | { ok: true; droppedFields: string[]; retried: boolean }
+  | { ok: false; status: number; error: string; droppedFields: string[] }
 
-  const response = await fetch(url, {
+export function getPortalId(): string | undefined {
+  return process.env.HUBSPOT_PORTAL_ID?.trim() || undefined
+}
+
+const GUID_RE = /^[0-9a-f-]{36}$/i
+
+/** Resolve the form GUID: explicit (campaign) → env per form type → contact form. */
+export function resolveFormGuid(formType: LeadFormType, explicit?: string): string | undefined {
+  if (explicit && GUID_RE.test(explicit)) {
+    const allow = (process.env.HUBSPOT_CAMPAIGN_FORM_GUIDS ?? '')
+      .split(',')
+      .map((g) => g.trim().toLowerCase())
+      .filter(Boolean)
+    if (!allow.length || allow.includes(explicit.toLowerCase())) return explicit
+  }
+  const byType: Record<LeadFormType, string | undefined> = {
+    contact: process.env.HUBSPOT_CONTACT_FORM_GUID,
+    lead_magnet: process.env.HUBSPOT_LEAD_MAGNET_FORM_GUID,
+    newsletter: process.env.HUBSPOT_NEWSLETTER_FORM_GUID,
+    campaign: process.env.HUBSPOT_CAMPAIGN_FORM_GUID,
+  }
+  const candidate = byType[formType]?.trim() || process.env.HUBSPOT_CONTACT_FORM_GUID?.trim()
+  return candidate && GUID_RE.test(candidate) ? candidate : undefined
+}
+
+function buildBody(sub: HubSpotSubmission, fields: Record<string, string>) {
+  const subscriptionTypeId = Number(process.env.HUBSPOT_SUBSCRIPTION_TYPE_ID)
+  const consent: Record<string, unknown> = {
+    consentToProcess: true,
+    text: sub.consent.processingText,
+  }
+  if (Number.isFinite(subscriptionTypeId) && subscriptionTypeId > 0) {
+    consent.communications = [
+      {
+        value: sub.consent.marketing,
+        subscriptionTypeId,
+        text: sub.consent.marketingText,
+      },
+    ]
+  }
+
+  const context: Record<string, string> = {}
+  for (const [k, v] of Object.entries(sub.context)) if (v) context[k] = v
+
+  return {
+    submittedAt: Date.now(),
+    fields: Object.entries(fields)
+      .filter(([, v]) => v !== undefined && v !== null && String(v).length > 0)
+      .map(([name, value]) => ({ objectTypeId: '0-1', name, value: String(value) })),
+    context,
+    legalConsentOptions: { consent },
+  }
+}
+
+interface HubSpotErrorBody {
+  message?: string
+  errors?: Array<{ message?: string; errorType?: string }>
+}
+
+/** Extract field names flagged FIELD_NOT_IN_FORM_DEFINITION. null = flagged but unparseable. */
+function fieldsNotInForm(body: HubSpotErrorBody | null): string[] | null | undefined {
+  const errs = body?.errors?.filter((e) => e.errorType === 'FIELD_NOT_IN_FORM_DEFINITION') ?? []
+  if (!errs.length) return undefined
+  const names = new Set<string>()
+  for (const e of errs) {
+    const m = e.message?.match(/fields\.([a-zA-Z0-9_]+)/)
+    if (m) names.add(m[1])
+  }
+  return names.size ? [...names] : null
+}
+
+async function post(
+  url: string,
+  body: unknown,
+): Promise<{ status: number; ok: boolean; json: HubSpotErrorBody | null; text: string }> {
+  const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      fields: payload.fields,
-      context: payload.context,
-    }),
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10_000),
+    cache: 'no-store',
   })
+  const text = await res.text()
+  let json: HubSpotErrorBody | null = null
+  try {
+    json = text ? (JSON.parse(text) as HubSpotErrorBody) : null
+  } catch {
+    json = null
+  }
+  return { status: res.status, ok: res.ok, json, text }
+}
 
-  if (!response.ok) {
-    const errorBody = await response.text()
-    throw new Error(
-      `HubSpot submission failed: ${response.status} — ${errorBody}`
+/**
+ * Submit to HubSpot Forms v3. Never throws; returns a result the caller logs.
+ */
+export async function submitHubSpotForm(sub: HubSpotSubmission): Promise<HubSpotResult> {
+  const portalId = getPortalId()
+  if (!portalId) {
+    return { ok: false, status: 0, error: 'HUBSPOT_PORTAL_ID not configured', droppedFields: [] }
+  }
+  const endpoint = (process.env.HUBSPOT_FORMS_ENDPOINT?.trim() || DEFAULT_ENDPOINT).replace(/\/+$/, '')
+  const url = `${endpoint}/${encodeURIComponent(portalId)}/${encodeURIComponent(sub.formGuid)}`
+
+  try {
+    const first = await post(url, buildBody(sub, sub.fields))
+    if (first.ok) return { ok: true, droppedFields: [], retried: false }
+
+    const flagged = first.status === 400 ? fieldsNotInForm(first.json) : undefined
+    if (flagged === undefined) {
+      return { ok: false, status: first.status, error: first.text.slice(0, 2000), droppedFields: [] }
+    }
+
+    // Retry once: drop the flagged fields, or keep only core fields if we
+    // could not tell which ones were rejected.
+    const core = new Set<string>(CORE_FIELDS)
+    const retryFields: Record<string, string> = {}
+    const dropped: string[] = []
+    for (const [k, v] of Object.entries(sub.fields)) {
+      const keep = flagged === null ? core.has(k) : !flagged.includes(k)
+      if (keep) retryFields[k] = v
+      else dropped.push(k)
+    }
+    console.warn(
+      `[hubspot] form ${sub.formGuid} is missing properties; retrying without: ${dropped.join(', ')}`,
     )
+
+    const second = await post(url, buildBody(sub, retryFields))
+    if (second.ok) return { ok: true, droppedFields: dropped, retried: true }
+    return { ok: false, status: second.status, error: second.text.slice(0, 2000), droppedFields: dropped }
+  } catch (err) {
+    return {
+      ok: false,
+      status: 0,
+      error: err instanceof Error ? err.message : String(err),
+      droppedFields: [],
+    }
   }
-}
-
-export async function submitContactForm(data: {
-  name: string
-  email: string
-  company: string
-  message: string
-  pageUri?: string
-}): Promise<void> {
-  const portalId = process.env.HUBSPOT_PORTAL_ID
-  const formGuid = process.env.HUBSPOT_CONTACT_FORM_GUID
-
-  if (!portalId || !formGuid) {
-    throw new Error('HubSpot credentials not configured.')
-  }
-
-  const [firstName, ...rest] = data.name.trim().split(' ')
-  const lastName = rest.join(' ') || '-'
-
-  await submitToHubSpot({
-    portalId,
-    formGuid,
-    fields: [
-      { name: 'firstname', value: firstName },
-      { name: 'lastname', value: lastName },
-      { name: 'email', value: data.email },
-      { name: 'company', value: data.company },
-      { name: 'message', value: data.message },
-    ],
-    context: {
-      pageUri: data.pageUri ?? 'https://aplicatech.com/contact',
-      pageName: 'Contact Form',
-    },
-  })
-}
-
-export async function submitLeadMagnetForm(data: {
-  firstname: string
-  email: string
-  company: string
-  assetId: string
-  pageUri?: string
-}): Promise<void> {
-  // Use env vars if set, otherwise fall back to the hardcoded embed credentials
-  const portalId = process.env.HUBSPOT_PORTAL_ID ?? '148229316'
-  const formGuid = process.env.HUBSPOT_LEAD_MAGNET_FORM_GUID ?? '45bde496-c61e-4a76-9430-99833be4224a'
-
-  await submitToHubSpot({
-    portalId,
-    formGuid,
-    fields: [
-      { name: 'firstname', value: data.firstname },
-      { name: 'email',     value: data.email },
-      { name: 'company',   value: data.company },
-      { name: 'lead_magnet_asset', value: data.assetId },
-    ],
-    context: {
-      pageUri: data.pageUri ?? 'https://aplicatech.com',
-      pageName: 'Lead Magnet Download',
-    },
-  })
 }

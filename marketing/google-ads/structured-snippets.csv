@@ -1,0 +1,17 @@
+Campaign,Header,Values
+Brand – All [all_brand],Services,Business Central;Finance & Operations;Dynamics 365 CRM;ERP Migration;E-Invoicing Integration;Support & AMC
+UAE – High intent [ae_bc_partner],Services,Business Central;Finance & Operations;Dynamics 365 CRM;ERP Migration;E-Invoicing Integration;Support & AMC
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Services,Business Central;Finance & Operations;Dynamics 365 CRM;ERP Migration;E-Invoicing Integration;Support & AMC
+KSA – High intent (EN) [sa_d365_partner],Services,Business Central;Finance & Operations;Dynamics 365 CRM;ERP Migration;E-Invoicing Integration;Support & AMC
+GCC Other – High intent [gcc_d365_partner],Services,Business Central;Finance & Operations;Dynamics 365 CRM;ERP Migration;E-Invoicing Integration;Support & AMC
+India – High intent (metros) [in_bc_partner],Services,Business Central;Finance & Operations;Dynamics 365 CRM;ERP Migration;E-Invoicing Integration;Support & AMC
+India – Tally upgrade [in_tally_bc],Services,Business Central;Finance & Operations;Dynamics 365 CRM;ERP Migration;E-Invoicing Integration;Support & AMC
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],Services,Business Central;Finance & Operations;Dynamics 365 CRM;ERP Migration;E-Invoicing Integration;Support & AMC
+Brand – All [all_brand],Destinations,UAE;Saudi Arabia;Qatar;Oman;Kuwait;Bahrain;India
+UAE – High intent [ae_bc_partner],Destinations,UAE;Saudi Arabia;Qatar;Oman;Kuwait;Bahrain;India
+UAE – E-invoicing 2027 [ae_einvoicing_2027],Destinations,UAE;Saudi Arabia;Qatar;Oman;Kuwait;Bahrain;India
+KSA – High intent (EN) [sa_d365_partner],Destinations,UAE;Saudi Arabia;Qatar;Oman;Kuwait;Bahrain;India
+GCC Other – High intent [gcc_d365_partner],Destinations,UAE;Saudi Arabia;Qatar;Oman;Kuwait;Bahrain;India
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],Destinations,UAE;Saudi Arabia;Qatar;Oman;Kuwait;Bahrain;India
+India – High intent (metros) [in_bc_partner],Destinations,Bengaluru;Mumbai;Pune;Delhi NCR;Hyderabad;Chennai;Ahmedabad
+India – Tally upgrade [in_tally_bc],Types,Finance;Inventory;GST & E-Invoicing;Purchasing;Sales;Reporting

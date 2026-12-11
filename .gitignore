@@ -55,3 +55,9 @@ Thumbs.db
 
 # Project specific
 certificates/
+
+# Internal source documents (client case studies, runbooks) — never publish
+docs/
+
+# Netlify local state
+.netlify/

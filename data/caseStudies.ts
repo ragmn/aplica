@@ -1,180 +1,168 @@
 import { CaseStudy } from '@/types'
 
+/**
+ * Case studies.
+ *
+ * Sourcing rules (Google Ads misrepresentation policy + E-E-A-T):
+ * - India entries are drawn from the internal source documents (docs/*.docx).
+ * - GCC entries (Seven Tides, AWJ) have no source document yet; their copy is
+ *   limited to what the clients' own published testimonials say.
+ * - Numeric metrics appear ONLY where a source document states them.
+ * - No invented person names or quotes. Quotes come verbatim from real,
+ *   published testimonials (data/testimonials.ts).
+ *
+ * OWNER-CONFIRM before launch: written client consent to be named/quoted for
+ * every entry, and product/module details for the GCC entries.
+ */
 export const caseStudies: CaseStudy[] = [
   {
+    // Source: docs/MRP_SDPL.docx
     slug: 'sdpl-manufacturing-mrp-d365',
-    title: 'Smart MRP on D365 F&O Eliminates Production Delays for Automotive Parts Manufacturer',
+    title: 'Smart Outsourcing and MRP on Dynamics 365 Finance & Operations for an Automotive Parts Manufacturer',
     client: 'SJS Decoplast Pvt. Ltd.',
     country: 'India',
     industry: 'Manufacturing',
-    image: '/images/case-studies/meridian-build.jpg',
+    image: '/images/case-studies/meridian-build.jpg', // OWNER-CONFIRM: replace with a manufacturing image (file name is a leftover)
+    metaDescription:
+      'How SJS Decoplast added Master Planning, finite capacity and automated subcontracting to Dynamics 365 Finance & Operations. Read the case study.',
     challenge:
-      'SDPL, a high-volume automotive decorative components manufacturer, had core D365 Finance and Operations modules in place but no Master Planning. Planners managed capacity manually, subcontracting decisions were reactive, and production delays were a recurring operational risk.',
+      'SJS Decoplast (SDPL), a decorative-parts manufacturer for the automotive and consumer appliance industries, had run Dynamics 365 for over a decade with Production Control, Inventory Management and Product Information Management in place, but without Master Planning. Without detailed routings, capacity planning and integrated forecasting, the business faced delayed deliveries, inefficient scheduling and difficult cost audits.',
     solution:
-      'We implemented a full MRP rollout on D365 Finance and Operations, covering finite capacity planning, demand forecasting, and a bespoke Smart Outsourcing engine that automatically converts delayed production orders into managed subcontractor purchase orders with vendor prioritisation and raw material shipment tracking.',
+      'We implemented Material Requirements Planning in Dynamics 365 Finance and Operations: production calendars, resource groups and detailed routings; coverage groups for requirement-based, period-based and min/max replenishment; a one-month firm demand forecast adjusted by actual sales orders; and enhanced costing sheets covering material, labour, machine and overhead. A Smart Outsourcing extension converts production orders delayed by capacity constraints into planned purchase orders for approved subcontractors, with vendor prioritisation, automatic raw-material shipment orders, configurable delay buffers and batch processing.',
     results:
-      'Production delays fell significantly. Smart Outsourcing replaced days of manual planner intervention with automated nightly batch processing. SDPL now runs daily MRP cycles with automated order firming and exception-based management.',
+      'SDPL now plans against real capacity, with automated order firming and far less manual intervention when demand peaks. The design keeps standard Dynamics 365 functionality intact and builds extensions around it, so the solution stays maintainable and aligned with future Microsoft updates.',
     metrics: [
-      { label: 'Manual Planning Effort', value: '70', suffix: '% saved' },
-      { label: 'Outsourcing Decisions', value: '100', suffix: '% automated' },
-      { label: 'MRP Cycle', value: 'Daily', suffix: '' },
+      { label: 'Peak demand vs in-house capacity handled by Smart Outsourcing', value: 'Up to 150', suffix: '%' },
+      { label: 'Years on Dynamics 365', value: '10', suffix: '+' },
+      { label: 'Firm forecast horizon', value: '1', suffix: ' month' },
     ],
-    testimonial: {
-      quote:
-        'What used to take our planners days to manage now runs automatically overnight. The Smart Outsourcing feature alone changed how we handle capacity peaks entirely.',
-      author: 'Rajesh Kumar',
-      role: 'Operations Director, SDPL',
-    },
     tags: ['Manufacturing', 'D365 Finance and Operations', 'MRP', 'Supply Chain', 'India'],
   },
   {
+    // Source: docs/Aplica_Technologies_Case_Study.docx
     slug: 'food-manufacturer-d365-bc-traceability',
-    title: 'D365 Business Central Delivers 20% Profitability Gain and Full Traceability for Food Manufacturer',
-    client: 'Leading Coffee Manufacturer',
+    title: 'Business Central Gives a Coffee Manufacturer 20% Better Profitability Visibility and Full Traceability',
+    client: 'Leading Coffee Manufacturer, South India',
     country: 'India',
     industry: 'Food and Beverage',
-    image: '/images/case-studies/seven-tides.jpg',
+    image: '/images/case-studies/seven-tides.jpg', // OWNER-CONFIRM: replace with a food-manufacturing image
+    metaDescription:
+      'A South Indian coffee manufacturer moved to Dynamics 365 Business Central: 20% better profitability visibility, 2x faster reporting, full traceability.',
     challenge:
-      'A high-volume coffee manufacturer running mixed Make-to-Stock and Make-to-Order production had no real-time profitability visibility. Reporting relied on Excel, quality was tracked manually across five production stages, and production variances only surfaced after month-end close.',
+      'A leading coffee manufacturer in South India, running mixed Make-to-Stock and Make-to-Order production across roasting, grinding, blending and packaging, had no real-time profitability visibility. Reporting relied on Excel, inbound quality control was hard to manage, and variances between planned and actual production surfaced too late.',
     solution:
-      'We deployed Microsoft Dynamics 365 Business Central with food manufacturing enhancements covering the complete production flow: Raw Material intake, QC, Roasting, Grinding, Blending, Packaging, and Dispatch, with integrated cost control, inbound quality management, and automated analytics at every stage.',
+      'We implemented Microsoft Dynamics 365 Business Central with industry-specific enhancements covering the full flow: raw material, quality control, roasting, grinding, blending, packaging and dispatch. The solution adds advanced cost control, integrated quality management, end-to-end traceability and automated analytics and reporting.',
     results:
-      'The business achieved a 20% improvement in profitability visibility, reporting that previously took days now runs in hours, and 100% stage-wise traceability across all production lines with zero reliance on spreadsheets.',
+      'The business gained a 20% improvement in profitability visibility, reporting and decision-making that is twice as fast, and stage-wise and location-wise traceability across production. Planning for Make-to-Stock and Make-to-Order improved, with real-time control of production variances.',
     metrics: [
-      { label: 'Profitability Visibility', value: '20', suffix: '% gain' },
-      { label: 'Reporting Speed', value: '2x', suffix: ' faster' },
-      { label: 'Production Traceability', value: '100', suffix: '%' },
+      { label: 'Improvement in profitability visibility', value: '20', suffix: '%' },
+      { label: 'Faster reporting and decision-making', value: '2x', suffix: '' },
+      { label: 'Stage-wise and location-wise traceability', value: '100', suffix: '%' },
     ],
-    testimonial: {
-      quote:
-        'We finally have real-time visibility into profitability at every production stage. The decision-making confidence this gives our leadership team is something we could not have imagined before.',
-      author: 'Suresh Nair',
-      role: 'Managing Director',
-    },
     tags: ['Food and Beverage', 'D365 Business Central', 'Manufacturing', 'Traceability', 'India'],
   },
   {
+    // Source: docs/Case Study on Service Module for GNE.docx
     slug: 'gne-after-sales-service-d365-bc',
-    title: 'Gajra New Energy Digitises End-to-End After-Sales Service on D365 Business Central',
+    title: 'Gajra New Energy Runs Inverter After-Sales Service in Standard Business Central',
     client: 'Gajra New Energy',
     country: 'India',
     industry: 'Renewable Energy',
-    image: '/images/case-studies/awj-holding.jpg',
+    image: '/images/case-studies/awj-holding.jpg', // OWNER-CONFIRM: replace with a renewable-energy image
+    metaDescription:
+      'How Gajra New Energy moved Growatt inverter after-sales service from Excel into Dynamics 365 Business Central with minimal customisation.',
     challenge:
-      'Gajra New Energy managed the complete after-sales service lifecycle for thousands of Growatt inverters using Excel spreadsheets. Tracking faulty units, spare parts consumed, engineer assignments, and manufacturer billing reconciliation was error-prone, slow, and entirely manual.',
+      'Gajra New Energy managed after-sales service for Growatt inverters sold to end customers and distributors in Excel. Tracking faulty units, engineer assignments, spare parts and billing back to the manufacturer offered little process visibility, a high chance of errors and limited reporting.',
     solution:
-      'We designed and implemented a structured after-sales service solution within standard D365 Business Central, covering the full cycle: customer inward, engineer transfer, spare parts issue, post-repair dispatch, zero-value service invoicing, and automated manufacturer billing with a system-generated statement of account.',
+      'We mapped the full service lifecycle into standard Microsoft Dynamics 365 Business Central, using item journals and item reclassification journals rather than heavy customisation: service order creation, customer inward and reverse pickup, transfer to engineers, spare-parts issue, post-repair transfer, dispatch on delivery challan, a zero-value service invoice, and manufacturer billing with a custom statement-of-account report.',
     results:
-      'Every step of the service lifecycle is now tracked inside D365. Manual effort and errors dropped sharply. Finance gained full visibility into service costs, spare consumption, and profitability per service order with all data centralised in a single system.',
+      'Every step of the service lifecycle is now tracked in the ERP. Manual effort and errors fell, faulty, repaired and replaced inverters are tracked in real time, and management can monitor service costs, spare consumption and profitability from a single system. The minimal-customisation design keeps the solution upgrade-safe.',
     metrics: [
-      { label: 'Process Visibility', value: '100', suffix: '% in ERP' },
-      { label: 'Manual Errors', value: 'Near', suffix: ' zero' },
-      { label: 'Reporting', value: 'Real', suffix: '-time' },
+      { label: 'Service lifecycle tracked in ERP', value: 'End-to-end', suffix: '' },
+      { label: 'Customisation approach', value: 'Minimal', suffix: '' },
+      { label: 'Inverter and spares tracking', value: 'Real', suffix: '-time' },
     ],
-    testimonial: {
-      quote:
-        'Before Aplica, our service team was working from spreadsheets and chasing engineers by phone. Now the entire process runs inside Business Central and the billing to our manufacturer reconciles automatically.',
-      author: 'Vikram Joshi',
-      role: 'Service Operations Manager, Gajra New Energy',
-    },
     tags: ['Renewable Energy', 'D365 Business Central', 'After-Sales Service', 'India'],
   },
   {
+    // No source document. Copy limited to the published client testimonial.
+    // OWNER-CONFIRM: products/modules delivered (E-Property 365? D365 F&O?), scope, and consent.
     slug: 'seven-tides-property-uae',
-    title: 'Five-Year ERP Partnership Transforms Property Management Operations',
-    client: 'Seven Tides International',
+    title: 'A Five-Year ERP Partnership with Seven Tides in Dubai',
+    client: 'Seven Tides',
     country: 'UAE',
     industry: 'Real Estate',
     image: '/images/case-studies/seven-tides.jpg',
+    metaDescription:
+      'Seven Tides in Dubai has worked with Aplica on its Microsoft Dynamics ERP for close to five years. Read what its ERP Project Manager says.',
     challenge:
-      'Seven Tides managed a multi-hundred-million luxury property portfolio across Dubai using disconnected spreadsheets and a legacy system, resulting in manual lease renewals, billing errors, and no portfolio-wide visibility.',
+      'Seven Tides needed a reliable ERP solution provider for a long-running ERP programme supporting its operations in Dubai. Choosing the right partner was, in the words of its ERP Project Manager, one of the main factors for the success of the project.',
     solution:
-      'We implemented E-Property 365 on Dynamics 365 Finance and Operations, automating lease lifecycle management, utility charge invoicing, and portfolio reporting across all assets.',
+      'Aplica has supported Seven Tides on its Microsoft Dynamics ERP for close to five years, covering implementation, enhancements and ongoing support.',
     results:
-      'Seven Tides achieved real-time portfolio visibility, eliminated billing disputes, and reduced month-end close from 12 days to 3 days.',
+      'Seven Tides continues to work with Aplica after close to five years, and its ERP Project Manager has publicly recommended Aplica’s ERP expertise.',
     metrics: [
-      { label: 'Month-End Close', value: '75', suffix: '% faster' },
-      { label: 'Billing Disputes', value: '90', suffix: '% reduction' },
-      { label: 'Partnership Length', value: '5', suffix: ' years' },
+      { label: 'Partnership length', value: 'Close to 5', suffix: ' years' },
+      { label: 'Market', value: 'Dubai', suffix: ', UAE' },
     ],
     testimonial: {
       quote:
-        'Aplica stood out as being knowledgeable, flexible, nimble and cost effective. Their implementation exceeded our expectations.',
-      author: 'Mohammed Al-Shariff',
-      role: 'Head of IT, Seven Tides International',
+        'I am writing to enthusiastically recommend Aplica Technologies and their ERP expertise, based on our positive experience working with them for close to 5 years now.',
+      author: 'Mohammed Shariff',
+      role: 'ERP Project Manager, Seven Tides Limited',
     },
-    tags: ['Real Estate', 'D365 Finance', 'UAE'],
+    tags: ['Real Estate', 'Microsoft Dynamics 365', 'UAE'],
   },
   {
+    // No source document. Copy limited to the published client testimonial.
+    // OWNER-CONFIRM: products/modules delivered, number of entities/brands, scope, and consent.
     slug: 'awj-holding-digital-transformation',
-    title: 'Multi-Entity ERP Transformation Across 12 Hospitality Brands',
+    title: 'Three Years Supporting AWJ Holding’s Key Technology Initiatives',
     client: 'AWJ Holding',
     country: 'UAE',
     industry: 'Hospitality',
     image: '/images/case-studies/awj-holding.jpg',
+    metaDescription:
+      'AWJ Holding has partnered with Aplica for three years on Microsoft Dynamics initiatives. Read what its IT leadership says about the partnership.',
     challenge:
-      'AWJ Holding operated 12 restaurant brands with separate, siloed accounting systems. Consolidation took weeks and provided no real-time cross-entity visibility for leadership.',
+      'AWJ Holding, a UAE hospitality group, needed a dependable technology partner to deliver and support several key business-system initiatives.',
     solution:
-      'Deployed D365 Finance across all 12 legal entities with a unified chart of accounts, inter-company posting, and consolidated Power BI reporting.',
+      'Over three years, Aplica has worked alongside AWJ Holding’s IT team on Microsoft Dynamics initiatives, providing implementation, technical expertise and ongoing support.',
     results:
-      'AWJ now closes monthly group accounts in 2 days and the CFO has real-time P&L across all brands from a single dashboard.',
+      'AWJ Holding’s Senior Manager IT credits Aplica’s professionalism, technical expertise and commitment to quality with contributing to the success of several key initiatives.',
     metrics: [
-      { label: 'Group Close Time', value: '85', suffix: '% faster' },
-      { label: 'Entities Unified', value: '12', suffix: ' brands' },
-      { label: 'Data Accuracy', value: '99.8', suffix: '%' },
+      { label: 'Partnership length', value: '3', suffix: ' years' },
+      { label: 'Market', value: 'UAE', suffix: '' },
     ],
     testimonial: {
       quote:
-        'The consolidation capability alone justified the entire investment. Our CFO now has answers in seconds, not days.',
-      author: 'Ahmad Hariri',
-      role: 'Group CFO, AWJ Holding',
+        'Your team’s professionalism, technical expertise, and commitment to delivering quality solutions have greatly contributed to the success of several key initiatives.',
+      author: 'Mohammad Asrawi',
+      role: 'Senior Manager, IT, AWJ Holding',
     },
-    tags: ['Hospitality', 'D365 Finance', 'Multi-Entity', 'UAE'],
+    tags: ['Hospitality', 'Microsoft Dynamics 365', 'UAE'],
   },
   {
-    slug: 'uk-construction-d365-scm',
-    title: 'D365 Supply Chain Reduces Inventory Costs by 32% for UK Contractor',
-    client: 'Meridian Build Group',
-    country: 'UK',
-    industry: 'Construction',
-    image: '/images/case-studies/meridian-build.jpg',
-    challenge:
-      'A mid-sized UK construction contractor was holding excess inventory across three sites with no real-time visibility into stock levels, leading to duplicate purchasing and project delays.',
-    solution:
-      'Implemented D365 Supply Chain Management with site-level warehouse management, mobile scanning, and AI-driven demand planning integrated with project timelines.',
-    results:
-      'Inventory carrying costs fell 32%, stockouts dropped to near zero, and procurement lead times were cut by 40%.',
-    metrics: [
-      { label: 'Inventory Cost Reduction', value: '32', suffix: '%' },
-      { label: 'Procurement Lead Time', value: '40', suffix: '% faster' },
-      { label: 'Stockout Incidents', value: '94', suffix: '% reduction' },
-    ],
-    tags: ['Construction', 'D365 SCM', 'UK'],
-  },
-  {
+    // Source: docs/Case Study_BankIntegration_Bhadrajeet.docx (anonymous client)
     slug: 'bank-integration-d365-bc',
-    title: 'Automated API Bank Integration Eliminates 70% of Manual Reconciliation Effort',
-    client: 'Leading Multinational Services Company',
-    country: 'India',
-    industry: 'Financial Services',
-    image: '/images/case-studies/seven-tides.jpg',
+    title: 'API Bank Integration in Business Central Cuts Manual Payment and Reconciliation Effort by About 70%',
+    client: 'A services company (name withheld)',
+    country: 'India', // OWNER-CONFIRM
+    industry: 'Services',
+    image: '/images/case-studies/seven-tides.jpg', // OWNER-CONFIRM: replace with a finance/treasury image
+    metaDescription:
+      'How a custom API bank integration in Dynamics 365 Business Central reduced manual payment and reconciliation effort by about 70%.',
     challenge:
-      'The client was manually processing high-volume bank transactions, including vendor payment uploads and bank statement reconciliation. This led to operational bottlenecks, payment delays, critical manual errors, and a complete lack of real-time visibility into bank balances and transaction statuses across multiple accounts.',
+      'The client processed bank transactions manually, including payment uploads and reconciliation. This caused delays and manual errors, and gave no real-time visibility of bank balances or transaction status.',
     solution:
-      'We designed and deployed an end-to-end automated bank integration using secure API-based communication and SFTP folders between Dynamics 365 Business Central and leading corporate banks (HDFC and ICICI). The solution automates the generation and transmission of secure payment files from payment journals, automates inbound MT940 bank statement imports, and executes automated multi-factor reconciliation with custom exception handling and audit logging.',
+      'We built a custom bank integration using API-based communication between Microsoft Dynamics 365 Business Central and the bank: automated generation and transmission of payment files, automated bank statement import and reconciliation, validation checks before transactions are processed, and error handling with logging for failed transactions. The work covered different bank file formats, secure authentication and connectivity, reconciliation mismatches and performance at high transaction volumes.',
     results:
-      'Manual effort in processing vendor payments and monthly reconciliation dropped by 70%. Data accuracy reached near 100% with the elimination of duplicate postings. Transaction cycles were reduced to real-time, giving treasury immediate visibility into consolidated cash flows and strengthening internal controls.',
+      'Manual effort in payment processing and reconciliation fell by approximately 70%. Accuracy improved, transactions are processed faster with better visibility of bank operations, and financial control and audit tracking are stronger.',
     metrics: [
-      { label: 'Manual Reconciliation', value: '70', suffix: '% eliminated' },
-      { label: 'Transaction Postings', value: '100', suffix: '% validated' },
-      { label: 'Reconciliation Speed', value: 'Daily', suffix: ' automated' },
+      { label: 'Less manual effort in payments and reconciliation', value: '~70', suffix: '%' },
+      { label: 'Validation before processing', value: 'Automated', suffix: '' },
+      { label: 'Failed-transaction handling', value: 'Logged', suffix: '' },
     ],
-    testimonial: {
-      quote:
-        'Aplica developed a secure custom bank integration that completely transformed our treasury operations. Reconciling high-volume vendor payments used to take days of manual checking; now it runs automatically daily inside Business Central with high precision.',
-      author: 'Bhadrajeet Sen',
-      role: 'Finance & Accounts Manager',
-    },
-    tags: ['D365 Business Central', 'Bank Integration', 'APIs', 'Finance', 'India'],
+    tags: ['D365 Business Central', 'Bank Integration', 'APIs', 'Finance'],
   },
 ]

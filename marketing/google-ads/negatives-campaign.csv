@@ -1,0 +1,132 @@
+Campaign,Keyword,Criterion Type,Reason (not imported)
+UAE – High intent [ae_bc_partner],aplica,Negative Phrase,Brand traffic belongs in Brand campaign
+UAE – High intent [ae_bc_partner],aplicatech,Negative Phrase,Brand traffic belongs in Brand campaign
+UAE – High intent [ae_bc_partner],aplica technologies,Negative Phrase,Brand traffic belongs in Brand campaign
+UAE – E-invoicing 2027 [ae_einvoicing_2027],aplica,Negative Phrase,Brand traffic belongs in Brand campaign
+UAE – E-invoicing 2027 [ae_einvoicing_2027],aplicatech,Negative Phrase,Brand traffic belongs in Brand campaign
+UAE – E-invoicing 2027 [ae_einvoicing_2027],aplica technologies,Negative Phrase,Brand traffic belongs in Brand campaign
+KSA – High intent (EN) [sa_d365_partner],aplica,Negative Phrase,Brand traffic belongs in Brand campaign
+KSA – High intent (EN) [sa_d365_partner],aplicatech,Negative Phrase,Brand traffic belongs in Brand campaign
+KSA – High intent (EN) [sa_d365_partner],aplica technologies,Negative Phrase,Brand traffic belongs in Brand campaign
+GCC Other – High intent [gcc_d365_partner],aplica,Negative Phrase,Brand traffic belongs in Brand campaign
+GCC Other – High intent [gcc_d365_partner],aplicatech,Negative Phrase,Brand traffic belongs in Brand campaign
+GCC Other – High intent [gcc_d365_partner],aplica technologies,Negative Phrase,Brand traffic belongs in Brand campaign
+India – High intent (metros) [in_bc_partner],aplica,Negative Phrase,Brand traffic belongs in Brand campaign
+India – High intent (metros) [in_bc_partner],aplicatech,Negative Phrase,Brand traffic belongs in Brand campaign
+India – High intent (metros) [in_bc_partner],aplica technologies,Negative Phrase,Brand traffic belongs in Brand campaign
+India – Tally upgrade [in_tally_bc],aplica,Negative Phrase,Brand traffic belongs in Brand campaign
+India – Tally upgrade [in_tally_bc],aplicatech,Negative Phrase,Brand traffic belongs in Brand campaign
+India – Tally upgrade [in_tally_bc],aplica technologies,Negative Phrase,Brand traffic belongs in Brand campaign
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],aplica,Negative Phrase,Brand traffic belongs in Brand campaign
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],aplicatech,Negative Phrase,Brand traffic belongs in Brand campaign
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],aplica technologies,Negative Phrase,Brand traffic belongs in Brand campaign
+UAE – High intent [ae_bc_partner],navision,Negative Phrase,Route migration queries to Migration campaign
+UAE – High intent [ae_bc_partner],dynamics nav,Negative Phrase,Route migration queries to Migration campaign
+UAE – High intent [ae_bc_partner],nav 2018,Negative Phrase,Route migration queries to Migration campaign
+UAE – High intent [ae_bc_partner],nav to,Negative Phrase,Route migration queries to Migration campaign
+UAE – High intent [ae_bc_partner],dynamics gp,Negative Phrase,Route migration queries to Migration campaign
+UAE – High intent [ae_bc_partner],great plains,Negative Phrase,Route migration queries to Migration campaign
+UAE – High intent [ae_bc_partner],gp to,Negative Phrase,Route migration queries to Migration campaign
+UAE – High intent [ae_bc_partner],dynamics ax,Negative Phrase,Route migration queries to Migration campaign
+UAE – High intent [ae_bc_partner],ax 2012,Negative Phrase,Route migration queries to Migration campaign
+GCC Other – High intent [gcc_d365_partner],navision,Negative Phrase,Route migration queries to Migration campaign
+GCC Other – High intent [gcc_d365_partner],dynamics nav,Negative Phrase,Route migration queries to Migration campaign
+GCC Other – High intent [gcc_d365_partner],nav 2018,Negative Phrase,Route migration queries to Migration campaign
+GCC Other – High intent [gcc_d365_partner],nav to,Negative Phrase,Route migration queries to Migration campaign
+GCC Other – High intent [gcc_d365_partner],dynamics gp,Negative Phrase,Route migration queries to Migration campaign
+GCC Other – High intent [gcc_d365_partner],great plains,Negative Phrase,Route migration queries to Migration campaign
+GCC Other – High intent [gcc_d365_partner],gp to,Negative Phrase,Route migration queries to Migration campaign
+GCC Other – High intent [gcc_d365_partner],dynamics ax,Negative Phrase,Route migration queries to Migration campaign
+GCC Other – High intent [gcc_d365_partner],ax 2012,Negative Phrase,Route migration queries to Migration campaign
+India – High intent (metros) [in_bc_partner],navision,Negative Phrase,Route migration queries to Migration campaign
+India – High intent (metros) [in_bc_partner],dynamics nav,Negative Phrase,Route migration queries to Migration campaign
+India – High intent (metros) [in_bc_partner],nav 2018,Negative Phrase,Route migration queries to Migration campaign
+India – High intent (metros) [in_bc_partner],nav to,Negative Phrase,Route migration queries to Migration campaign
+India – High intent (metros) [in_bc_partner],dynamics gp,Negative Phrase,Route migration queries to Migration campaign
+India – High intent (metros) [in_bc_partner],great plains,Negative Phrase,Route migration queries to Migration campaign
+India – High intent (metros) [in_bc_partner],gp to,Negative Phrase,Route migration queries to Migration campaign
+India – High intent (metros) [in_bc_partner],dynamics ax,Negative Phrase,Route migration queries to Migration campaign
+India – High intent (metros) [in_bc_partner],ax 2012,Negative Phrase,Route migration queries to Migration campaign
+UAE – High intent [ae_bc_partner],e-invoicing,Negative Phrase,Route e-invoicing queries to UAE E-invoicing / India Tally
+UAE – High intent [ae_bc_partner],e invoicing,Negative Phrase,Route e-invoicing queries to UAE E-invoicing / India Tally
+UAE – High intent [ae_bc_partner],einvoicing,Negative Phrase,Route e-invoicing queries to UAE E-invoicing / India Tally
+UAE – High intent [ae_bc_partner],e-invoice,Negative Phrase,Route e-invoicing queries to UAE E-invoicing / India Tally
+UAE – High intent [ae_bc_partner],e invoice,Negative Phrase,Route e-invoicing queries to UAE E-invoicing / India Tally
+UAE – High intent [ae_bc_partner],peppol,Negative Phrase,Route e-invoicing queries to UAE E-invoicing / India Tally
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],e-invoicing,Negative Phrase,Route e-invoicing queries to UAE E-invoicing / India Tally
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],e invoicing,Negative Phrase,Route e-invoicing queries to UAE E-invoicing / India Tally
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],einvoicing,Negative Phrase,Route e-invoicing queries to UAE E-invoicing / India Tally
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],e-invoice,Negative Phrase,Route e-invoicing queries to UAE E-invoicing / India Tally
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],e invoice,Negative Phrase,Route e-invoicing queries to UAE E-invoicing / India Tally
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],peppol,Negative Phrase,Route e-invoicing queries to UAE E-invoicing / India Tally
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],zatca,Negative Phrase,Route to KSA / Tally campaigns
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],fatoora,Negative Phrase,Route to KSA / Tally campaigns
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],tally,Negative Phrase,Route to KSA / Tally campaigns
+India – High intent (metros) [in_bc_partner],tally,Negative Phrase,Route to India – Tally upgrade
+India – High intent (metros) [in_bc_partner],busy accounting,Negative Phrase,Route to India – Tally upgrade
+India – High intent (metros) [in_bc_partner],zoho books,Negative Phrase,Route to India – Tally upgrade
+India – Tally upgrade [in_tally_bc],tally prime,Negative Phrase,"Tally product/support/training intent, not ERP replacement"
+India – Tally upgrade [in_tally_bc],tally erp 9,Negative Phrase,"Tally product/support/training intent, not ERP replacement"
+India – Tally upgrade [in_tally_bc],tally on cloud,Negative Phrase,"Tally product/support/training intent, not ERP replacement"
+India – Tally upgrade [in_tally_bc],tally partner,Negative Phrase,"Tally product/support/training intent, not ERP replacement"
+India – Tally upgrade [in_tally_bc],tally dealer,Negative Phrase,"Tally product/support/training intent, not ERP replacement"
+India – Tally upgrade [in_tally_bc],tally renewal,Negative Phrase,"Tally product/support/training intent, not ERP replacement"
+India – Tally upgrade [in_tally_bc],tally customer care,Negative Phrase,"Tally product/support/training intent, not ERP replacement"
+India – Tally upgrade [in_tally_bc],tally shortcut,Negative Phrase,"Tally product/support/training intent, not ERP replacement"
+India – Tally upgrade [in_tally_bc],tally gst course,Negative Phrase,"Tally product/support/training intent, not ERP replacement"
+India – Tally upgrade [in_tally_bc],tally certificate,Negative Phrase,"Tally product/support/training intent, not ERP replacement"
+India – Tally upgrade [in_tally_bc],tally job,Negative Phrase,"Tally product/support/training intent, not ERP replacement"
+UAE – E-invoicing 2027 [ae_einvoicing_2027],saudi,Negative Phrase,Non-UAE e-invoicing regimes
+UAE – E-invoicing 2027 [ae_einvoicing_2027],ksa,Negative Phrase,Non-UAE e-invoicing regimes
+UAE – E-invoicing 2027 [ae_einvoicing_2027],riyadh,Negative Phrase,Non-UAE e-invoicing regimes
+UAE – E-invoicing 2027 [ae_einvoicing_2027],jeddah,Negative Phrase,Non-UAE e-invoicing regimes
+UAE – E-invoicing 2027 [ae_einvoicing_2027],zatca,Negative Phrase,Non-UAE e-invoicing regimes
+UAE – E-invoicing 2027 [ae_einvoicing_2027],india,Negative Phrase,Non-UAE e-invoicing regimes
+UAE – E-invoicing 2027 [ae_einvoicing_2027],bangalore,Negative Phrase,Non-UAE e-invoicing regimes
+UAE – E-invoicing 2027 [ae_einvoicing_2027],bengaluru,Negative Phrase,Non-UAE e-invoicing regimes
+UAE – E-invoicing 2027 [ae_einvoicing_2027],mumbai,Negative Phrase,Non-UAE e-invoicing regimes
+India – High intent (metros) [in_bc_partner],uae,Negative Phrase,GCC queries belong in GCC campaigns
+India – Tally upgrade [in_tally_bc],uae,Negative Phrase,GCC queries belong in GCC campaigns
+India – High intent (metros) [in_bc_partner],dubai,Negative Phrase,GCC queries belong in GCC campaigns
+India – Tally upgrade [in_tally_bc],dubai,Negative Phrase,GCC queries belong in GCC campaigns
+India – High intent (metros) [in_bc_partner],abu dhabi,Negative Phrase,GCC queries belong in GCC campaigns
+India – Tally upgrade [in_tally_bc],abu dhabi,Negative Phrase,GCC queries belong in GCC campaigns
+India – High intent (metros) [in_bc_partner],saudi,Negative Phrase,GCC queries belong in GCC campaigns
+India – Tally upgrade [in_tally_bc],saudi,Negative Phrase,GCC queries belong in GCC campaigns
+India – High intent (metros) [in_bc_partner],riyadh,Negative Phrase,GCC queries belong in GCC campaigns
+India – Tally upgrade [in_tally_bc],riyadh,Negative Phrase,GCC queries belong in GCC campaigns
+India – High intent (metros) [in_bc_partner],qatar,Negative Phrase,GCC queries belong in GCC campaigns
+India – Tally upgrade [in_tally_bc],qatar,Negative Phrase,GCC queries belong in GCC campaigns
+India – High intent (metros) [in_bc_partner],oman,Negative Phrase,GCC queries belong in GCC campaigns
+India – Tally upgrade [in_tally_bc],oman,Negative Phrase,GCC queries belong in GCC campaigns
+India – High intent (metros) [in_bc_partner],kuwait,Negative Phrase,GCC queries belong in GCC campaigns
+India – Tally upgrade [in_tally_bc],kuwait,Negative Phrase,GCC queries belong in GCC campaigns
+India – High intent (metros) [in_bc_partner],bahrain,Negative Phrase,GCC queries belong in GCC campaigns
+India – Tally upgrade [in_tally_bc],bahrain,Negative Phrase,GCC queries belong in GCC campaigns
+UAE – High intent [ae_bc_partner],india,Negative Phrase,India queries belong in India campaigns
+KSA – High intent (EN) [sa_d365_partner],india,Negative Phrase,India queries belong in India campaigns
+GCC Other – High intent [gcc_d365_partner],india,Negative Phrase,India queries belong in India campaigns
+UAE – High intent [ae_bc_partner],bangalore,Negative Phrase,India queries belong in India campaigns
+KSA – High intent (EN) [sa_d365_partner],bangalore,Negative Phrase,India queries belong in India campaigns
+GCC Other – High intent [gcc_d365_partner],bangalore,Negative Phrase,India queries belong in India campaigns
+UAE – High intent [ae_bc_partner],bengaluru,Negative Phrase,India queries belong in India campaigns
+KSA – High intent (EN) [sa_d365_partner],bengaluru,Negative Phrase,India queries belong in India campaigns
+GCC Other – High intent [gcc_d365_partner],bengaluru,Negative Phrase,India queries belong in India campaigns
+UAE – High intent [ae_bc_partner],mumbai,Negative Phrase,India queries belong in India campaigns
+KSA – High intent (EN) [sa_d365_partner],mumbai,Negative Phrase,India queries belong in India campaigns
+GCC Other – High intent [gcc_d365_partner],mumbai,Negative Phrase,India queries belong in India campaigns
+UAE – High intent [ae_bc_partner],delhi,Negative Phrase,India queries belong in India campaigns
+KSA – High intent (EN) [sa_d365_partner],delhi,Negative Phrase,India queries belong in India campaigns
+GCC Other – High intent [gcc_d365_partner],delhi,Negative Phrase,India queries belong in India campaigns
+UAE – High intent [ae_bc_partner],pune,Negative Phrase,India queries belong in India campaigns
+KSA – High intent (EN) [sa_d365_partner],pune,Negative Phrase,India queries belong in India campaigns
+GCC Other – High intent [gcc_d365_partner],pune,Negative Phrase,India queries belong in India campaigns
+UAE – High intent [ae_bc_partner],hyderabad,Negative Phrase,India queries belong in India campaigns
+KSA – High intent (EN) [sa_d365_partner],hyderabad,Negative Phrase,India queries belong in India campaigns
+GCC Other – High intent [gcc_d365_partner],hyderabad,Negative Phrase,India queries belong in India campaigns
+UAE – High intent [ae_bc_partner],chennai,Negative Phrase,India queries belong in India campaigns
+KSA – High intent (EN) [sa_d365_partner],chennai,Negative Phrase,India queries belong in India campaigns
+GCC Other – High intent [gcc_d365_partner],chennai,Negative Phrase,India queries belong in India campaigns
+UAE – High intent [ae_bc_partner],gst,Negative Phrase,India queries belong in India campaigns
+KSA – High intent (EN) [sa_d365_partner],gst,Negative Phrase,India queries belong in India campaigns
+GCC Other – High intent [gcc_d365_partner],gst,Negative Phrase,India queries belong in India campaigns

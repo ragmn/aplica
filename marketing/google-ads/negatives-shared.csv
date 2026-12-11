@@ -1,0 +1,175 @@
+Shared set name,Shared set type,Keyword,Criterion Type
+ERP-Universal,Negative keywords,job,Negative Broad
+ERP-Universal,Negative keywords,jobs,Negative Broad
+ERP-Universal,Negative keywords,career,Negative Broad
+ERP-Universal,Negative keywords,careers,Negative Broad
+ERP-Universal,Negative keywords,vacancy,Negative Broad
+ERP-Universal,Negative keywords,vacancies,Negative Broad
+ERP-Universal,Negative keywords,hiring,Negative Broad
+ERP-Universal,Negative keywords,recruitment,Negative Broad
+ERP-Universal,Negative keywords,recruiter,Negative Broad
+ERP-Universal,Negative keywords,salary,Negative Broad
+ERP-Universal,Negative keywords,salaries,Negative Broad
+ERP-Universal,Negative keywords,resume,Negative Broad
+ERP-Universal,Negative keywords,cv,Negative Broad
+ERP-Universal,Negative keywords,interview,Negative Broad
+ERP-Universal,Negative keywords,fresher,Negative Broad
+ERP-Universal,Negative keywords,freshers,Negative Broad
+ERP-Universal,Negative keywords,intern,Negative Broad
+ERP-Universal,Negative keywords,internship,Negative Broad
+ERP-Universal,Negative keywords,naukri,Negative Broad
+ERP-Universal,Negative keywords,indeed,Negative Broad
+ERP-Universal,Negative keywords,glassdoor,Negative Broad
+ERP-Universal,Negative keywords,bayt,Negative Broad
+ERP-Universal,Negative keywords,gulftalent,Negative Broad
+ERP-Universal,Negative keywords,monster,Negative Broad
+ERP-Universal,Negative keywords,ambitionbox,Negative Broad
+ERP-Universal,Negative keywords,freelance,Negative Broad
+ERP-Universal,Negative keywords,freelancer,Negative Broad
+ERP-Universal,Negative keywords,upwork,Negative Broad
+ERP-Universal,Negative keywords,fiverr,Negative Broad
+ERP-Universal,Negative keywords,training,Negative Broad
+ERP-Universal,Negative keywords,course,Negative Broad
+ERP-Universal,Negative keywords,courses,Negative Broad
+ERP-Universal,Negative keywords,class,Negative Broad
+ERP-Universal,Negative keywords,classes,Negative Broad
+ERP-Universal,Negative keywords,institute,Negative Broad
+ERP-Universal,Negative keywords,certification,Negative Broad
+ERP-Universal,Negative keywords,exam,Negative Broad
+ERP-Universal,Negative keywords,exams,Negative Broad
+ERP-Universal,Negative keywords,dumps,Negative Broad
+ERP-Universal,Negative keywords,syllabus,Negative Broad
+ERP-Universal,Negative keywords,udemy,Negative Broad
+ERP-Universal,Negative keywords,coursera,Negative Broad
+ERP-Universal,Negative keywords,simplilearn,Negative Broad
+ERP-Universal,Negative keywords,tutorial,Negative Broad
+ERP-Universal,Negative keywords,tutorials,Negative Broad
+ERP-Universal,Negative keywords,learn,Negative Broad
+ERP-Universal,Negative keywords,learning,Negative Broad
+ERP-Universal,Negative keywords,beginners,Negative Broad
+ERP-Universal,Negative keywords,youtube,Negative Broad
+ERP-Universal,Negative keywords,video,Negative Broad
+ERP-Universal,Negative keywords,videos,Negative Broad
+ERP-Universal,Negative keywords,free,Negative Broad
+ERP-Universal,Negative keywords,crack,Negative Broad
+ERP-Universal,Negative keywords,cracked,Negative Broad
+ERP-Universal,Negative keywords,torrent,Negative Broad
+ERP-Universal,Negative keywords,download,Negative Broad
+ERP-Universal,Negative keywords,pdf,Negative Broad
+ERP-Universal,Negative keywords,ppt,Negative Broad
+ERP-Universal,Negative keywords,ebook,Negative Broad
+ERP-Universal,Negative keywords,sample,Negative Broad
+ERP-Universal,Negative keywords,login,Negative Broad
+ERP-Universal,Negative keywords,password,Negative Broad
+ERP-Universal,Negative keywords,community,Negative Broad
+ERP-Universal,Negative keywords,forum,Negative Broad
+ERP-Universal,Negative keywords,reddit,Negative Broad
+ERP-Universal,Negative keywords,github,Negative Broad
+ERP-Universal,Negative keywords,docs,Negative Broad
+ERP-Universal,Negative keywords,documentation,Negative Broad
+ERP-Universal,Negative keywords,error,Negative Broad
+ERP-Universal,Negative keywords,wiki,Negative Broad
+ERP-Universal,Negative keywords,developer,Negative Broad
+ERP-Universal,Negative keywords,developers,Negative Broad
+ERP-Universal,Negative keywords,sdk,Negative Broad
+ERP-Universal,Negative keywords,x++,Negative Broad
+ERP-Universal,Negative keywords,student,Negative Broad
+ERP-Universal,Negative keywords,students,Negative Broad
+ERP-Universal,Negative keywords,mba,Negative Broad
+ERP-Universal,Negative keywords,thesis,Negative Broad
+ERP-Universal,Negative keywords,assignment,Negative Broad
+ERP-Universal,Negative keywords,uk,Negative Broad
+ERP-Universal,Negative keywords,london,Negative Broad
+ERP-Universal,Negative keywords,usa,Negative Broad
+ERP-Universal,Negative keywords,australia,Negative Broad
+ERP-Universal,Negative keywords,canada,Negative Broad
+ERP-Universal,Negative keywords,pay scale,Negative Phrase
+ERP-Universal,Negative keywords,remote job,Negative Phrase
+ERP-Universal,Negative keywords,part time,Negative Phrase
+ERP-Universal,Negative keywords,linkedin jobs,Negative Phrase
+ERP-Universal,Negative keywords,interview questions,Negative Phrase
+ERP-Universal,Negative keywords,microsoft learn,Negative Phrase
+ERP-Universal,Negative keywords,step by step,Negative Phrase
+ERP-Universal,Negative keywords,demo data,Negative Phrase
+ERP-Universal,Negative keywords,log in,Negative Phrase
+ERP-Universal,Negative keywords,sign in,Negative Phrase
+ERP-Universal,Negative keywords,portal login,Negative Phrase
+ERP-Universal,Negative keywords,support number,Negative Phrase
+ERP-Universal,Negative keywords,customer care,Negative Phrase
+ERP-Universal,Negative keywords,helpline,Negative Phrase
+ERP-Universal,Negative keywords,phone number,Negative Phrase
+ERP-Universal,Negative keywords,stack overflow,Negative Phrase
+ERP-Universal,Negative keywords,api documentation,Negative Phrase
+ERP-Universal,Negative keywords,not working,Negative Phrase
+ERP-Universal,Negative keywords,how to,Negative Phrase
+ERP-Universal,Negative keywords,what is,Negative Phrase
+ERP-Universal,Negative keywords,meaning,Negative Phrase
+ERP-Universal,Negative keywords,definition,Negative Phrase
+ERP-Universal,Negative keywords,release notes,Negative Phrase
+ERP-Universal,Negative keywords,version history,Negative Phrase
+ERP-Universal,Negative keywords,al language,Negative Phrase
+ERP-Universal,Negative keywords,project report,Negative Phrase
+ERP-Universal,Negative keywords,internship report,Negative Phrase
+ERP-Universal,Negative keywords,mb-800,Negative Phrase
+ERP-Universal,Negative keywords,mb-310,Negative Phrase
+ERP-Universal,Negative keywords,mb-330,Negative Phrase
+ERP-Universal,Negative keywords,mb-335,Negative Phrase
+ERP-Universal,Negative keywords,mb-500,Negative Phrase
+ERP-Universal,Negative keywords,mb-820,Negative Phrase
+ERP-Universal,Negative keywords,mb-910,Negative Phrase
+ERP-Universal,Negative keywords,mb-920,Negative Phrase
+ERP-Universal,Negative keywords,pl-200,Negative Phrase
+ERP-Universal,Negative keywords,pl-300,Negative Phrase
+ERP-Universal,Negative keywords,fatoora portal,Negative Phrase
+ERP-Universal,Negative keywords,zatca login,Negative Phrase
+ERP-Universal,Negative keywords,zatca vat return,Negative Phrase
+ERP-Universal,Negative keywords,zatca registration,Negative Phrase
+ERP-Universal,Negative keywords,zatca contact,Negative Phrase
+ERP-Universal,Negative keywords,einvoice1,Negative Phrase
+ERP-Universal,Negative keywords,irp login,Negative Phrase
+ERP-Universal,Negative keywords,gst portal,Negative Phrase
+ERP-Universal,Negative keywords,gst login,Negative Phrase
+ERP-Universal,Negative keywords,eway bill,Negative Phrase
+ERP-Universal,Negative keywords,e way bill,Negative Phrase
+ERP-Universal,Negative keywords,fta login,Negative Phrase
+ERP-Universal,Negative keywords,emaratax,Negative Phrase
+ERP-Universal,Negative keywords,tax invoice format,Negative Phrase
+ERP-Universal,Negative keywords,tally prime price,Negative Phrase
+ERP-Universal,Negative keywords,tally price,Negative Phrase
+ERP-Universal,Negative keywords,tally download,Negative Phrase
+ERP-Universal,Negative keywords,tally crack,Negative Phrase
+ERP-Universal,Negative keywords,tally course,Negative Phrase
+ERP-Universal,Negative keywords,busy software,Negative Phrase
+ERP-Universal,Negative keywords,vyapar,Negative Phrase
+ERP-Universal,Negative keywords,marg erp,Negative Phrase
+ERP-Universal,Negative keywords,khatabook,Negative Phrase
+ERP-Universal,Negative keywords,billing software,Negative Phrase
+ERP-Universal,Negative keywords,invoice app,Negative Phrase
+ERP-Universal,Negative keywords,accounting app,Negative Phrase
+ERP-Universal,Negative keywords,trial version,Negative Phrase
+ERP-Universal,Negative keywords,free trial,Negative Phrase
+ERP-Universal,Negative keywords,dynamic,Negative Exact
+ERP-Universal,Negative keywords,dynamics,Negative Exact
+ERP-Universal,Negative keywords,erp,Negative Exact
+ERP-Universal,Negative keywords,what is erp,Negative Exact
+ERP-Universal,Negative keywords,business central,Negative Exact
+ERP-Universal,Negative keywords,dynamics 365,Negative Exact
+ERP-Universal,Negative keywords,trial,Negative Exact
+Brand-Hygiene,Negative keywords,jobs,Negative Broad
+Brand-Hygiene,Negative keywords,job,Negative Broad
+Brand-Hygiene,Negative keywords,careers,Negative Broad
+Brand-Hygiene,Negative keywords,career,Negative Broad
+Brand-Hygiene,Negative keywords,salary,Negative Broad
+Brand-Hygiene,Negative keywords,salaries,Negative Broad
+Brand-Hygiene,Negative keywords,interview,Negative Broad
+Brand-Hygiene,Negative keywords,vacancy,Negative Broad
+Brand-Hygiene,Negative keywords,hiring,Negative Broad
+Brand-Hygiene,Negative keywords,glassdoor,Negative Broad
+Brand-Hygiene,Negative keywords,ambitionbox,Negative Broad
+Brand-Hygiene,Negative keywords,naukri,Negative Broad
+Brand-Hygiene,Negative keywords,linkedin,Negative Broad
+Brand-Hygiene,Negative keywords,payslip,Negative Broad
+Brand-Hygiene,Negative keywords,employee,Negative Broad
+Brand-Hygiene,Negative keywords,employees,Negative Broad
+Brand-Hygiene,Negative keywords,login,Negative Broad
+Brand-Hygiene,Negative keywords,internship,Negative Broad

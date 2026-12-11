@@ -1,0 +1,62 @@
+Campaign,Ad Schedule,Day,Start time,End time,Bid adjustment,Local market time
+UAE – High intent [ae_bc_partner],(Monday[08:00-20:00]),Monday,08:00,20:00,0%,GST = local
+UAE – High intent [ae_bc_partner],(Tuesday[08:00-20:00]),Tuesday,08:00,20:00,0%,GST = local
+UAE – High intent [ae_bc_partner],(Wednesday[08:00-20:00]),Wednesday,08:00,20:00,0%,GST = local
+UAE – High intent [ae_bc_partner],(Thursday[08:00-20:00]),Thursday,08:00,20:00,0%,GST = local
+UAE – High intent [ae_bc_partner],(Friday[08:00-13:00]),Friday,08:00,13:00,0%,GST = local
+UAE – High intent [ae_bc_partner],(Friday[13:00-20:00]),Friday,13:00,20:00,-30%,GST = local
+UAE – High intent [ae_bc_partner],(Saturday[09:00-18:00]),Saturday,09:00,18:00,-40%,GST = local
+UAE – High intent [ae_bc_partner],(Sunday[09:00-18:00]),Sunday,09:00,18:00,-40%,GST = local
+UAE – High intent [ae_bc_partner],(Monday[20:00-23:00]),Monday,20:00,23:00,-50%,GST = local
+UAE – High intent [ae_bc_partner],(Tuesday[20:00-23:00]),Tuesday,20:00,23:00,-50%,GST = local
+UAE – High intent [ae_bc_partner],(Wednesday[20:00-23:00]),Wednesday,20:00,23:00,-50%,GST = local
+UAE – High intent [ae_bc_partner],(Thursday[20:00-23:00]),Thursday,20:00,23:00,-50%,GST = local
+UAE – High intent [ae_bc_partner],(Friday[20:00-23:00]),Friday,20:00,23:00,-50%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Monday[08:00-20:00]),Monday,08:00,20:00,0%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Tuesday[08:00-20:00]),Tuesday,08:00,20:00,0%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Wednesday[08:00-20:00]),Wednesday,08:00,20:00,0%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Thursday[08:00-20:00]),Thursday,08:00,20:00,0%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Friday[08:00-13:00]),Friday,08:00,13:00,0%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Friday[13:00-20:00]),Friday,13:00,20:00,-30%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Saturday[09:00-18:00]),Saturday,09:00,18:00,-40%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Sunday[09:00-18:00]),Sunday,09:00,18:00,-40%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Monday[20:00-23:00]),Monday,20:00,23:00,-50%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Tuesday[20:00-23:00]),Tuesday,20:00,23:00,-50%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Wednesday[20:00-23:00]),Wednesday,20:00,23:00,-50%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Thursday[20:00-23:00]),Thursday,20:00,23:00,-50%,GST = local
+UAE – E-invoicing 2027 [ae_einvoicing_2027],(Friday[20:00-23:00]),Friday,20:00,23:00,-50%,GST = local
+KSA – High intent (EN) [sa_d365_partner],(Sunday[09:00-22:00]),Sunday,09:00,22:00,0%,local = GST - 1h
+KSA – High intent (EN) [sa_d365_partner],(Monday[09:00-22:00]),Monday,09:00,22:00,0%,local = GST - 1h
+KSA – High intent (EN) [sa_d365_partner],(Tuesday[09:00-22:00]),Tuesday,09:00,22:00,0%,local = GST - 1h
+KSA – High intent (EN) [sa_d365_partner],(Wednesday[09:00-22:00]),Wednesday,09:00,22:00,0%,local = GST - 1h
+KSA – High intent (EN) [sa_d365_partner],(Thursday[09:00-22:00]),Thursday,09:00,22:00,0%,local = GST - 1h
+KSA – High intent (EN) [sa_d365_partner],(Friday[10:00-22:00]),Friday,10:00,22:00,-50%,local = GST - 1h
+KSA – High intent (EN) [sa_d365_partner],(Saturday[10:00-22:00]),Saturday,10:00,22:00,-50%,local = GST - 1h
+GCC Other – High intent [gcc_d365_partner],(Sunday[08:00-22:00]),Sunday,08:00,22:00,0%,QA/KW/BH = GST - 1h; OM = GST
+GCC Other – High intent [gcc_d365_partner],(Monday[08:00-22:00]),Monday,08:00,22:00,0%,QA/KW/BH = GST - 1h; OM = GST
+GCC Other – High intent [gcc_d365_partner],(Tuesday[08:00-22:00]),Tuesday,08:00,22:00,0%,QA/KW/BH = GST - 1h; OM = GST
+GCC Other – High intent [gcc_d365_partner],(Wednesday[08:00-22:00]),Wednesday,08:00,22:00,0%,QA/KW/BH = GST - 1h; OM = GST
+GCC Other – High intent [gcc_d365_partner],(Thursday[08:00-22:00]),Thursday,08:00,22:00,0%,QA/KW/BH = GST - 1h; OM = GST
+GCC Other – High intent [gcc_d365_partner],(Friday[10:00-22:00]),Friday,10:00,22:00,-50%,QA/KW/BH = GST - 1h; OM = GST
+GCC Other – High intent [gcc_d365_partner],(Saturday[10:00-22:00]),Saturday,10:00,22:00,-50%,QA/KW/BH = GST - 1h; OM = GST
+India – High intent (metros) [in_bc_partner],(Monday[07:30-18:30]),Monday,07:30,18:30,0%,IST = GST + 1h30
+India – High intent (metros) [in_bc_partner],(Tuesday[07:30-18:30]),Tuesday,07:30,18:30,0%,IST = GST + 1h30
+India – High intent (metros) [in_bc_partner],(Wednesday[07:30-18:30]),Wednesday,07:30,18:30,0%,IST = GST + 1h30
+India – High intent (metros) [in_bc_partner],(Thursday[07:30-18:30]),Thursday,07:30,18:30,0%,IST = GST + 1h30
+India – High intent (metros) [in_bc_partner],(Friday[07:30-18:30]),Friday,07:30,18:30,0%,IST = GST + 1h30
+India – High intent (metros) [in_bc_partner],(Saturday[07:30-18:30]),Saturday,07:30,18:30,0%,IST = GST + 1h30
+India – High intent (metros) [in_bc_partner],(Sunday[07:30-18:30]),Sunday,07:30,18:30,-50%,IST = GST + 1h30
+India – Tally upgrade [in_tally_bc],(Monday[07:30-18:30]),Monday,07:30,18:30,0%,IST = GST + 1h30
+India – Tally upgrade [in_tally_bc],(Tuesday[07:30-18:30]),Tuesday,07:30,18:30,0%,IST = GST + 1h30
+India – Tally upgrade [in_tally_bc],(Wednesday[07:30-18:30]),Wednesday,07:30,18:30,0%,IST = GST + 1h30
+India – Tally upgrade [in_tally_bc],(Thursday[07:30-18:30]),Thursday,07:30,18:30,0%,IST = GST + 1h30
+India – Tally upgrade [in_tally_bc],(Friday[07:30-18:30]),Friday,07:30,18:30,0%,IST = GST + 1h30
+India – Tally upgrade [in_tally_bc],(Saturday[07:30-18:30]),Saturday,07:30,18:30,0%,IST = GST + 1h30
+India – Tally upgrade [in_tally_bc],(Sunday[07:30-18:30]),Sunday,07:30,18:30,-50%,IST = GST + 1h30
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],(Monday[07:30-22:00]),Monday,07:30,22:00,0%,mixed
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],(Tuesday[07:30-22:00]),Tuesday,07:30,22:00,0%,mixed
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],(Wednesday[07:30-22:00]),Wednesday,07:30,22:00,0%,mixed
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],(Thursday[07:30-22:00]),Thursday,07:30,22:00,0%,mixed
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],(Friday[07:30-22:00]),Friday,07:30,22:00,0%,mixed
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],(Saturday[07:30-22:00]),Saturday,07:30,22:00,0%,mixed
+Migration – NAV/GP/AX (GCC+IN) [gccin_navgp_migration],(Sunday[07:30-22:00]),Sunday,07:30,22:00,0%,mixed

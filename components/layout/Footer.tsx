@@ -1,29 +1,19 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Mail, Phone } from 'lucide-react'
-import { footerLinks } from '@/data/navigation'
+import { Mail, Phone, MessageCircle, BadgeCheck } from 'lucide-react'
+import { footerLinks, PRIMARY_CTA, RESPONSE_PROMISE } from '@/data/navigation'
+import { company, offices, credentials, whatsappLink } from '@/data/company'
+import { NewsletterForm } from '@/components/common/NewsletterForm'
 
-function MicrosoftWindowsIcon({ size = 14 }: { size?: number }) {
-  const half = size * 0.46
-  const gap = size * 0.07
-  const q = half - gap / 2
-
-  return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} fill="none" aria-hidden>
-      <rect x="0" y="0" width={q} height={q} fill="#F25022" />
-      <rect x={q + gap} y="0" width={q} height={q} fill="#7FBA00" />
-      <rect x="0" y={q + gap} width={q} height={q} fill="#00A4EF" />
-      <rect x={q + gap} y={q + gap} width={q} height={q} fill="#FFB900" />
-    </svg>
-  )
-}
-
+// Only claims we can evidence. The Solutions Partner designation is shown only
+// once verified in Partner Center (data/company.ts credentials).
 const trustBadges = [
-  'Microsoft Solutions Partner',
-  'GDPR Compliant',
-  'ICO Registered',
-  'ISO 27001 Certified',
+  ...(credentials.solutionsPartnerVerified ? [credentials.solutionsPartnerLabel] : []),
+  ...(credentials.cspPartner ? ['Microsoft Cloud Solution Provider (CSP)'] : []),
+  'Offices in Dubai and Bengaluru',
 ]
+
+const footerOffices = [offices.uae, offices.india]
 
 export function Footer() {
   const year = new Date().getFullYear()
@@ -33,7 +23,7 @@ export function Footer() {
 
       {/* Main footer grid */}
       <div className="container-xl py-16 md:py-20">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-5">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
 
           {/* Col 1: Brand */}
           <div className="col-span-2 md:col-span-1">
@@ -41,7 +31,7 @@ export function Footer() {
               <span className="inline-block rounded" style={{ background: '#000', padding: '10px' }}>
                 <Image
                   src="/logo.png"
-                  alt="Aplica Technology"
+                  alt={company.brand}
                   width={1486}
                   height={567}
                   style={{ height: '1.875rem', width: 'auto', display: 'block' }}
@@ -49,33 +39,46 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-slate-500" style={{ maxWidth: '16rem' }}>
-              Microsoft 365 implementation partner for organisations across the UK and Europe.
-              Certified CSP and AI Cloud Partner.
+              Microsoft Dynamics 365 partner for the GCC and India. Business Central, Finance &amp;
+              Operations and CRM implementation, upgrades and support.
             </p>
 
             {/* Social icons */}
             <div className="mt-6 flex items-center gap-2">
               <a
-                href="https://www.linkedin.com/company/aplica-technology"
+                href={company.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow Aplica on LinkedIn"
+                data-cta="footer_linkedin"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-400 transition-colors hover:border-slate-300 hover:text-slate-700"
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
               </a>
               <a
-                href="https://twitter.com/aplicatech"
+                href={company.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Follow Aplica on X (Twitter)"
+                aria-label="Follow Aplica on Facebook"
+                data-cta="footer_facebook"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-400 transition-colors hover:border-slate-300 hover:text-slate-700"
               >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.91-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
               </a>
               <a
-                href="mailto:hello@aplicatech.com"
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat with Aplica on WhatsApp"
+                data-cta="footer_whatsapp_icon"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-400 transition-colors hover:border-slate-300 hover:text-slate-700"
+              >
+                <MessageCircle size={15} aria-hidden />
+              </a>
+              <a
+                href={`mailto:${company.primaryEmail}`}
                 aria-label="Email Aplica"
+                data-cta="footer_email_icon"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-400 transition-colors hover:border-slate-300 hover:text-slate-700"
               >
                 <Mail size={15} aria-hidden />
@@ -85,53 +88,22 @@ export function Footer() {
             {/* Newsletter */}
             <div className="mt-6">
               <p className="mb-1.5 text-xs font-semibold text-slate-700">Monthly ERP insights</p>
-              <p className="mb-3 text-xs text-slate-400">No spam. Unsubscribe any time.</p>
-              <div className="flex flex-col gap-2">
-                <input
-                  type="email"
-                  placeholder="your@email.com"
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-700 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
-                  aria-label="Email for newsletter"
-                />
-                <button
-                  className="w-full rounded-lg py-2.5 text-xs font-bold text-white transition-opacity hover:opacity-90"
-                  style={{ background: '#006CF7' }}
-                  type="button"
-                  aria-label="Subscribe to newsletter"
-                >
-                  Join the newsletter
-                </button>
+              <p className="mb-3 text-xs text-slate-500">No spam. Unsubscribe any time.</p>
+              {/* NEWSLETTER_FORM_SLOT */}
+              <div>
+                <NewsletterForm />
               </div>
             </div>
           </div>
 
-          {/* Col 2: Services */}
-          <div>
-            <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-400">
-              Services
-            </h2>
-            <ul className="space-y-2.5" role="list">
-              {footerLinks.services.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-slate-500 transition-colors hover:text-slate-900"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 3: Solutions */}
+          {/* Col 2: Solutions (the six core services) */}
           <div>
             <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-400">
               Solutions
             </h2>
             <ul className="space-y-2.5" role="list">
               {footerLinks.solutions.map((link) => (
-                <li key={link.href}>
+                <li key={link.href + link.label}>
                   <Link
                     href={link.href}
                     className="text-sm text-slate-500 transition-colors hover:text-slate-900"
@@ -143,7 +115,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 4: Company */}
+          {/* Col 3: Company + Resources */}
           <div>
             <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-400">
               Company
@@ -178,36 +150,54 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 5: Contact */}
+          {/* Col 4: Contact */}
           <div>
             <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-400">
               Contact
             </h2>
-            <div className="space-y-3">
+            <div className="space-y-5">
+              {footerOffices.map((o) => (
+                <div key={o.id} className="space-y-2">
+                  <p className="text-xs font-semibold text-slate-700">{o.locality}, {o.countryName}</p>
+                  <a
+                    href={`tel:${o.phoneE164}`}
+                    data-cta={`footer_call_${o.id}`}
+                    className="flex items-center gap-2 text-sm text-slate-500 transition-colors hover:text-slate-900"
+                  >
+                    <Phone size={13} aria-hidden />
+                    {o.phoneDisplay}
+                  </a>
+                  <a
+                    href={whatsappLink(o)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta={`footer_whatsapp_${o.id}`}
+                    className="flex items-center gap-2 text-sm text-slate-500 transition-colors hover:text-slate-900"
+                  >
+                    <MessageCircle size={13} aria-hidden />
+                    WhatsApp {o.whatsappDisplay}
+                  </a>
+                </div>
+              ))}
               <a
-                href="tel:+442000000000"
-                className="flex items-center gap-2 text-sm text-slate-500 transition-colors hover:text-slate-900"
-              >
-                <Phone size={13} aria-hidden />
-                +44 20 0000 0000
-              </a>
-              <a
-                href="mailto:hello@aplicatech.com"
+                href={`mailto:${company.primaryEmail}`}
+                data-cta="footer_email"
                 className="flex items-center gap-2 text-sm text-slate-500 transition-colors hover:text-slate-900"
               >
                 <Mail size={13} aria-hidden />
-                hello@aplicatech.com
+                {company.primaryEmail}
               </a>
             </div>
 
             <div className="mt-8">
               <Link
-                href="/contact#book"
+                href={PRIMARY_CTA.href}
                 className="btn-primary w-full justify-center text-sm"
-                data-cta="footer-book-call"
+                data-cta="footer_primary"
               >
-                Book a Free Call
+                {PRIMARY_CTA.label}
               </Link>
+              <p className="mt-2 text-center text-xs text-slate-400">{RESPONSE_PROMISE}</p>
             </div>
           </div>
         </div>
@@ -221,8 +211,8 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-4">
               {trustBadges.map((b) => (
                 <div key={b} className="flex items-center gap-1.5">
-                  <MicrosoftWindowsIcon size={12} />
-                  <span className="text-xs font-medium text-slate-400">{b}</span>
+                  <BadgeCheck size={12} className="text-slate-400" aria-hidden />
+                  <span className="text-xs font-medium text-slate-500">{b}</span>
                 </div>
               ))}
             </div>
@@ -247,7 +237,7 @@ export function Footer() {
       <div className="border-t border-slate-100 bg-slate-50">
         <div className="container-xl py-4">
           <p className="text-center text-xs text-slate-400">
-            © {year} Aplica Technology Ltd. All rights reserved. Registered in England &amp; Wales.
+            © {year} {offices.uae.legalName} (Dubai, UAE) · {offices.india.legalName} (Bengaluru, India). All rights reserved.
           </p>
         </div>
       </div>

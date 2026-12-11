@@ -1,5 +1,8 @@
 // ─── Core Types ──────────────────────────────────────────────────────────────
 
+/** Countries a case study or testimonial can be tagged with (GCC + India only). */
+export type ClientCountry = 'UAE' | 'KSA' | 'Qatar' | 'Oman' | 'Kuwait' | 'Bahrain' | 'India'
+
 export interface NavItem {
   label: string
   href: string
@@ -33,13 +36,19 @@ export interface CaseStudy {
   slug: string
   title: string
   client: string
-  country: 'UK' | 'US' | 'UAE' | 'India'
+  country: ClientCountry
   industry: string
   image: string
   logoSrc?: string
   challenge: string
   solution: string
   results: string
+  /** Short, CTA-led meta description (≤160 chars). Falls back to `challenge`. */
+  metaDescription?: string
+  /**
+   * Outcome highlights. Numeric values only when backed by a source document;
+   * otherwise qualitative. At least one entry is required (cards lead with [0]).
+   */
   metrics: {
     label: string
     value: string
@@ -59,7 +68,7 @@ export interface Testimonial {
   author: string
   role: string
   company: string
-  country: 'UK' | 'US' | 'UAE' | 'India'
+  country: ClientCountry
   logoSrc?: string
   avatarSrc?: string
 }
@@ -69,8 +78,10 @@ export interface LeadMagnet {
   icon: string
   title: string
   description: string
-  fileName: string // file in /public/downloads/
+  fileName: string // served via the gated download route (see LEADS builder)
   category: 'guide' | 'calculator' | 'checklist'
+  /** Internal note: content of the file must be rebuilt before launch. */
+  contentStatus?: 'current' | 'needs-rebuild'
 }
 
 export interface InsightPost {
