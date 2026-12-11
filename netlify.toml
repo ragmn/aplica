@@ -381,20 +381,6 @@
   status = 410
   force = true
 
-# ?action=login|register -> same path without the parameter
-
-[[redirects]]
-  from = "/*"
-  to = "/:splat"
-  status = 301
-  force = true
-  query = {action = "login"}
-
-[[redirects]]
-  from = "/*"
-  to = "/:splat"
-  status = 301
-  force = true
-  query = {action = "register"}
+# ?action= -> same path without the parameter
 
 # END GENERATED LEGACY RULES

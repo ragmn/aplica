@@ -557,15 +557,9 @@
     ]
   },
   "stripQuery": {
-    "$comment": "WordPress login/register query variants that were in the old sitemap: 301 to the same path without the parameter. Netlify rule (netlify.toml, generated) matches only when `action` is the ONLY query parameter; other combinations fall through to the page, whose canonical tag covers them.",
+    "$comment": "Disabled 2026-12-11: on Netlify a rule matching ?action=… cannot drop the query string, so it looped (verified on aplica-draft.netlify.app). Old WordPress ?action=login|register URLs now render the page, whose canonical tag points to the clean URL. Keep values empty unless a non-looping strategy is available.",
     "key": "action",
-    "values": [
-      "login",
-      "register"
-    ],
-    "samples": [
-      "/contact?action=login",
-      "/about?action=register"
-    ]
+    "values": [],
+    "samples": []
   }
 }
