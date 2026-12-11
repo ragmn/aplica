@@ -4,6 +4,8 @@ import { HeroSection } from '@/components/sections/HeroSection'
 import { TrustBar } from '@/components/sections/TrustBar'
 import { ServicesGrid } from '@/components/sections/ServicesGrid'
 import { CaseStudiesPreview } from '@/components/sections/CaseStudiesPreview'
+import { TestimonialsSection } from '@/components/sections/TestimonialsSection'
+import { LeadMagnetsSection } from '@/components/sections/LeadMagnetsSection'
 import { FinalCTASection } from '@/components/sections/FinalCTASection'
 
 export const metadata: Metadata = {
@@ -16,10 +18,10 @@ export const metadata: Metadata = {
 }
 
 /**
- * Homepage: five sections, one job each (marketing/content-strategy.md §2.1).
- * Do not add a sixth without removing one. Guides live on /insights#resources,
- * FAQs on /contact#faq. Statically generated; all sections are server
- * components except the contact form.
+ * Homepage sections, one job each. Testimonials and the gated downloads were
+ * restored at the owner's request (2026-12-11). Downloads submit through
+ * /api/lead to the HubSpot lead-magnet form, then deliver a signed file link.
+ * FAQs live on /contact#faq.
  */
 export default function HomePage() {
   return (
@@ -33,10 +35,16 @@ export default function HomePage() {
       {/* 3. Six core services + industry chips (#services) */}
       <ServicesGrid />
 
-      {/* 4. Proof: 2 case studies + 1 testimonial (#case-studies) */}
+      {/* 4. Case studies with results (#case-studies) */}
       <CaseStudiesPreview />
 
-      {/* 5. Contact form + direct lines + cost-guide link (#contact) */}
+      {/* 5. Client testimonials carousel (#testimonials) */}
+      <TestimonialsSection />
+
+      {/* 6. Gated guides: HubSpot lead-magnet form → signed download (#resources) */}
+      <LeadMagnetsSection formLocation="home_resources" />
+
+      {/* 7. Contact form + direct lines (#contact) */}
       <FinalCTASection />
     </>
   )
