@@ -21,7 +21,7 @@ export function ProofBlock({ id, tone, title, intro, badges, logos, footnote }: 
       {badges.length > 0 && (
         <ul className="flex flex-wrap gap-3" role="list">
           {badges.map((b) => (
-            <li key={b} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-card">
+            <li key={b} className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-sm font-semibold text-slate-800 shadow-card">
               <ShieldCheck size={16} className="text-cta" aria-hidden />
               {b}
             </li>

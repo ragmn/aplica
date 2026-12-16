@@ -81,26 +81,26 @@ export function NewsletterForm({ className }: { className?: string }) {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Your work email"
           aria-invalid={!!error}
-          className="min-w-0 flex-1 rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500"
+          className="min-w-0 flex-1 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none transition-colors focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500"
         />
         <button
           type="submit"
           disabled={status === 'loading'}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cta-dark disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-cta px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cta-dark disabled:opacity-60"
         >
           {status === 'loading' ? <Loader2 size={14} className="animate-spin" aria-hidden /> : null}
           Subscribe
         </button>
       </div>
       {error && (
-        <p role="alert" className="mt-2 text-xs text-red-400">
+        <p role="alert" className="mt-2 text-xs text-brand-400">
           {error}
         </p>
       )}
-      <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+      <p className="mt-2 text-[11px] leading-relaxed text-white/40">
         By subscribing, you agree to receive Dynamics 365 insights from Aplica Technologies. You can unsubscribe at
         any time. See our{' '}
-        <Link href="/privacy" className="underline hover:text-slate-300">
+        <Link href="/privacy" className="underline hover:text-white">
           Privacy Policy
         </Link>
         .

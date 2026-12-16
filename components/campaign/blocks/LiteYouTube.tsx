@@ -32,7 +32,7 @@ export function LiteYouTube({ id, title }: { id: string; title: string }) {
         setActive(true)
         track('video_start', { video_title: title, video_provider: 'youtube', video_id: id })
       }}
-      className="group relative block aspect-video w-full overflow-hidden rounded-3xl bg-slate-900 shadow-card"
+      className="group relative block aspect-video w-full overflow-hidden rounded-3xl bg-night-900 shadow-card"
       aria-label={`Play video: ${title}`}
       data-cta="lp_video_play"
       data-cta-location="section"

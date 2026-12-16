@@ -1,174 +1,115 @@
-'use client'
-
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
-import { ArrowRight, TrendingUp } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { caseStudies } from '@/data/caseStudies'
 import { stats } from '@/data/company'
+import { cn } from '@/lib/utils'
+import { Reveal } from '@/components/common/Reveal'
+
+/**
+ * Homepage proof (#case-studies): one featured case study and two more,
+ * GCC first, then India. Metrics come from data/caseStudies.ts only.
+ */
+const featuredSlugs = [
+  'seven-tides-property-uae',
+  'food-manufacturer-d365-bc-traceability',
+  'sdpl-manufacturing-mrp-d365',
+]
 
 export function CaseStudiesPreview() {
-  return (
-    <section id="case-studies" className="section-padding bg-white" aria-labelledby="case-studies-heading">
-      <div className="container-xl">
+  const picks = featuredSlugs
+    .map((slug) => caseStudies.find((c) => c.slug === slug))
+    .filter((c): c is (typeof caseStudies)[number] => Boolean(c))
+  const items = picks.length === 3 ? picks : caseStudies.slice(0, 3)
 
-        {/* Section header */}
+  return (
+    <section id="case-studies" className="section-padding bg-[#080809]" aria-labelledby="case-studies-heading">
+      <div className="container-xl">
         <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <span className="eyebrow mb-5">Proven Delivery</span>
-            <h2
-              id="case-studies-heading"
-              className="mt-5 font-display font-extrabold text-slate-900"
-              style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: 1.1, letterSpacing: '-0.025em' }}
-            >
-              Real implementations.
-              <span
-                className="block"
-                style={{
-                  backgroundImage: 'linear-gradient(135deg, #1d4ed8 0%, #006CF7 60%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
-              >
-                Measurable outcomes.
-              </span>
+            <span className="eyebrow">Proven delivery</span>
+            <h2 id="case-studies-heading" className="display-lg mt-5 text-white">
+              Real implementations. <span className="gradient-text-red">Measurable outcomes.</span>
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-slate-500">
-              {stats.yearsExperience}+ years of Dynamics 365 delivery across manufacturing, food and beverage,
-              real estate, energy and services in the GCC and India.
+            <p className="mt-5 text-lg leading-relaxed text-white/55">
+              {stats.projectsDelivered} Dynamics projects across manufacturing, food and beverage, real estate,
+              energy and services in the GCC and India.
             </p>
           </div>
 
           <Link
             href="/case-studies"
             data-cta="case_studies_all"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-700 transition-all hover:border-slate-300 hover:text-slate-900"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white/5 hover:ring-brand-500/60"
           >
             All case studies
-            <ArrowRight size={14} aria-hidden />
+            <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           </Link>
         </div>
 
-        {/* Case study cards */}
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {caseStudies.map((cs, i) => (
-            <motion.article
-              key={cs.slug}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 }}
-              className="group flex flex-col overflow-hidden rounded-3xl bg-white"
-              style={{ boxShadow: '0 1px 4px rgba(0,0,0,0.05), 0 8px 32px rgba(0,0,0,0.08)' }}
-            >
-              {/* Cover image */}
-              <div className="relative h-48 w-full overflow-hidden">
-                <Image
-                  src={cs.image}
-                  alt={cs.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{ background: 'linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.35) 100%)' }}
-                />
-              </div>
-
-              {/* Top: sector + challenge */}
-              <div className="p-8 pb-0">
-                <div className="mb-5 flex items-center gap-3">
-                  <span
-                    className="rounded-full px-3 py-1 text-xs font-bold"
-                    style={{ background: '#eff6ff', color: '#006CF7' }}
-                  >
-                    {cs.industry}
-                  </span>
-                  <span className="text-xs text-slate-400">{cs.country}</span>
-                </div>
-
-                {/* Challenge */}
-                <div className="mb-4">
-                  <p className="mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                    Challenge
-                  </p>
-                  <p className="text-sm leading-relaxed text-slate-700">{cs.challenge}</p>
-                </div>
-              </div>
-
-              {/* Divider */}
-              <div className="mx-8 my-4 h-px bg-slate-100" />
-
-              {/* Results */}
-              <div className="px-8 pb-6">
-                <div className="mb-4 flex items-center gap-2">
-                  <TrendingUp size={14} style={{ color: '#006CF7' }} aria-hidden />
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                    Results
-                  </p>
-                </div>
-
-                {/* Metrics */}
-                <div className="mb-6 grid grid-cols-3 gap-3">
-                  {cs.metrics.map((m) => (
-                    <div
-                      key={m.label}
-                      className="flex flex-col rounded-2xl p-3"
-                      style={{ background: '#f8faff' }}
-                    >
-                      <p
-                        className="font-display font-extrabold text-slate-900"
-                        style={{ fontSize: '1.25rem', lineHeight: 1, letterSpacing: '-0.02em' }}
-                      >
-                        {m.value}
-                        <span className="text-sm font-bold text-blue-600">{m.suffix}</span>
-                      </p>
-                      <p className="mt-1 text-[10px] font-medium leading-tight text-slate-400">
-                        {m.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Testimonial (if available) */}
-                {cs.testimonial && (
-                  <blockquote className="mb-6 rounded-2xl bg-slate-50 p-4">
-                    <p className="text-sm italic leading-relaxed text-slate-600">
-                      &ldquo;{cs.testimonial.quote}&rdquo;
-                    </p>
-                    <footer className="mt-2 text-xs font-semibold text-slate-500">
-                      {cs.testimonial.author}, {cs.testimonial.role}
-                    </footer>
-                  </blockquote>
-                )}
-
+        <div className="grid gap-5 lg:grid-cols-2">
+          {items.map((cs, i) => {
+            const metric = cs.metrics[0]
+            const featured = i === 0
+            return (
+              <Reveal as="article" key={cs.slug} delay={i * 0.08} className={cn(featured && 'lg:row-span-2')}>
                 <Link
                   href={`/case-studies/${cs.slug}`}
-                  className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 transition-all hover:gap-3"
-                  aria-label={`Read full case study: ${cs.title}`}
+                  className={cn(
+                    'card-dark group flex h-full flex-col overflow-hidden',
+                    featured ? 'min-h-[30rem]' : 'min-h-[16rem]',
+                  )}
+                  aria-label={`Read the case study: ${cs.title}`}
                 >
-                  Read the full story <ArrowRight size={14} aria-hidden />
+                  <div className={cn('relative w-full flex-1 overflow-hidden', featured ? 'min-h-[18rem]' : 'min-h-[10rem]')}>
+                    <Image
+                      src={cs.image}
+                      alt=""
+                      fill
+                      className="object-cover opacity-70 grayscale-[35%] transition duration-700 group-hover:scale-105 group-hover:opacity-90 group-hover:grayscale-0"
+                      sizes={featured ? '(max-width: 1024px) 100vw, 50vw' : '(max-width: 1024px) 100vw, 25vw'}
+                    />
+                    <div
+                      className="absolute inset-0"
+                      style={{ background: 'linear-gradient(180deg, rgba(8,8,9,0) 30%, rgba(8,8,9,0.95) 100%)' }}
+                    />
+                    <div className="absolute left-5 top-5 flex gap-2">
+                      <span className="rounded-full bg-black/50 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/15 backdrop-blur">
+                        {cs.industry}
+                      </span>
+                      <span className="rounded-full bg-brand-600/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                        {cs.country}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="relative flex flex-col gap-4 p-7 md:flex-row md:items-end md:justify-between">
+                    <div className="max-w-xl">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-white/40">{cs.client}</p>
+                      <h3
+                        className={cn(
+                          'mt-2 font-display font-bold leading-snug text-white transition-colors group-hover:text-brand-300',
+                          featured ? 'text-2xl' : 'text-lg',
+                        )}
+                      >
+                        {cs.title}
+                      </h3>
+                    </div>
+                    {metric && (
+                      <div className="shrink-0 md:text-right">
+                        <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-brand-500">
+                          {metric.value}
+                          <span className="text-2xl">{metric.suffix}</span>
+                        </p>
+                        <p className="mt-1 max-w-[10rem] text-xs text-white/50 md:ml-auto">{metric.label}</p>
+                      </div>
+                    )}
+                  </div>
                 </Link>
-              </div>
-            </motion.article>
-          ))}
+              </Reveal>
+            )
+          })}
         </div>
-
-        {/* Stats footnote */}
-        <div
-          className="mt-12 rounded-3xl p-8 text-center"
-          style={{ background: 'linear-gradient(135deg, #f0f7ff 0%, #f8faff 100%)', border: '1px solid #bfdbfe' }}
-        >
-          <p className="font-display text-lg font-bold text-slate-900">
-            {stats.projectsDelivered} Dynamics 365 projects delivered across the GCC and India.{' '}
-            <Link href="/case-studies" className="text-blue-600 underline underline-offset-2">
-              See all case studies
-            </Link>
-          </p>
-        </div>
-
       </div>
     </section>
   )

@@ -61,7 +61,7 @@ export function StickyCtaBar({ formLabel, hasForm, meetingsUrl, whatsappHref, te
         </a>
         <a
           href={telHref}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-slate-900 text-white"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-night-900 text-white"
           aria-label="Call us"
           data-cta="lp_call"
           data-cta-location="sticky"

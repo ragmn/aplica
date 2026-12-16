@@ -57,24 +57,25 @@ interface ContactFormProps {
 
 const styles = {
   dark: {
-    label: 'text-slate-300',
+    label: 'text-white/70',
     input:
-      'bg-white/5 text-white placeholder-slate-500 border-white/15 focus-visible:ring-offset-slate-950 [&>option]:bg-slate-900 [&>option]:text-white',
-    error: 'text-red-400',
-    errorBox: 'bg-red-500/10 text-red-300',
-    note: 'text-slate-400',
-    link: 'text-brand-300 hover:text-brand-200',
+      'bg-white/[0.04] text-white placeholder-white/30 border-white/10 hover:border-white/20 focus:bg-white/[0.06] focus-visible:ring-offset-[#0b0b0d] [&>option]:bg-[#111114] [&>option]:text-white',
+    error: 'text-brand-400',
+    errorBox: 'bg-brand-600/10 text-brand-200 ring-1 ring-brand-500/30',
+    note: 'text-white/45',
+    link: 'text-brand-400 hover:text-brand-300',
     check: 'border-white/30 bg-white/5',
   },
+  /** Theme-token variant: light on light pages, dark under .theme-dark. */
   light: {
     label: 'text-slate-700',
     input:
-      'bg-white text-slate-900 placeholder-slate-400 border-slate-300 focus-visible:ring-offset-white',
-    error: 'text-red-600',
-    errorBox: 'bg-red-50 text-red-700',
+      'bg-surface text-slate-900 placeholder-slate-400 border-slate-300 focus-visible:ring-offset-surface',
+    error: 'text-brand-500',
+    errorBox: 'bg-brand-600/10 text-brand-500',
     note: 'text-slate-500',
     link: 'text-cta hover:text-cta-dark',
-    check: 'border-slate-300 bg-white',
+    check: 'border-slate-300 bg-surface',
   },
 } as const
 
@@ -161,10 +162,10 @@ export function ContactForm({
 
   const inputClass = (hasError: boolean) =>
     cn(
-      'w-full rounded-lg border px-4 py-3 text-sm outline-none transition-colors',
+      'w-full rounded-xl border px-4 py-3.5 text-sm outline-none transition-colors',
       'focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1',
       s.input,
-      hasError && 'border-red-500',
+      hasError && 'border-brand-500',
     )
   const labelClass = cn('mb-1.5 block text-xs font-medium', s.label)
   const errorText = (msg?: string) => (msg ? <p className={cn('mt-1 text-xs', s.error)}>{msg}</p> : null)
@@ -335,7 +336,7 @@ export function ContactForm({
           <input
             type="checkbox"
             {...register('marketing')}
-            className={cn('mt-0.5 h-4 w-4 shrink-0 rounded accent-blue-600', s.check)}
+            className={cn('mt-0.5 h-4 w-4 shrink-0 rounded accent-brand-600', s.check)}
           />
           <span>{CONSENT_TEXT.marketing}</span>
         </label>
@@ -359,7 +360,7 @@ export function ContactForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-brand-600 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition-all hover:brightness-110 hover:shadow-brand-500/40 active:scale-95 disabled:opacity-60"
+          className="btn-primary w-full py-4 text-[0.9375rem] disabled:opacity-60"
         >
           {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
           {isSubmitting ? 'Sending…' : 'Request my free consultation'}

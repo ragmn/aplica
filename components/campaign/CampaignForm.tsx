@@ -28,7 +28,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const TEL_RE = /^\+?[0-9 ()-]{7,20}$/
 
 const inputCls =
-  'w-full rounded-lg border bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors focus:border-cta focus-visible:ring-2 focus-visible:ring-cta/40'
+  'w-full rounded-lg border bg-surface px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors focus:border-cta focus-visible:ring-2 focus-visible:ring-cta/40'
 
 export function CampaignForm({
   config,
@@ -148,7 +148,7 @@ export function CampaignForm({
         <label className="flex items-start gap-3 text-xs leading-relaxed text-slate-600">
           <input
             type="checkbox"
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-[#006CF7]"
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-[#E11D2A]"
             {...register('consent_marketing')}
           />
           <span>{config.marketingOptInLabel ?? CONSENT_TEXT.marketing}</span>
@@ -257,7 +257,7 @@ function Field({
         <label className="flex items-start gap-3 text-sm text-slate-700">
           <input
             type="checkbox"
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#006CF7]"
+            className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#E11D2A]"
             aria-invalid={error ? 'true' : 'false'}
             aria-describedby={describedBy}
             {...register(f.name, rules)}

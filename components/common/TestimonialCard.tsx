@@ -29,11 +29,11 @@ export function TestimonialCard({ testimonial, className }: TestimonialCardProps
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start">
         <div
           className="mt-1 w-1 shrink-0 rounded-full"
-          style={{ height: '2.25rem', backgroundColor: '#006CF7', opacity: 0.7 }}
+          style={{ height: '2.25rem', backgroundColor: '#E11D2A', opacity: 0.7 }}
           aria-hidden
         />
         {testimonial.avatarSrc ? (
-          <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-slate-950 sm:mt-0">
+          <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-night-950 sm:mt-0">
             <img
               src={testimonial.avatarSrc}
               alt={testimonial.author}
@@ -48,7 +48,7 @@ export function TestimonialCard({ testimonial, className }: TestimonialCardProps
         {/* Opening quote — large, Plus Jakarta Sans weight */}
         <span
           className="font-display font-extrabold leading-none select-none"
-          style={{ fontSize: '3.5rem', color: '#006CF7', opacity: 0.25, lineHeight: 0.8, marginTop: '-0.1rem' }}
+          style={{ fontSize: '3.5rem', color: '#E11D2A', opacity: 0.25, lineHeight: 0.8, marginTop: '-0.1rem' }}
           aria-hidden
         >
           &ldquo;

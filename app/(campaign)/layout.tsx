@@ -8,7 +8,7 @@ import { CampaignFooter } from '@/components/campaign/CampaignFooter'
  */
 export default function CampaignLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-surface">
       <div className="flex-1">{children}</div>
       <CampaignFooter />
     </div>

@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/common/JsonLd'
 import { breadcrumbSchema, faqSchema, homepageFaqs, localBusinessSchema } from '@/lib/schema'
 import { offices, markets, whatsappLink, type OfficeId } from '@/data/company'
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
+import { PageHero } from '@/components/sections/PageHero'
 
 export const metadata: Metadata = {
   title: 'Contact Us – Talk to a Dynamics 365 Consultant',
@@ -40,42 +41,33 @@ export default function ContactPage() {
       ))}
 
       {/* Hero */}
-      <section
-        className="relative overflow-hidden pt-24 pb-16"
-        style={{ background: 'linear-gradient(145deg, #f0f7ff 0%, #fafcff 55%, #f5f0ff 100%)' }}
-      >
-        <div
-          className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full opacity-30"
-          style={{ background: 'radial-gradient(circle, rgba(0,108,247,0.15) 0%, transparent 70%)' }}
-          aria-hidden
-        />
-        <div className="container-xl relative text-center max-w-2xl mx-auto">
-          <span className="eyebrow mb-5">Contact</span>
-          <h1
-            className="mt-5 font-display font-extrabold text-slate-900"
-            style={{ fontSize: 'clamp(2.25rem, 5vw, 3.75rem)', lineHeight: 1.05, letterSpacing: '-0.03em' }}
-          >
-            Book a free consultation
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-slate-500">
-            A free 30-minute call with a senior Dynamics 365 consultant about your system, scope,
-            timeline and budget. We reply within one business day.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Contact"
+        align="center"
+        title={
+          <>
+            Book a <span className="gradient-text-red">free consultation</span>
+          </>
+        }
+        intro="A free 30-minute call with a senior Dynamics 365 consultant about your system, scope, timeline and budget. We reply within one business day."
+        className="pb-12 md:pb-16"
+      />
 
       {/* Main content */}
-      <section className="section-padding bg-white">
+      <section className="bg-[#080809] pb-24 pt-4 md:pb-32">
         <div className="container-xl grid gap-12 lg:grid-cols-5">
           {/* Form */}
           {/* #form is the site-wide primary CTA target; #book is kept for older links. */}
           <div id="book" className="lg:col-span-3">
             <div
               id="form"
-              className="rounded-2xl bg-white p-8"
-              style={{ boxShadow: '0 1px 4px rgba(0,0,0,0.05), 0 8px 32px rgba(0,0,0,0.08)' }}
+              className="rounded-[2rem] p-6 sm:p-9"
+              style={{
+                background: 'linear-gradient(180deg, rgba(20,20,24,0.95), rgba(12,12,14,0.95))',
+                boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.09), 0 40px 100px -30px rgba(225,29,42,0.35)',
+              }}
             >
-              <h2 className="mb-2 text-xl font-bold text-slate-900">Tell us about your project</h2>
+              <h2 className="mb-2 font-display text-2xl font-bold text-white">Tell us about your project</h2>
               {hasExternalBooking ? (
                 <p className="mb-8 text-sm text-slate-500">
                   Prefer to book directly?{' '}
@@ -84,7 +76,7 @@ export default function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cta="contact_book_meeting"
-                    className="font-semibold text-blue-600 hover:underline"
+                    className="font-semibold text-brand-400 hover:underline"
                   >
                     Pick a time on our calendar
                   </a>
@@ -94,7 +86,7 @@ export default function ContactPage() {
                   Tell us about your business and what you need. We reply within one business day.
                 </p>
               )}
-              <ContactForm variant="light" formLocation="contact_page" showBooking={false} />
+              <ContactForm variant="dark" formLocation="contact_page" showBooking={false} />
             </div>
           </div>
 
@@ -102,8 +94,7 @@ export default function ContactPage() {
           <aside className="space-y-5 lg:col-span-2">
             {/* What to expect */}
             <div
-              className="rounded-2xl p-6"
-              style={{ background: '#f8faff', boxShadow: 'inset 0 0 0 1px rgba(0,108,247,0.10)' }}
+              className="card-dark p-7"
             >
               <h2 className="mb-4 text-sm font-bold text-slate-900">What happens next</h2>
               <ol className="space-y-4">
@@ -115,8 +106,7 @@ export default function ContactPage() {
                 ].map((step, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm text-slate-600">
                     <span
-                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold text-blue-600"
-                      style={{ background: '#eff6ff' }}
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white"
                     >
                       {i + 1}
                     </span>
@@ -128,8 +118,7 @@ export default function ContactPage() {
 
             {/* Offices */}
             <div
-              className="rounded-2xl bg-white p-6"
-              style={{ boxShadow: '0 1px 4px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.07)' }}
+              className="card-dark p-7"
             >
               <h2 className="mb-4 text-sm font-bold text-slate-900">Regional contacts</h2>
               <div className="space-y-5">
@@ -143,7 +132,7 @@ export default function ContactPage() {
                       <a
                         href={`tel:${o.phoneE164}`}
                         data-cta={`contact_call_${o.id}`}
-                        className="flex items-center gap-2 text-xs text-slate-600 hover:text-blue-600 transition-colors"
+                        className="flex items-center gap-2 text-xs text-slate-600 hover:text-white transition-colors"
                       >
                         <Phone size={11} aria-hidden /> {o.phoneDisplay}
                       </a>
@@ -152,14 +141,14 @@ export default function ContactPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         data-cta={`contact_whatsapp_${o.id}`}
-                        className="flex items-center gap-2 text-xs text-slate-600 hover:text-blue-600 transition-colors"
+                        className="flex items-center gap-2 text-xs text-slate-600 hover:text-white transition-colors"
                       >
                         <WhatsAppIcon size={11} /> WhatsApp {o.whatsappDisplay}
                       </a>
                       <a
                         href={`mailto:${o.email}`}
                         data-cta={`contact_email_${o.id}`}
-                        className="flex items-center gap-2 text-xs text-slate-600 hover:text-blue-600 transition-colors"
+                        className="flex items-center gap-2 text-xs text-slate-600 hover:text-white transition-colors"
                       >
                         <Mail size={11} aria-hidden /> {o.email}
                       </a>
@@ -183,21 +172,18 @@ export default function ContactPage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="section-padding" style={{ background: '#f8faff' }}>
+      <section id="faq" className="section-padding" style={{ background: '#0b0b0d' }}>
         <div className="container-xl max-w-3xl">
           <span className="eyebrow mb-4">FAQ</span>
-          <h2
-            className="mt-4 mb-10 font-display font-extrabold text-slate-900"
-            style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', lineHeight: 1.1, letterSpacing: '-0.025em' }}
-          >
+          <h2 className="display-lg mb-10 mt-5 text-white">
             Common questions
           </h2>
-          <div className="divide-y divide-slate-100">
+          <div className="space-y-3">
             {contactFaqs.map(({ question, answer }) => (
-              <details key={question} className="group py-5">
+              <details key={question} className="card-dark group px-6 py-5 open:ring-1 open:ring-brand-500/30">
                 <summary className="flex cursor-pointer items-start justify-between gap-4 text-base font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
                   {question}
-                  <span className="mt-0.5 shrink-0 text-lg leading-none text-blue-500 transition-transform group-open:rotate-45">+</span>
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-lg leading-none text-brand-400 ring-1 ring-white/10 transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 text-sm leading-relaxed text-slate-500">{answer}</p>
               </details>

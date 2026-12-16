@@ -21,7 +21,7 @@ export function DraftBanner({ slug, status, publicNote }: DraftBannerProps) {
       </span>
       <form action="/api/draft/disable" method="post">
         <input type="hidden" name="redirect" value={`/lp/${slug}`} />
-        <button type="submit" className="rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white hover:bg-slate-700">
+        <button type="submit" className="rounded-full bg-night-900 px-3 py-1 text-xs font-semibold text-white hover:bg-slate-700">
           Exit preview
         </button>
       </form>

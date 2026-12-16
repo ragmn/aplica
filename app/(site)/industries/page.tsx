@@ -33,7 +33,7 @@ export default function IndustriesPage() {
       {/* Hero */}
       <section
         className="relative overflow-hidden pt-20 pb-16"
-        style={{ background: 'linear-gradient(145deg, #f0f7ff 0%, #fafcff 55%, #f5f0ff 100%)' }}
+        style={{ background: 'var(--hero-bg)' }}
       >
         <div className="container-xl relative">
           <span className="eyebrow">Industries</span>
@@ -52,7 +52,7 @@ export default function IndustriesPage() {
               <li key={ind.id}>
                 <a
                   href={`#${ind.id}`}
-                  className="inline-flex rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-700"
+                  className="inline-flex rounded-full border border-slate-200 bg-surface px-3.5 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:border-brand-300 hover:text-brand-700"
                 >
                   {ind.title}
                 </a>
@@ -63,7 +63,7 @@ export default function IndustriesPage() {
       </section>
 
       {/* Industry blocks */}
-      <section className="section-padding bg-white" aria-label="Industries we serve">
+      <section className="section-padding bg-surface" aria-label="Industries we serve">
         <div className="container-xl grid gap-6 md:grid-cols-2">
           {industries.map((ind) => {
             const proof = (industryCaseStudies[ind.id] ?? [])
@@ -74,9 +74,9 @@ export default function IndustriesPage() {
                 key={ind.id}
                 id={ind.id}
                 className="flex flex-col rounded-3xl p-7"
-                style={{ background: '#f8faff', boxShadow: 'inset 0 0 0 1px rgba(0,108,247,0.10)' }}
+                style={{ background: 'rgb(var(--surface-alt))', boxShadow: 'inset 0 0 0 1px rgba(225,29,42,0.10)' }}
               >
-                <p className="text-xs font-bold uppercase tracking-widest text-blue-600">{ind.subtitle}</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-brand-600">{ind.subtitle}</p>
                 <h2 className="mt-2 font-display text-xl font-bold text-slate-900">{ind.title}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">{ind.description}</p>
 
@@ -118,7 +118,7 @@ export default function IndustriesPage() {
                     <Link
                       key={cs.slug}
                       href={`/case-studies/${cs.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:underline"
                     >
                       Case study: {cs.client}
                       <ArrowRight size={13} aria-hidden />

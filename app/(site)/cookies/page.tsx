@@ -42,7 +42,7 @@ const categories = [
 
 export default function CookiesPage() {
   return (
-    <div className="min-h-screen bg-white pt-32 pb-24">
+    <div className="min-h-screen bg-surface pt-32 pb-24">
       <div className="container-xl max-w-3xl">
         <p className="eyebrow mb-4">Legal</p>
         <h1 className="mb-3 font-display text-4xl font-bold text-slate-900">Cookie Policy</h1>
@@ -132,14 +132,14 @@ export default function CookiesPage() {
 }
 
 const legalStyles = `
-  .prose-legal { color: #475569; line-height: 1.8; }
-  .prose-legal h2 { color: #0f172a; font-size: 1.125rem; font-weight: 700; margin: 2.25rem 0 0.75rem; }
+  .prose-legal { color: rgb(var(--slate-600)); line-height: 1.8; }
+  .prose-legal h2 { color: rgb(var(--slate-900)); font-size: 1.125rem; font-weight: 700; margin: 2.25rem 0 0.75rem; }
   .prose-legal p { margin-bottom: 1rem; }
   .prose-legal ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
   .prose-legal li { margin-bottom: 0.4rem; }
-  .prose-legal strong { color: #1e293b; }
-  .prose-legal a { color: #0057d9; text-decoration: underline; }
-  .prose-legal a:hover { color: #003d99; }
+  .prose-legal strong { color: rgb(var(--slate-800)); }
+  .prose-legal a { color: #B3121C; text-decoration: underline; }
+  .prose-legal a:hover { color: #7F0D14; }
 `
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {

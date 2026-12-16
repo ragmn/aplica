@@ -48,7 +48,7 @@ const roleData: Record<Role, RoleData> = {
       { q: 'Can engineers work in our timezone?', a: 'Yes. Our Bengaluru team (IST, UTC+5:30) overlaps most of the working day with the UAE and Oman (GST, UTC+4) and with Saudi Arabia, Qatar, Kuwait and Bahrain (AST, UTC+3). Engineers can align to a Sunday to Thursday or Monday to Friday week to match your team.' },
       { q: 'What engagement models are available?', a: 'Monthly retainer (dedicated full-time), time & materials (hourly tracked), or fixed-scope delivery packages.' },
     ],
-    color: '#006CF7',
+    color: '#E11D2A',
     metaTitle: 'Hire Dynamics 365 ERP Engineers',
     metaDescription: 'Hire pre-vetted Microsoft Dynamics 365 engineers — functional consultants, AL/X++ developers, and solution architects — on flexible monthly engagement models.',
   },
@@ -202,11 +202,11 @@ export default async function HireRolePage({ params }: { params: Promise<{ role:
       {/* Hero */}
       <section
         className="relative overflow-hidden pt-24 pb-20"
-        style={{ background: 'linear-gradient(145deg, #f0f7ff 0%, #fafcff 55%, #f5f0ff 100%)' }}
+        style={{ background: 'var(--hero-bg)' }}
       >
         <div
           className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full opacity-30"
-          style={{ background: 'radial-gradient(circle, rgba(0,108,247,0.15) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(225,29,42,0.15) 0%, transparent 70%)' }}
           aria-hidden
         />
         <div className="container-xl relative max-w-3xl">
@@ -231,7 +231,7 @@ export default async function HireRolePage({ params }: { params: Promise<{ role:
       </section>
 
       {/* Trust badges */}
-      <section className="border-y border-slate-100 bg-white py-8">
+      <section className="border-y border-slate-100 bg-surface py-8">
         <div className="container-xl">
           <div className="flex flex-wrap justify-center gap-8">
             {[
@@ -241,7 +241,7 @@ export default async function HireRolePage({ params }: { params: Promise<{ role:
               { icon: Users, text: 'Dedicated, not shared resources' },
             ].map(({ icon: Icon, text }) => (
               <div key={text} className="flex items-center gap-2 text-sm text-slate-600">
-                <Icon size={15} style={{ color: '#006CF7' }} aria-hidden />
+                <Icon size={15} style={{ color: '#E11D2A' }} aria-hidden />
                 {text}
               </div>
             ))}
@@ -250,7 +250,7 @@ export default async function HireRolePage({ params }: { params: Promise<{ role:
       </section>
 
       {/* Skills + Deliverables */}
-      <section className="section-padding" style={{ background: '#f8faff' }}>
+      <section className="section-padding" style={{ background: 'rgb(var(--surface-alt))' }}>
         <div className="container-xl grid gap-12 lg:grid-cols-2">
           <div>
             <span className="eyebrow mb-4">Technical Skills</span>
@@ -259,9 +259,9 @@ export default async function HireRolePage({ params }: { params: Promise<{ role:
                 <li key={s} className="flex items-start gap-3">
                   <div
                     className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                    style={{ background: '#eff6ff' }}
+                    style={{ background: 'rgb(var(--tint))' }}
                   >
-                    <CheckCircle size={11} style={{ color: '#006CF7' }} aria-hidden />
+                    <CheckCircle size={11} style={{ color: '#E11D2A' }} aria-hidden />
                   </div>
                   <span className="text-sm text-slate-600">{s}</span>
                 </li>
@@ -275,9 +275,9 @@ export default async function HireRolePage({ params }: { params: Promise<{ role:
                 <li key={d} className="flex items-start gap-3">
                   <div
                     className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                    style={{ background: '#eff6ff' }}
+                    style={{ background: 'rgb(var(--tint))' }}
                   >
-                    <CheckCircle size={11} style={{ color: '#006CF7' }} aria-hidden />
+                    <CheckCircle size={11} style={{ color: '#E11D2A' }} aria-hidden />
                   </div>
                   <span className="text-sm text-slate-600">{d}</span>
                 </li>
@@ -288,7 +288,7 @@ export default async function HireRolePage({ params }: { params: Promise<{ role:
       </section>
 
       {/* Seniority / rates */}
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-surface">
         <div className="container-xl">
           <span className="eyebrow mb-4">Engagement Options</span>
           <h2
@@ -302,7 +302,7 @@ export default async function HireRolePage({ params }: { params: Promise<{ role:
               <div
                 key={s.level}
                 className="rounded-2xl p-6"
-                style={{ background: '#f8faff', boxShadow: 'inset 0 0 0 1px rgba(0,108,247,0.10)' }}
+                style={{ background: 'rgb(var(--surface-alt))', boxShadow: 'inset 0 0 0 1px rgba(225,29,42,0.10)' }}
               >
                 <div className="mb-3 h-1 w-8 rounded-full" style={{ backgroundColor: data.color }} />
                 <h3 className="mb-1 text-sm font-bold text-slate-900">{s.level}</h3>
@@ -318,7 +318,7 @@ export default async function HireRolePage({ params }: { params: Promise<{ role:
       </section>
 
       {/* FAQs */}
-      <section className="section-padding" style={{ background: '#f8faff' }}>
+      <section className="section-padding" style={{ background: 'rgb(var(--surface-alt))' }}>
         <div className="container-xl max-w-2xl">
           <span className="eyebrow mb-4">FAQs</span>
           <h2
@@ -331,7 +331,7 @@ export default async function HireRolePage({ params }: { params: Promise<{ role:
             {data.faqs.map((f) => (
               <div
                 key={f.q}
-                className="rounded-2xl bg-white p-5"
+                className="rounded-2xl bg-surface p-5"
                 style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.06)' }}
               >
                 <h3 className="mb-2 text-sm font-bold text-slate-900">{f.q}</h3>
@@ -343,7 +343,7 @@ export default async function HireRolePage({ params }: { params: Promise<{ role:
       </section>
 
       {/* CTA */}
-      <section className="section-padding bg-white text-center">
+      <section className="section-padding bg-surface text-center">
         <div className="container-xl max-w-2xl">
           <h2
             className="font-display font-extrabold text-slate-900"

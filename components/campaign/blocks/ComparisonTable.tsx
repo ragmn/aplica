@@ -40,7 +40,7 @@ export function ComparisonTable({ id, tone, title, intro, columns, rows, footnot
   const head = Array.from({ length: width }, (_, i) => columns[i] ?? '')
   return (
     <SectionShell id={id} blockType="comparison" tone={tone} title={title} intro={intro}>
-      <div className="overflow-x-auto rounded-2xl bg-white shadow-card">
+      <div className="overflow-x-auto rounded-2xl bg-surface shadow-card">
         <table className="w-full min-w-[560px] border-collapse text-left text-sm">
           <thead>
             <tr className="bg-slate-50">

@@ -21,11 +21,11 @@ export default function CaseStudiesPage() {
       {/* Hero */}
       <section
         className="relative overflow-hidden pt-24 pb-20"
-        style={{ background: 'linear-gradient(145deg, #f0f7ff 0%, #fafcff 55%, #f5f0ff 100%)' }}
+        style={{ background: 'var(--hero-bg)' }}
       >
         <div
           className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full opacity-30"
-          style={{ background: 'radial-gradient(circle, rgba(0,108,247,0.15) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(225,29,42,0.15) 0%, transparent 70%)' }}
           aria-hidden
         />
         <div className="container-xl relative text-center">

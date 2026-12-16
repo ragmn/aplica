@@ -7,6 +7,8 @@ import { breadcrumbSchema } from '@/lib/schema'
 import { offices, markets, stats, credentials, primaryOffice, whatsappLink, type OfficeId } from '@/data/company'
 import { PRIMARY_CTA, SECONDARY_CTA_LABEL } from '@/data/navigation'
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
+import { PageHero } from '@/components/sections/PageHero'
+import { differentiators } from '@/data/services'
 
 export const metadata: Metadata = {
   title: 'About Us – Dynamics 365 Partner for the GCC and India',
@@ -60,80 +62,64 @@ const capabilities = [
 const flags: Record<OfficeId, string> = { uae: '🇦🇪', india: '🇮🇳' }
 const gccServedFromDubai = markets.filter((m) => m.code !== 'AE' && m.code !== 'IN')
 
-const h2Style = { fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', lineHeight: 1.1, letterSpacing: '-0.025em' } as const
-
 export default function AboutPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: 'Home', href: '/' }, { name: 'About', href: '/about' }])} />
 
       {/* Hero + stats */}
-      <section
-        className="relative overflow-hidden pt-20 pb-16"
-        style={{ background: 'linear-gradient(145deg, #f0f7ff 0%, #fafcff 55%, #f5f0ff 100%)' }}
+      <PageHero
+        eyebrow="About Aplica"
+        title={
+          <>
+            Microsoft ERP specialists <span className="gradient-text-red">since {stats.foundedYear}</span>
+          </>
+        }
+        intro="Aplica Technologies implements and supports Microsoft Dynamics 365 for growing businesses and enterprises across the UAE, Saudi Arabia, the wider GCC and India, with our own team in Dubai and Bengaluru."
       >
-        <div className="container-xl relative">
-          <div className="max-w-3xl">
-            <span className="eyebrow">About Aplica</span>
-            <h1
-              className="mt-5 font-display font-extrabold text-slate-900"
-              style={{ fontSize: 'clamp(2.25rem, 5vw, 3.5rem)', lineHeight: 1.05, letterSpacing: '-0.03em' }}
-            >
-              Microsoft ERP specialists since {stats.foundedYear}
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-slate-500">
-              Aplica Technologies implements and supports Microsoft Dynamics 365 for growing
-              businesses and enterprises across the UAE, Saudi Arabia, the wider GCC and India, from
-              offices in Dubai and Bengaluru.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href={PRIMARY_CTA.href} className="btn-primary" data-cta="about_hero_primary">
-                {PRIMARY_CTA.label}
-                <ArrowRight size={14} aria-hidden />
-              </Link>
-              <a
-                href={whatsappLink(primaryOffice)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost"
-                data-cta="about_hero_whatsapp"
-              >
-                <WhatsAppIcon size={15} />
-                {SECONDARY_CTA_LABEL}
-              </a>
-            </div>
-          </div>
-
-          <dl className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {headlineStats.map((s) => (
-              <div key={s.label} className="rounded-2xl bg-white p-5 text-center" style={{ boxShadow: 'inset 0 0 0 1px rgba(0,108,247,0.10)' }}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd>
-                  <span className="block font-display text-3xl font-extrabold tracking-tight text-slate-900">{s.val}</span>
-                  <span className="mt-1 block text-xs font-medium text-slate-500">{s.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <Link href={PRIMARY_CTA.href} className="btn-primary px-8 py-4" data-cta="about_hero_primary">
+            {PRIMARY_CTA.label}
+            <ArrowRight size={15} aria-hidden />
+          </Link>
+          <a
+            href={whatsappLink(primaryOffice)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost-dark px-8 py-4"
+            data-cta="about_hero_whatsapp"
+          >
+            <WhatsAppIcon size={15} />
+            {SECONDARY_CTA_LABEL}
+          </a>
         </div>
-      </section>
+
+        <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/[0.07] ring-1 ring-white/[0.07] sm:grid-cols-4">
+          {headlineStats.map((s) => (
+            <div key={s.label} className="bg-[#0a0a0c] p-6">
+              <dt className="text-xs font-medium uppercase tracking-wider text-white/45">{s.label}</dt>
+              <dd className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white md:text-4xl">{s.val}</dd>
+            </div>
+          ))}
+        </dl>
+      </PageHero>
 
       {/* Journey */}
-      <section id="journey" className="section-padding bg-white">
+      <section id="journey" className="section-padding bg-[#080809]">
         <div className="container-xl">
           <span className="eyebrow">Our journey</span>
-          <h2 className="mt-4 mb-10 font-display font-extrabold text-slate-900" style={h2Style}>
+          <h2 className="display-lg mt-5 mb-12 text-slate-900">
             {stats.yearsExperience}+ years of Microsoft ERP delivery
           </h2>
-          <ol className="relative space-y-6 border-l border-blue-200 pl-6 md:ml-2">
+          <ol className="relative space-y-7 border-l border-brand-600/40 pl-7 md:ml-2">
             {milestones.map((m) => (
               <li key={m.year} className="relative">
                 <span
-                  className="absolute -left-[31px] top-1 h-3 w-3 rounded-full border-2 border-cta bg-white"
+                  className="absolute -left-[35px] top-1 h-3.5 w-3.5 rounded-full border-2 border-cta bg-[#080809] shadow-[0_0_12px_rgba(225,29,42,0.8)]"
                   aria-hidden
                 />
-                <p className="text-sm font-bold text-blue-600">{m.year}</p>
-                <p className="mt-0.5 text-sm text-slate-600">{m.event}</p>
+                <p className="font-display text-lg font-extrabold text-brand-500">{m.year}</p>
+                <p className="mt-0.5 text-base text-slate-600">{m.event}</p>
               </li>
             ))}
           </ol>
@@ -146,13 +132,12 @@ export default function AboutPage() {
           <div>
             <span className="eyebrow">How we work</span>
             <div className="mt-6 space-y-4">
-              {values.map((v) => (
+              {[...differentiators, ...values].map((v) => (
                 <div
                   key={v.title}
-                  className="rounded-2xl bg-white p-5"
-                  style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.06)' }}
+                  className="card-dark spotlight p-6"
                 >
-                  <h3 className="mb-1.5 text-sm font-bold text-slate-900">{v.title}</h3>
+                  <h3 className="mb-1.5 font-display text-base font-bold text-slate-900">{v.title}</h3>
                   <p className="text-sm leading-relaxed text-slate-500">{v.body}</p>
                 </div>
               ))}
@@ -173,27 +158,26 @@ export default function AboutPage() {
       </section>
 
       {/* Offices */}
-      <section id="offices" className="section-padding bg-white">
+      <section id="offices" className="section-padding bg-[#080809]">
         <div className="container-xl">
           <span className="eyebrow">Our offices</span>
-          <h2 className="mt-4 mb-10 font-display font-extrabold text-slate-900" style={h2Style}>
+          <h2 className="display-lg mt-5 mb-12 text-slate-900">
             Local teams in Dubai and Bengaluru
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {Object.values(offices).map((o) => (
               <div
                 key={o.id}
-                className="rounded-2xl bg-white p-7"
-                style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.07)' }}
+                className="card-dark spotlight p-7"
               >
                 <p className="mb-3 text-2xl" aria-hidden>{flags[o.id]}</p>
-                <p className="mb-1 text-xs font-bold uppercase tracking-widest text-blue-600">{o.label}</p>
+                <p className="mb-1 text-xs font-bold uppercase tracking-widest text-brand-500">{o.label}</p>
                 <p className="mb-1 font-bold text-slate-900">{o.legalName}</p>
                 <address className="mb-4 text-sm not-italic leading-relaxed text-slate-500">
                   {[o.street, o.locality, o.postalCode, o.countryName].filter(Boolean).join(', ')}
                 </address>
                 <div className="space-y-1">
-                  <a href={`tel:${o.phoneE164}`} data-cta={`about_call_${o.id}`} className="block text-sm text-slate-600 transition-colors hover:text-blue-600">
+                  <a href={`tel:${o.phoneE164}`} data-cta={`about_call_${o.id}`} className="block text-sm text-slate-600 transition-colors hover:text-white">
                     {o.phoneDisplay}
                   </a>
                   <a
@@ -201,11 +185,11 @@ export default function AboutPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cta={`about_whatsapp_${o.id}`}
-                    className="block text-sm text-slate-600 transition-colors hover:text-blue-600"
+                    className="block text-sm text-slate-600 transition-colors hover:text-white"
                   >
                     WhatsApp {o.whatsappDisplay}
                   </a>
-                  <a href={`mailto:${o.email}`} data-cta={`about_email_${o.id}`} className="block text-sm text-slate-600 transition-colors hover:text-blue-600">
+                  <a href={`mailto:${o.email}`} data-cta={`about_email_${o.id}`} className="block text-sm text-slate-600 transition-colors hover:text-white">
                     {o.email}
                   </a>
                   <p className="pt-1 text-xs text-slate-400">{o.hours}</p>
@@ -214,11 +198,10 @@ export default function AboutPage() {
             ))}
 
             <div
-              className="rounded-2xl bg-white p-7"
-              style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.07)' }}
+              className="card-dark spotlight p-7"
             >
               <p className="mb-3 text-2xl" aria-hidden>🌍</p>
-              <p className="mb-1 text-xs font-bold uppercase tracking-widest text-blue-600">Wider GCC</p>
+              <p className="mb-1 text-xs font-bold uppercase tracking-widest text-brand-500">Wider GCC</p>
               <p className="mb-1 font-bold text-slate-900">Served from our Dubai office</p>
               <p className="text-sm leading-relaxed text-slate-500">
                 {gccServedFromDubai.map((m) => m.name).join(', ')}. On-site workshops, go-live and
@@ -236,7 +219,7 @@ export default function AboutPage() {
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-4">
             {/* OWNER-CONFIRM: partner list (from the live site's partners page) and logo permissions */}
             {['Microsoft', 'Redington', 'Dynamics Mobile', 'ClearTax'].map((p) => (
-              <li key={p} className="rounded-xl bg-white px-6 py-4" style={{ boxShadow: 'inset 0 0 0 1px rgba(0,108,247,0.10)' }}>
+              <li key={p} className="card-dark px-7 py-5">
                 <span className="text-sm font-semibold text-slate-600">{p}</span>
               </li>
             ))}
@@ -247,7 +230,6 @@ export default function AboutPage() {
       <ConversionBlock
         location="about"
         heading="Planning a Dynamics 365 project in the GCC or India?"
-        tone="light"
       />
     </>
   )

@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 }
 
 const categoryColors: Record<string, string> = {
-  TOFU: 'text-sky-600 bg-sky-50',
-  MOFU: 'text-violet-600 bg-violet-50',
+  TOFU: 'text-brand-600 bg-brand-50',
+  MOFU: 'text-brand-600 bg-brand-50',
   BOFU: 'text-emerald-600 bg-emerald-50',
 }
 
@@ -40,11 +40,11 @@ export default function InsightsPage() {
       {/* Hero */}
       <section
         className="relative overflow-hidden pt-24 pb-20"
-        style={{ background: 'linear-gradient(145deg, #f0f7ff 0%, #fafcff 55%, #f5f0ff 100%)' }}
+        style={{ background: 'var(--hero-bg)' }}
       >
         <div
           className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full opacity-30"
-          style={{ background: 'radial-gradient(circle, rgba(0,108,247,0.15) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(225,29,42,0.15) 0%, transparent 70%)' }}
           aria-hidden
         />
         <div className="container-xl relative">
@@ -70,7 +70,7 @@ export default function InsightsPage() {
       </section>
 
       {/* Posts */}
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-surface">
         <div className="container-xl">
           {posts.length === 0 ? (
             <div className="py-20 text-center">
@@ -82,7 +82,7 @@ export default function InsightsPage() {
                 <Link
                   key={post.slug}
                   href={`/insights/${post.slug}`}
-                  className="group flex flex-col rounded-2xl bg-white transition-all hover:-translate-y-0.5"
+                  className="group flex flex-col rounded-2xl bg-surface transition-all hover:-translate-y-0.5"
                   style={{ boxShadow: '0 1px 4px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.08)' }}
                 >
                   <div className="p-6">
@@ -94,7 +94,7 @@ export default function InsightsPage() {
                       {categoryLabels[post.category] ?? post.category}
                     </span>
 
-                    <h2 className="mb-3 text-lg font-bold leading-snug text-slate-900 group-hover:text-blue-600 transition-colors">
+                    <h2 className="mb-3 text-lg font-bold leading-snug text-slate-900 group-hover:text-brand-600 transition-colors">
                       {post.title}
                     </h2>
                     <p className="flex-1 text-sm leading-relaxed text-slate-500">{post.excerpt}</p>
@@ -108,7 +108,7 @@ export default function InsightsPage() {
                       </span>
                     </div>
 
-                    <div className="mt-4 flex items-center gap-1 text-sm font-bold text-blue-600 transition-all group-hover:gap-2">
+                    <div className="mt-4 flex items-center gap-1 text-sm font-bold text-brand-600 transition-all group-hover:gap-2">
                       Read article <ArrowRight size={13} aria-hidden />
                     </div>
                   </div>

@@ -19,7 +19,7 @@ const openPositions = [
   {
     id: 'fo-roles',
     category: 'D365 Finance and Operations',
-    color: '#006CF7',
+    color: '#E11D2A',
     roles: [
       {
         title: 'F&O SCM Functional Consultant',
@@ -125,11 +125,11 @@ export default function HirePage() {
       {/* Hero */}
       <section
         className="relative overflow-hidden pt-24 pb-20"
-        style={{ background: 'linear-gradient(145deg, #f0f7ff 0%, #fafcff 55%, #f5f0ff 100%)' }}
+        style={{ background: 'var(--hero-bg)' }}
       >
         <div
           className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full opacity-30"
-          style={{ background: 'radial-gradient(circle, rgba(0,108,247,0.15) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(225,29,42,0.15) 0%, transparent 70%)' }}
           aria-hidden
         />
         <div className="container-xl relative max-w-3xl">
@@ -142,7 +142,7 @@ export default function HirePage() {
             <span
               className="block"
               style={{
-                backgroundImage: 'linear-gradient(135deg, #1d4ed8 0%, #006CF7 60%)',
+                backgroundImage: 'linear-gradient(135deg, #B3121C 0%, #E11D2A 60%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -169,7 +169,7 @@ export default function HirePage() {
       </section>
 
       {/* Why join */}
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-surface">
         <div className="container-xl">
           <span className="eyebrow mb-4">Why Aplica</span>
           <h2
@@ -183,13 +183,13 @@ export default function HirePage() {
               <div
                 key={p}
                 className="flex items-start gap-3 rounded-2xl p-5"
-                style={{ background: '#f8faff', boxShadow: 'inset 0 0 0 1px rgba(0,108,247,0.10)' }}
+                style={{ background: 'rgb(var(--surface-alt))', boxShadow: 'inset 0 0 0 1px rgba(225,29,42,0.10)' }}
               >
                 <div
                   className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                  style={{ background: '#eff6ff' }}
+                  style={{ background: 'rgb(var(--tint))' }}
                 >
-                  <Check size={11} style={{ color: '#006CF7' }} aria-hidden />
+                  <Check size={11} style={{ color: '#E11D2A' }} aria-hidden />
                 </div>
                 <span className="text-sm font-medium text-slate-700">{p}</span>
               </div>
@@ -199,7 +199,7 @@ export default function HirePage() {
       </section>
 
       {/* Open positions */}
-      <section id="open-positions" className="section-padding" style={{ background: '#f8faff' }}>
+      <section id="open-positions" className="section-padding" style={{ background: 'rgb(var(--surface-alt))' }}>
         <div className="container-xl">
           <span className="eyebrow mb-4">Open Positions</span>
           <h2
@@ -220,7 +220,7 @@ export default function HirePage() {
                   {group.roles.map((role) => (
                     <div
                       key={role.title}
-                      className="rounded-2xl bg-white p-6"
+                      className="rounded-2xl bg-surface p-6"
                       style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.07)' }}
                     >
                       <h4 className="font-display text-base font-bold text-slate-900">{role.title}</h4>
@@ -238,7 +238,7 @@ export default function HirePage() {
                       <p className="text-sm leading-relaxed text-slate-500">{role.description}</p>
                       <a
                         href={`mailto:${HR_EMAIL}`}
-                        className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:underline"
+                        className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:underline"
                       >
                         Apply via email <ArrowRight size={12} aria-hidden />
                       </a>
@@ -252,7 +252,7 @@ export default function HirePage() {
       </section>
 
       {/* CTA */}
-      <section className="section-padding bg-white text-center">
+      <section className="section-padding bg-surface text-center">
         <div className="container-xl max-w-2xl">
           <span className="eyebrow mb-4">Get in Touch</span>
           <h2
@@ -271,7 +271,7 @@ export default function HirePage() {
           </a>
           <p className="mt-10 text-sm text-slate-500">
             Looking to hire Dynamics 365 consultants for your own project?{' '}
-            <Link href="/hire/erp-engineers" className="font-semibold text-blue-600 hover:underline">
+            <Link href="/hire/erp-engineers" className="font-semibold text-brand-600 hover:underline">
               See our staff augmentation service
             </Link>
           </p>

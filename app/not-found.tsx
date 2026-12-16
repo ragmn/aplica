@@ -56,10 +56,10 @@ export default function NotFound() {
         {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'page_not_found',page_path:location.pathname+location.search,page_referrer:document.referrer});`}
       </Script>
 
-      <section className="bg-[#f8faff] pb-20 pt-36 md:pb-28 md:pt-44">
+      <section className="bg-[rgb(var(--surface-alt))] pb-20 pt-36 md:pb-28 md:pt-44">
         <div className="container-xl">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#006CF7]">Error 404</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#E11D2A]">Error 404</p>
             <h1 className="mt-4 font-display text-3xl font-bold text-slate-900 md:text-5xl">
               We couldn&rsquo;t find that page
             </h1>
@@ -75,9 +75,9 @@ export default function NotFound() {
                 <Link
                   href={href}
                   data-cta={`404_${href.slice(1)}`}
-                  className="group flex h-full items-start gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition hover:ring-[#006CF7]/40"
+                  className="group flex h-full items-start gap-4 rounded-2xl bg-surface p-5 shadow-sm ring-1 ring-slate-200 transition hover:ring-[#E11D2A]/40"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eff6ff] text-[#006CF7]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[rgb(var(--tint))] text-[#E11D2A]">
                     <Icon size={20} aria-hidden="true" />
                   </span>
                   <span>
@@ -96,7 +96,7 @@ export default function NotFound() {
             ))}
           </ul>
 
-          <div className="mx-auto mt-12 max-w-4xl rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 md:p-8">
+          <div className="mx-auto mt-12 max-w-4xl rounded-2xl bg-surface p-6 text-center shadow-sm ring-1 ring-slate-200 md:p-8">
             <h2 className="text-xl font-bold text-slate-900">Looking for something specific?</h2>
             <p className="mt-2 text-sm text-slate-600">
               Talk to a Dynamics 365 consultant at our Dubai or Bengaluru office.
@@ -120,14 +120,14 @@ export default function NotFound() {
             <div className="mt-6 flex flex-col items-center justify-center gap-2 text-sm text-slate-500 sm:flex-row sm:gap-6">
               <a
                 href={`tel:${primaryOffice.phoneE164}`}
-                className="inline-flex items-center gap-1.5 hover:text-[#006CF7]"
+                className="inline-flex items-center gap-1.5 hover:text-[#E11D2A]"
               >
                 <Phone size={14} aria-hidden="true" />
                 {primaryOffice.phoneDisplay}
               </a>
               <a
                 href={`mailto:${company.primaryEmail}`}
-                className="inline-flex items-center gap-1.5 hover:text-[#006CF7]"
+                className="inline-flex items-center gap-1.5 hover:text-[#E11D2A]"
               >
                 <Mail size={14} aria-hidden="true" />
                 {company.primaryEmail}

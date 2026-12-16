@@ -2,13 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── CSS Custom Properties ──────────────────────────────────────────────── */
+/*
+ * ─── Theme tokens ────────────────────────────────────────────────────────────
+ * Colours are RGB triplets so Tailwind opacity modifiers work
+ * (tailwind.config.ts → v()). :root is the light palette (campaign pages);
+ * .theme-dark (main site, app/(site)/layout.tsx) is the premium black + red
+ * palette. The slate scale inverts under .theme-dark so existing
+ * text-slate-900 / bg-slate-50 utilities read correctly on black.
+ * .palette-fixed restores the original light-mode values inside sections that
+ * were designed dark-on-dark (e.g. .section-dark) so they don't double-invert.
+ */
 @layer base {
   :root {
-    /* Light theme canvas */
-    --color-bg:      #ffffff;
-    --color-surface: #f0f5ff;
-    --color-cta:     #006CF7;
+    --slate-50: 248 250 252;
+    --slate-100: 241 245 249;
+    --slate-200: 226 232 240;
+    --slate-300: 203 213 225;
+    --slate-400: 148 163 184;
+    --slate-500: 100 116 139;
+    --slate-600: 71 85 105;
+    --slate-700: 51 65 85;
+    --slate-800: 30 41 59;
+    --slate-900: 15 23 42;
+    --slate-950: 2 6 23;
+
+    --surface: 255 255 255;
+    --surface-alt: 250 250 250;
+    --surface-raised: 255 255 255;
+    --tint: 255 241 242;
+    --tint-strong: 255 199 201;
+    --ink: 0 0 0;
+    --page: 255 255 255;
+    --hero-bg: linear-gradient(145deg, #fff5f5 0%, #ffffff 55%, #fafafa 100%);
 
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
@@ -16,8 +41,8 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 213 100% 48%;           /* #006CF7 */
-    --primary-foreground: 210 40% 98%;
+    --primary: 355 77% 50%;
+    --primary-foreground: 0 0% 100%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
@@ -28,8 +53,51 @@
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 213 100% 48%;
+    --ring: 355 77% 50%;
     --radius: 0.625rem;
+  }
+
+  .theme-dark {
+    --slate-50: 17 17 19;
+    --slate-100: 26 26 30;
+    --slate-200: 40 40 45;
+    --slate-300: 64 64 72;
+    --slate-400: 128 128 138;
+    --slate-500: 156 156 166;
+    --slate-600: 186 186 194;
+    --slate-700: 212 212 218;
+    --slate-800: 230 230 234;
+    --slate-900: 245 245 247;
+    --slate-950: 252 252 252;
+
+    --surface: 18 18 21;
+    --surface-alt: 12 12 14;
+    --surface-raised: 24 24 28;
+    --tint: 46 12 16;
+    --tint-strong: 92 20 28;
+    --ink: 255 255 255;
+    --page: 8 8 9;
+    --hero-bg:
+      radial-gradient(ellipse 70% 60% at 85% 0%, rgba(225, 29, 42, 0.22), transparent 60%),
+      radial-gradient(ellipse 50% 50% at 0% 100%, rgba(225, 29, 42, 0.10), transparent 60%),
+      #080809;
+
+    color-scheme: dark;
+  }
+
+  .theme-dark .palette-fixed,
+  .theme-dark .section-dark {
+    --slate-50: 248 250 252;
+    --slate-100: 241 245 249;
+    --slate-200: 226 232 240;
+    --slate-300: 203 213 225;
+    --slate-400: 148 163 184;
+    --slate-500: 100 116 139;
+    --slate-600: 71 85 105;
+    --slate-700: 51 65 85;
+    --slate-800: 30 41 59;
+    --slate-900: 15 23 42;
+    --slate-950: 2 6 23;
   }
 }
 
@@ -45,11 +113,11 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6.5rem;
   }
 
   [id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 6.5rem;
   }
 
   body {
@@ -58,8 +126,23 @@
     font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
   }
 
+  /* Main site is dark end to end (no white flash on overscroll). */
+  body:has(.theme-dark) {
+    background-color: rgb(8 8 9);
+  }
+
+  .theme-dark {
+    background-color: rgb(var(--page));
+    color: rgb(var(--slate-700));
+  }
+
+  ::selection {
+    background: rgba(225, 29, 42, 0.85);
+    color: #fff;
+  }
+
   :focus-visible {
-    outline: 2px solid #006CF7;
+    outline: 2px solid #E11D2A;
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -69,74 +152,82 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply tracking-tight;
-    color: #0f172a;
+    color: rgb(var(--slate-900));
   }
 
   p {
-    color: #475569;
+    color: rgb(var(--slate-600));
   }
 }
 
 /* ─── Component Utilities ────────────────────────────────────────────────── */
 @layer components {
-  /* Container */
   .container-xl {
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
-  /* Section spacing */
   .section-padding {
     @apply py-20 md:py-28 lg:py-32;
   }
 
-  /* Section alt background */
   .section-alt {
-    background-color: #f8faff;
+    background-color: rgb(var(--surface-alt));
   }
 
-  /* Section dark (for high-contrast CTA sections) */
+  /* High-contrast band: always near-black, keeps the original light slate scale. */
   .section-dark {
-    background-color: #0f172a;
+    background-color: #0b0b0d;
   }
 
-  /* ── CTA Buttons (Primary — gem-like gradient pill) ── */
+  /* ── Primary button: red pill with glow ── */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2;
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden;
     @apply rounded-full px-7 py-3.5 text-sm font-semibold text-white;
-    background: linear-gradient(135deg, #6eaaff 0%, #006CF7 100%);
-    box-shadow: 0 4px 20px rgba(0, 108, 247, 0.30);
+    background: linear-gradient(135deg, #ff3b45 0%, #E11D2A 55%, #B3121C 100%);
+    box-shadow: 0 6px 24px rgba(225, 29, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     transition: box-shadow 0.25s ease, transform 0.15s ease;
   }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.25) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+  }
   .btn-primary:hover {
-    box-shadow: 0 8px 32px rgba(0, 108, 247, 0.45);
+    box-shadow: 0 10px 36px rgba(225, 29, 42, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     transform: translateY(-1px);
+  }
+  .btn-primary:hover::after {
+    transform: translateX(120%);
   }
   .btn-primary:active {
     transform: scale(0.97);
   }
 
-  /* ── Ghost Button (light bg version) ── */
+  /* ── Ghost button (adapts to theme) ── */
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2;
-    @apply rounded-full px-7 py-3.5 text-sm font-semibold text-slate-700;
-    background: transparent;
-    box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.14);
+    @apply rounded-full px-7 py-3.5 text-sm font-semibold;
+    color: rgb(var(--slate-800));
+    background: rgb(var(--ink) / 0.03);
+    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.16);
     transition: background-color 0.2s, box-shadow 0.2s, transform 0.15s, color 0.2s;
   }
   .btn-ghost:hover {
-    background-color: rgba(0, 108, 247, 0.05);
-    box-shadow: inset 0 0 0 1.5px rgba(0, 108, 247, 0.40);
-    color: #006CF7;
+    background-color: rgb(var(--ink) / 0.07);
+    box-shadow: inset 0 0 0 1px rgba(225, 29, 42, 0.6);
+    color: rgb(var(--slate-950));
   }
   .btn-ghost:active {
     transform: scale(0.97);
   }
 
-  /* ── Ghost Button (dark bg version) ── */
+  /* ── Ghost button on fixed-dark backgrounds ── */
   .btn-ghost-dark {
     @apply inline-flex items-center justify-center gap-2;
     @apply rounded-full px-7 py-3.5 text-sm font-semibold text-white;
-    background: transparent;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
     backdrop-filter: blur(8px);
     background-color: rgba(255, 255, 255, 0.05);
@@ -144,38 +235,205 @@
   }
   .btn-ghost-dark:hover {
     background-color: rgba(255, 255, 255, 0.10);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.30);
+    box-shadow: inset 0 0 0 1px rgba(225, 29, 42, 0.6);
   }
 
-  /* ── Surface Card (light) ── */
+  /* ── Cards ── */
   .surface-card {
-    @apply bg-white rounded-3xl;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.07);
+    @apply rounded-3xl;
+    background: rgb(var(--surface));
+    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.07), 0 8px 24px rgba(0, 0, 0, 0.07);
   }
 
-  /* Gradient text dark (for use on light bg) */
-  .gradient-text-dark {
+  /* Dark glass card used across the redesigned pages */
+  .card-dark {
+    @apply relative rounded-3xl;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease, background 0.3s ease;
+  }
+  .card-dark:hover {
+    box-shadow: inset 0 0 0 1px rgba(225, 29, 42, 0.45), 0 20px 60px -20px rgba(225, 29, 42, 0.35);
+  }
+
+  /*
+   * Spotlight: a red glow that follows the pointer inside the card.
+   * --mx / --my are set by components/common/CursorFollower.tsx.
+   */
+  .spotlight {
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(225, 29, 42, 0.16),
+      transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+
+  .gradient-text-dark,
+  .gradient-text-red {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #1d4ed8 0%, #006CF7 60%);
+    background-image: linear-gradient(120deg, #ff5a61 0%, #E11D2A 45%, #ff8a8f 100%);
   }
 
-  /* Section eyebrow label */
   .eyebrow {
-    @apply inline-flex items-center text-xs font-bold uppercase tracking-widest;
-    color: #006CF7;
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em];
+    color: #ff4d55;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 1.5rem;
+    height: 1px;
+    background: currentColor;
   }
 
-  /* Sector icon bg */
   .sector-icon-bg {
     @apply inline-flex h-12 w-12 items-center justify-center rounded-2xl;
-    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    background: rgb(var(--tint));
   }
 
-  /* Tag pill */
   .tag-pill {
     @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
-    background: rgba(0, 108, 247, 0.08);
-    color: #006CF7;
+    background: rgba(225, 29, 42, 0.12);
+    color: #ff5a61;
+  }
+
+  /* Faint engineering grid used behind heroes */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+  }
+
+  .hairline {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  }
+
+  .display-xl {
+    @apply font-display font-extrabold;
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+  .display-lg {
+    @apply font-display font-extrabold;
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* ─── Cursor follower ────────────────────────────────────────────────────── */
+@layer components {
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    border-radius: 9999px;
+    opacity: 0;
+    will-change: transform;
+  }
+  .cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background: #ff3b45;
+    transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease, margin 0.2s ease;
+  }
+  .cursor-ring {
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border: 1.5px solid rgba(225, 29, 42, 0.7);
+    transition:
+      opacity 0.2s ease,
+      width 0.25s ease,
+      height 0.25s ease,
+      margin 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .cursor-visible .cursor-dot,
+  .cursor-visible .cursor-ring {
+    opacity: 1;
+  }
+  .cursor-hover .cursor-ring {
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    background-color: rgba(225, 29, 42, 0.12);
+    border-color: rgba(225, 29, 42, 0.9);
+  }
+  .cursor-hover .cursor-dot {
+    width: 0;
+    height: 0;
+    margin: 0;
+  }
+  .cursor-text .cursor-ring {
+    width: 4px;
+    height: 28px;
+    margin: -14px 0 0 -2px;
+    border-radius: 2px;
+    background-color: rgba(225, 29, 42, 0.6);
+    border-color: transparent;
+  }
+  .cursor-down .cursor-ring {
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+  }
+}
+
+/* ─── Heading character reveal (GSAP SplitText, see HeadingReveal.tsx) ───── */
+/* Keep in sync with HEADING_SELECTOR. `split-pending` is set before first paint
+   by the inline script in app/layout.tsx and removed once headings are split. */
+.split-pending :is(.theme-dark main h1, .theme-dark main h2, .theme-dark footer h2):not([data-split='off']) {
+  visibility: hidden;
+}
+.split-pending .theme-dark main .prose-aplica h2 {
+  visibility: visible;
+}
+.split-word {
+  white-space: nowrap;
+}
+/* Transformed characters drop out of a parent's background-clip:text, so
+   gradient words show solid red while animating; the split is reverted after. */
+.gradient-text-red .split-char,
+.gradient-text-dark .split-char {
+  color: #f0353e;
+  -webkit-text-fill-color: #f0353e;
+}
+
+/* ─── Scroll reveal (progressive enhancement, see RevealObserver.tsx) ─────── */
+@layer components {
+  .reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+  }
+  .reveal-ready .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -185,7 +443,37 @@
     @apply prose prose-slate max-w-none;
     @apply prose-headings:font-display prose-headings:tracking-tight;
     @apply prose-a:text-cta prose-a:no-underline hover:prose-a:underline;
-    @apply prose-code:text-blue-700 prose-code:bg-blue-50 prose-code:rounded prose-code:px-1;
+    @apply prose-code:text-brand-700 prose-code:bg-brand-50 prose-code:rounded prose-code:px-1;
     @apply prose-blockquote:border-l-cta prose-blockquote:text-slate-600;
+  }
+  /* The typography plugin hard-codes its own slate hex values, so re-point them. */
+  .theme-dark .prose-aplica {
+    --tw-prose-body: rgb(255 255 255 / 0.72);
+    --tw-prose-headings: #ffffff;
+    --tw-prose-lead: rgb(255 255 255 / 0.65);
+    --tw-prose-links: #ff6b71;
+    --tw-prose-bold: #ffffff;
+    --tw-prose-counters: rgb(255 255 255 / 0.5);
+    --tw-prose-bullets: #E11D2A;
+    --tw-prose-hr: rgb(255 255 255 / 0.1);
+    --tw-prose-quotes: rgb(255 255 255 / 0.85);
+    --tw-prose-quote-borders: #E11D2A;
+    --tw-prose-captions: rgb(255 255 255 / 0.5);
+    --tw-prose-code: #ffa0a4;
+    --tw-prose-pre-code: #e5e5e5;
+    --tw-prose-pre-bg: #111114;
+    --tw-prose-th-borders: rgb(255 255 255 / 0.15);
+    --tw-prose-td-borders: rgb(255 255 255 / 0.08);
+    @apply prose-a:text-brand-400 prose-code:text-brand-300 prose-code:bg-brand-950;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after {
+    display: none;
+  }
+  .animate-marquee,
+  .animate-spin-slow {
+    animation: none !important;
   }
 }

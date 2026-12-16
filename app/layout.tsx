@@ -21,6 +21,9 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700', '800'],
 })
 
+const SPLIT_PENDING_SCRIPT =
+  "(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('split-pending');setTimeout(function(){d.classList.remove('split-pending')},3000)}catch(e){}})()"
+
 const siteDescription =
   'Microsoft Dynamics 365 Business Central, Finance & Operations and CRM implementation partner for the UAE, Saudi Arabia, the wider GCC and India. ZATCA, UAE e-invoicing and GST ready.'
 
@@ -75,7 +78,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#131313', // matches the header bar
+  themeColor: '#080809', // matches the dark header and page
 }
 
 export default function RootLayout({
@@ -84,10 +87,14 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
         {/* Consent defaults + dataLayer must run before any tag loads. */}
         <TagManagerHead />
+        {/* Hides block headings before first paint so the GSAP character reveal
+            (components/common/HeadingReveal.tsx) doesn't flash. Skipped with
+            reduced motion; the timeout un-hides them if JS never runs. */}
+        <script dangerouslySetInnerHTML={{ __html: SPLIT_PENDING_SCRIPT }} />
         <JsonLd data={organizationSchema()} />
       </head>
       <body>

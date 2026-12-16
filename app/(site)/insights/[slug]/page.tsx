@@ -73,7 +73,7 @@ export default async function InsightPage({ params }: PageProps) {
       />
 
       {/* Cover */}
-      <section className="relative h-[50vh] min-h-[360px] overflow-hidden">
+      <section className="palette-fixed relative h-[50vh] min-h-[360px] overflow-hidden">
         <Image
           src={meta.coverImage}
           alt=""
@@ -82,7 +82,7 @@ export default async function InsightPage({ params }: PageProps) {
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/50 to-transparent" />
         <div className="container-xl absolute inset-0 flex flex-col justify-end pb-10 pt-32">
           <Link
             href="/insights"
@@ -109,7 +109,7 @@ export default async function InsightPage({ params }: PageProps) {
       </section>
 
       {/* Article body */}
-      <article className="section-padding bg-white">
+      <article className="section-padding bg-surface">
         <div className="container-xl grid gap-12 lg:grid-cols-3">
           {/* MDX content */}
           <div className="lg:col-span-2 prose-aplica">
@@ -122,7 +122,7 @@ export default async function InsightPage({ params }: PageProps) {
             {meta.tags.length > 0 && (
               <div
                 className="rounded-2xl p-5"
-                style={{ background: '#f8faff', boxShadow: 'inset 0 0 0 1px rgba(0,108,247,0.10)' }}
+                style={{ background: 'rgb(var(--surface-alt))', boxShadow: 'inset 0 0 0 1px rgba(225,29,42,0.10)' }}
               >
                 <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-slate-400">Topics</p>
                 <div className="flex flex-wrap gap-2">
@@ -130,7 +130,7 @@ export default async function InsightPage({ params }: PageProps) {
                     <span
                       key={tag}
                       className="rounded-full px-3 py-1 text-xs font-medium text-slate-600"
-                      style={{ background: '#eff6ff' }}
+                      style={{ background: 'rgb(var(--tint))' }}
                     >
                       {tag}
                     </span>
@@ -142,7 +142,7 @@ export default async function InsightPage({ params }: PageProps) {
             {/* Inline lead magnet */}
             <div
               className="rounded-2xl p-6"
-              style={{ background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)', boxShadow: 'inset 0 0 0 1px rgba(0,108,247,0.15)' }}
+              style={{ background: 'linear-gradient(135deg, rgb(var(--tint)) 0%, rgb(var(--tint-strong)) 100%)', boxShadow: 'inset 0 0 0 1px rgba(225,29,42,0.15)' }}
             >
               <p className="mb-2 text-sm font-bold text-slate-900">
                 Free: {costGuide.title}

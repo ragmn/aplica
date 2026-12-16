@@ -1,163 +1,100 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { ArrowLeft, ArrowRight, Quote } from 'lucide-react'
 import { testimonials } from '@/data/testimonials'
-import { cn } from '@/lib/utils'
 
+/**
+ * Client testimonials (#testimonials): one large quote at a time with
+ * prev/next controls. Quotes come from data/testimonials.ts only.
+ */
 export function TestimonialsSection() {
   const [idx, setIdx] = useState(0)
-  const prev = () => setIdx((i) => (i - 1 + testimonials.length) % testimonials.length)
-  const next = () => setIdx((i) => (i + 1) % testimonials.length)
-
-  const visible = [
-    testimonials[idx % testimonials.length],
-    testimonials[(idx + 1) % testimonials.length],
-    testimonials[(idx + 2) % testimonials.length],
-  ]
+  const reduced = useReducedMotion()
+  const count = testimonials.length
+  const prev = () => setIdx((i) => (i - 1 + count) % count)
+  const next = () => setIdx((i) => (i + 1) % count)
+  const t = testimonials[idx]
 
   return (
     <section
       id="testimonials"
-      className="section-padding section-alt"
+      className="relative overflow-hidden bg-[#080809] pb-20 md:pb-28 lg:pb-32"
       aria-labelledby="testimonials-heading"
     >
       <div className="container-xl">
-
-        {/* Header */}
-        <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span className="eyebrow mb-5">Client Voices</span>
-            <h2
-              id="testimonials-heading"
-              className="mt-5 font-display font-extrabold text-slate-900"
-              style={{ fontSize: 'clamp(1.875rem, 3.5vw, 2.75rem)', lineHeight: 1.1, letterSpacing: '-0.025em' }}
-            >
-              What our clients say
-              <span
-                className="block"
-                style={{
-                  backgroundImage: 'linear-gradient(135deg, #1d4ed8 0%, #006CF7 60%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
-              >
-                after we deliver.
-              </span>
-            </h2>
-          </div>
-
-          {/* Controls */}
-          <div className="flex gap-2" aria-label="Testimonial navigation">
-            <button
-              onClick={prev}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-all hover:border-slate-300 hover:text-slate-800"
-              aria-label="Previous testimonial"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              onClick={next}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-all hover:border-slate-300 hover:text-slate-800"
-              aria-label="Next testimonial"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-        </div>
-
-        {/* Cards */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {visible.map((t, i) => (
-              <motion.article
-                key={`${t.id}-${i}`}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.3, delay: i * 0.06 }}
-                className={cn(
-                  'flex flex-col rounded-3xl bg-white p-8',
-                  i === 2 && 'hidden lg:flex'
-                )}
-                style={{ boxShadow: '0 1px 4px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.07)' }}
-              >
-                {/* Stars */}
-                <div className="mb-5 flex gap-1" aria-label="5 stars">
-                  {Array.from({ length: 5 }).map((_, si) => (
-                    <Star
-                      key={si}
-                      size={14}
-                      className="fill-amber-400 text-amber-400"
-                      aria-hidden
-                    />
-                  ))}
-                </div>
-
-                {/* Quote */}
-                <blockquote className="mb-6 flex-1">
-                  <p className="text-base leading-relaxed text-slate-700">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                </blockquote>
-
-                {/* Author */}
-                <footer className="flex items-center gap-4 border-t border-slate-100 pt-5">
-                  <div
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-bold text-white text-sm"
-                    style={{ background: 'linear-gradient(135deg, #6eaaff 0%, #006CF7 100%)' }}
-                    aria-hidden
-                  >
-                    {t.author.charAt(0)}
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-slate-900">{t.author}</p>
-                    <p className="text-xs text-slate-500">
-                      {t.role} · {t.company}
-                    </p>
-                  </div>
-                  {t.country && (
-                    <span
-                      className="ml-auto rounded-full px-2.5 py-1 text-[10px] font-semibold text-slate-500"
-                      style={{ background: '#f8faff' }}
-                    >
-                      {t.country}
-                    </span>
-                  )}
-                </footer>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </div>
-
-        {/* Dots */}
         <div
-          className="mt-10 flex justify-center gap-1.5"
-          role="tablist"
-          aria-label="Testimonial slides"
+          className="relative overflow-hidden rounded-[2rem] p-8 ring-1 ring-white/[0.08] md:p-14"
+          style={{
+            background:
+              'radial-gradient(ellipse 70% 80% at 100% 0%, rgba(225,29,42,0.22), transparent 60%), linear-gradient(180deg, #111114, #0b0b0d)',
+          }}
         >
-          {testimonials.map((_, i) => (
-            <button
-              key={i}
-              role="tab"
-              onClick={() => setIdx(i)}
-              className="flex h-9 w-9 items-center justify-center"
-              aria-label={`Go to testimonial ${i + 1}`}
-              aria-selected={i === idx}
-            >
-              <span
-                className="block h-1.5 rounded-full transition-all duration-300"
-                style={{
-                  width: i === idx ? '1.5rem' : '0.375rem',
-                  backgroundColor: i === idx ? '#006CF7' : '#cbd5e1',
-                }}
-              />
-            </button>
-          ))}
-        </div>
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+            <div className="lg:max-w-xs">
+              <span className="eyebrow">Client voices</span>
+              <h2 id="testimonials-heading" className="mt-5 font-display text-3xl font-extrabold tracking-tight text-white">
+                What clients say after go-live
+              </h2>
+              <div className="mt-8 flex items-center gap-3" aria-label="Testimonial navigation">
+                <button
+                  onClick={prev}
+                  className="flex h-12 w-12 items-center justify-center rounded-full text-white ring-1 ring-white/15 transition-colors hover:bg-brand-600 hover:ring-brand-600"
+                  aria-label="Previous testimonial"
+                >
+                  <ArrowLeft size={18} />
+                </button>
+                <button
+                  onClick={next}
+                  className="flex h-12 w-12 items-center justify-center rounded-full text-white ring-1 ring-white/15 transition-colors hover:bg-brand-600 hover:ring-brand-600"
+                  aria-label="Next testimonial"
+                >
+                  <ArrowRight size={18} />
+                </button>
+                <span className="ml-2 font-display text-sm font-semibold tabular-nums text-white/40">
+                  {String(idx + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+                </span>
+              </div>
+            </div>
 
+            <div className="relative min-h-[16rem] flex-1" aria-live="polite">
+              <Quote size={56} className="absolute -left-2 -top-4 text-brand-600/30" aria-hidden />
+              {/* initial={false}: first quote renders fully visible on server and client alike (no hydration mismatch) */}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.figure
+                  key={t.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: reduced ? 0 : 0.35 }}
+                  className="relative"
+                >
+                  <blockquote>
+                    <p className="font-display text-xl font-medium leading-relaxed text-white/90 md:text-2xl">
+                      &ldquo;{t.quote}&rdquo;
+                    </p>
+                  </blockquote>
+                  <figcaption className="mt-8 flex items-center gap-4">
+                    <span
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-sm font-bold text-white"
+                      aria-hidden
+                    >
+                      {t.author.charAt(0)}
+                    </span>
+                    <span>
+                      <span className="block text-sm font-bold text-white">{t.author}</span>
+                      <span className="block text-sm text-white/50">
+                        {t.role} · {t.company}
+                        {t.country ? ` · ${t.country}` : ''}
+                      </span>
+                    </span>
+                  </figcaption>
+                </motion.figure>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

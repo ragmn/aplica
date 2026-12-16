@@ -21,9 +21,9 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
     <article
       className="group flex flex-col overflow-hidden"
       style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'rgb(var(--surface))',
         borderRadius: '3rem',        // island radius per Fluid Monolith spec
-        color: '#0f172a',
+        color: 'rgb(var(--slate-900))',
       }}
     >
       {/* Image — fills upper part */}
@@ -42,7 +42,7 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
         <div className="absolute left-5 bottom-5 flex items-center gap-2">
           <span
             className="rounded-full px-3 py-1 text-xs font-semibold text-white"
-            style={{ backgroundColor: '#006CF7', backdropFilter: 'blur(8px)' }}
+            style={{ backgroundColor: '#E11D2A', backdropFilter: 'blur(8px)' }}
           >
             {caseStudy.industry}
           </span>
@@ -59,7 +59,7 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
       <div className="flex flex-1 flex-col p-8">
 
         {/* Client name eyebrow */}
-        <p className="mb-2 text-xs font-bold uppercase tracking-widest" style={{ color: '#006CF7' }}>
+        <p className="mb-2 text-xs font-bold uppercase tracking-widest" style={{ color: '#E11D2A' }}>
           {caseStudy.client}
         </p>
 
@@ -72,14 +72,14 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
         {lead && (
           <div
             className="mb-5 rounded-2xl p-5"
-            style={{ backgroundColor: '#f8fafc' }}
+            style={{ backgroundColor: 'rgb(var(--surface-alt))' }}
           >
             <p
               className="font-display font-extrabold leading-none"
               style={{
                 fontSize: '3rem',
                 letterSpacing: '-0.03em',
-                backgroundImage: 'linear-gradient(135deg, #3b82f6 0%, #006CF7 100%)',
+                backgroundImage: 'linear-gradient(135deg, #EF3B44 0%, #E11D2A 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -97,8 +97,8 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
             {caseStudy.metrics.slice(1).map((m) => (
               <div
                 key={m.label}
-                className="rounded-xl px-3 py-2"
-                style={{ backgroundColor: '#f1f5f9' }}
+                className="rounded-xl border border-slate-200 px-3 py-2"
+                style={{ backgroundColor: 'rgb(var(--surface-alt))' }}
               >
                 <span className="text-sm font-bold text-slate-800">
                   {m.value}{m.suffix}
@@ -115,7 +115,7 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
             href={`/case-studies/${caseStudy.slug}`}
             aria-label={`Read the ${caseStudy.client} case study`}
             className="inline-flex items-center gap-2 text-sm font-semibold transition-all duration-200 hover:gap-3"
-            style={{ color: '#006CF7' }}
+            style={{ color: '#E11D2A' }}
           >
             Read the case study
             <ArrowUpRight size={15} aria-hidden />

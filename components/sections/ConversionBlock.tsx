@@ -20,6 +20,7 @@ interface ConversionBlockProps {
   office?: OfficeId
   /** Show "Not ready yet? Get the free cost guide" */
   showResources?: boolean
+  /** Kept for API compatibility; the block is always the dark red panel. */
   tone?: 'light' | 'tint'
 }
 
@@ -32,56 +33,61 @@ export function ConversionBlock({
   primaryHref = PRIMARY_CTA.href,
   office = 'uae',
   showResources = true,
-  tone = 'tint',
 }: ConversionBlockProps) {
   return (
     <section
-      className="section-padding"
-      style={{ background: tone === 'tint' ? '#f8faff' : '#ffffff' }}
+      className="section-padding bg-[#080809]"
       aria-labelledby={`${location}-cta-heading`}
       data-cta-location={`${location}_final`}
     >
-      <div className="container-xl max-w-3xl text-center">
-        <h2
-          id={`${location}-cta-heading`}
-          className="font-display font-extrabold text-slate-900"
-          style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', lineHeight: 1.1, letterSpacing: '-0.025em' }}
+      <div className="container-xl">
+        <div
+          className="relative overflow-hidden rounded-[2rem] px-6 py-16 text-center ring-1 ring-white/[0.08] md:px-16 md:py-20"
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 90% at 50% 120%, rgba(225,29,42,0.45), transparent 60%), linear-gradient(180deg, #111114, #0b0b0d)',
+          }}
         >
-          {heading}
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-500">{intro}</p>
+          <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
+          <div className="relative mx-auto max-w-3xl">
+            <h2 id={`${location}-cta-heading`} className="display-lg text-white">
+              {heading}
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/60">{intro}</p>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link href={primaryHref} className="btn-primary" data-cta={`${location}_final_primary`}>
-            {PRIMARY_CTA.label}
-            <ArrowRight size={14} aria-hidden />
-          </Link>
-          <a
-            href={whatsappLink(offices[office], whatsappMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost"
-            data-cta={`${location}_final_whatsapp`}
-          >
-            <WhatsAppIcon size={15} />
-            {SECONDARY_CTA_LABEL}
-          </a>
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link href={primaryHref} className="btn-primary px-8 py-4" data-cta={`${location}_final_primary`}>
+                {PRIMARY_CTA.label}
+                <ArrowRight size={15} aria-hidden />
+              </Link>
+              <a
+                href={whatsappLink(offices[office], whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost-dark px-8 py-4"
+                data-cta={`${location}_final_whatsapp`}
+              >
+                <WhatsAppIcon size={15} />
+                {SECONDARY_CTA_LABEL}
+              </a>
+            </div>
+
+            <p className="mt-5 text-xs text-white/40">{RESPONSE_PROMISE}</p>
+
+            {showResources && (
+              <p className="mt-6 text-sm text-white/50">
+                Not ready to talk yet?{' '}
+                <Link
+                  href={RESOURCES_HREF}
+                  className="font-semibold text-brand-400 hover:text-brand-300"
+                  data-cta={`${location}_final_resources`}
+                >
+                  Get the free cost guide
+                </Link>
+              </p>
+            )}
+          </div>
         </div>
-
-        <p className="mt-4 text-xs text-slate-400">{RESPONSE_PROMISE}</p>
-
-        {showResources && (
-          <p className="mt-6 text-sm text-slate-500">
-            Not ready to talk yet?{' '}
-            <Link
-              href={RESOURCES_HREF}
-              className="font-semibold text-blue-600 hover:underline"
-              data-cta={`${location}_final_resources`}
-            >
-              Get the free cost guide
-            </Link>
-          </p>
-        )}
       </div>
     </section>
   )

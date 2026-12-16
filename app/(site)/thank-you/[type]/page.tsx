@@ -79,11 +79,11 @@ export default async function ThankYouPage({ params }: PageProps) {
     <>
       <section
         className="relative overflow-hidden pt-28 pb-16"
-        style={{ background: 'linear-gradient(145deg, #f0f7ff 0%, #fafcff 55%, #f5f0ff 100%)' }}
+        style={{ background: 'var(--hero-bg)' }}
       >
         <div className="container-xl relative mx-auto max-w-2xl text-center">
-          <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100">
-            <CheckCircle2 size={28} className="text-emerald-600" aria-hidden />
+          <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/30">
+            <CheckCircle2 size={28} className="text-emerald-400" aria-hidden />
           </div>
           <span className="eyebrow">{copy.eyebrow}</span>
           <h1
@@ -100,7 +100,7 @@ export default async function ThankYouPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-surface">
         <div className="container-xl mx-auto max-w-4xl">
           <h2 className="text-center font-display text-2xl font-bold text-slate-900">What would you like to do next?</h2>
 

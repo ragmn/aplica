@@ -1,6 +1,24 @@
 import type { Config } from 'tailwindcss'
 import typography from '@tailwindcss/typography'
 
+/** A colour backed by an RGB-triplet CSS variable, so opacity modifiers work. */
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`
+
+/** Brand red, built around the logo red (#EE1C25). */
+const red = {
+  50:  '#fff1f2',
+  100: '#ffe1e2',
+  200: '#ffc7c9',
+  300: '#ffa0a4',
+  400: '#ff6b71',
+  500: '#f83b43',
+  600: '#e11d2a',
+  700: '#bd1420',
+  800: '#9c141e',
+  900: '#81161f',
+  950: '#46060b',
+}
+
 const config: Config = {
   darkMode: ['class'],
   content: [
@@ -14,53 +32,53 @@ const config: Config = {
         // Base
         background: 'var(--background)',
         foreground: 'var(--foreground)',
-        // Design system: light surfaces
+        // Theme-aware surfaces (light on campaign pages, dark under .theme-dark)
         surface: {
-          DEFAULT: '#ffffff',
-          bg:      '#ffffff',
-          alt:     '#f8faff',
+          DEFAULT: v('surface'),
+          bg:      v('surface'),
+          alt:     v('surface-alt'),
+          raised:  v('surface-raised'),
           container: {
-            lowest:  '#f0f5ff',
-            low:     '#f8faff',
-            DEFAULT: '#ffffff',
-            high:    '#eff6ff',
-            highest: '#dbeafe',
+            lowest:  v('surface-alt'),
+            low:     v('surface-alt'),
+            DEFAULT: v('surface'),
+            high:    v('tint'),
+            highest: v('tint-strong'),
           },
         },
-        // CTA "Pulse" blue — use only for primary actions
+        /** Black in light mode, white in dark mode — for hairlines and overlays. */
+        ink: v('ink'),
+        /** Fixed near-black scale that never inverts (header, hero, dark bands). */
+        night: {
+          600: '#26262b',
+          700: '#1c1c20',
+          800: '#151518',
+          850: '#101013',
+          900: '#0b0b0d',
+          950: '#070708',
+        },
+        // CTA red (logo red family) — primary actions
         cta: {
-          DEFAULT: '#006CF7',
-          light:   '#eff6ff',
-          mid:     '#bfdbfe',
-          dark:    '#004dbf',
+          DEFAULT: '#E11D2A',
+          light:   v('tint'),
+          mid:     v('tint-strong'),
+          dark:    '#BD1420',
         },
-        // Brand (blue — supporting UI elements)
-        brand: {
-          50:  '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-          950: '#172554',
-        },
-        // Neutral slate
+        // Brand red scale (fixed)
+        brand: red,
+        // Neutral slate: variable-driven so it inverts under .theme-dark
         slate: {
-          50:  '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
-          950: '#020617',
+          50:  v('slate-50'),
+          100: v('slate-100'),
+          200: v('slate-200'),
+          300: v('slate-300'),
+          400: v('slate-400'),
+          500: v('slate-500'),
+          600: v('slate-600'),
+          700: v('slate-700'),
+          800: v('slate-800'),
+          900: v('slate-900'),
+          950: v('slate-950'),
         },
         // Semantic
         card: 'var(--card)',
@@ -128,9 +146,13 @@ const config: Config = {
           from: { transform: 'translateX(0)' },
           to:   { transform: 'translateX(-50%)' },
         },
+        'spin-slow': {
+          from: { transform: 'rotate(0deg)' },
+          to:   { transform: 'rotate(360deg)' },
+        },
         'pulse-glow': {
-          '0%, 100%': { opacity: '1', boxShadow: '0 0 0 0 rgba(0,108,247,0)' },
-          '50%':       { opacity: '0.8', boxShadow: '0 0 32px 4px rgba(0,108,247,0.2)' },
+          '0%, 100%': { opacity: '1', boxShadow: '0 0 0 0 rgba(225,29,42,0)' },
+          '50%':       { opacity: '0.8', boxShadow: '0 0 32px 4px rgba(225,29,42,0.2)' },
         },
         shimmer: {
           from: { backgroundPosition: '0 0' },
@@ -152,7 +174,8 @@ const config: Config = {
       animation: {
         'fade-up':    'fade-up 0.6s ease-out both',
         'fade-in':    'fade-in 0.4s ease-out both',
-        marquee:      'marquee 35s linear infinite',
+        marquee:      'marquee 40s linear infinite',
+        'spin-slow':  'spin-slow 40s linear infinite',
         'pulse-glow': 'pulse-glow 2.5s ease-in-out infinite',
         shimmer:      'shimmer 2s linear infinite',
         'bounce-y':   'bounce-y 1.5s ease-in-out infinite',
@@ -163,19 +186,18 @@ const config: Config = {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic':  'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
         // Hero gradient (light blue tint)
-        'hero-light':
-          'linear-gradient(135deg, #f0f7ff 0%, #fafcff 60%, #f8f4ff 100%)',
+        'hero-light': 'var(--hero-bg)',
         // Soft blue radial for section accents
         'hero-glow':
-          'radial-gradient(ellipse 60% 40% at 70% 50%, rgba(0,108,247,0.08), transparent)',
+          'radial-gradient(ellipse 60% 40% at 70% 50%, rgba(225,29,42,0.08), transparent)',
         'card-glow':
-          'radial-gradient(ellipse 200% 100% at 50% 100%, rgba(0,108,247,0.05), transparent)',
+          'radial-gradient(ellipse 200% 100% at 50% 100%, rgba(225,29,42,0.05), transparent)',
         shimmer:
           'linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent)',
         'cta-gradient':
-          'linear-gradient(135deg, #6eaaff 0%, #006CF7 100%)',
+          'linear-gradient(135deg, #ff4d55 0%, #E11D2A 55%, #B3121C 100%)',
         'section-gradient':
-          'linear-gradient(180deg, #ffffff 0%, #f8faff 100%)',
+          'linear-gradient(180deg, rgb(var(--surface)) 0%, rgb(var(--surface-alt)) 100%)',
       },
       backdropBlur: {
         xs: '2px',
@@ -190,11 +212,11 @@ const config: Config = {
         // Ambient
         ambient:    '0 0 60px 0 rgba(0,0,0,0.04)',
         // CTA glow
-        cta:        '0 4px 20px rgba(0,108,247,0.28)',
-        'cta-hover':'0 8px 32px rgba(0,108,247,0.42)',
+        cta:        '0 4px 20px rgba(225,29,42,0.28)',
+        'cta-hover':'0 8px 32px rgba(225,29,42,0.42)',
         // Inner border (no 1px rule — use box-shadow)
-        'inner-border': 'inset 0 0 0 1px rgba(0,0,0,0.08)',
-        'inner-border-blue': 'inset 0 0 0 1.5px rgba(0,108,247,0.20)',
+        'inner-border': 'inset 0 0 0 1px rgb(var(--ink) / 0.08)',
+        'inner-border-blue': 'inset 0 0 0 1.5px rgba(225,29,42,0.20)',
       },
     },
   },

@@ -22,7 +22,7 @@ export function CampaignHero({ hero, form, assetId, ctx }: CampaignHeroProps) {
   return (
     <section
       className="relative overflow-hidden"
-      style={{ background: 'linear-gradient(145deg, #f0f7ff 0%, #fafcff 55%, #f5f0ff 100%)' }}
+      style={{ background: 'var(--hero-bg)' }}
       aria-labelledby="lp-hero-heading"
     >
       <div className="container-xl relative py-10 md:py-14 lg:py-20">

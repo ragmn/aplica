@@ -93,9 +93,10 @@ export function LeadMagnetForm({ assetId, assetTitle, formLocation, className }:
 
   const inputClass = (hasError: boolean) =>
     cn(
-      'w-full rounded-lg border bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none',
-      'transition-colors focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1 focus-visible:ring-offset-white',
-      hasError ? 'border-red-500' : 'border-slate-300',
+      'w-full rounded-xl border bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-white/30 outline-none',
+      '[&>option]:bg-[#111114] [&>option]:text-white',
+      'transition-colors hover:border-white/20 focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/60',
+      hasError ? 'border-brand-500' : 'border-white/10',
     )
   const idp = `lm-${assetId}`
 
@@ -126,7 +127,7 @@ export function LeadMagnetForm({ assetId, assetTitle, formLocation, className }:
             autoComplete="given-name"
             className={inputClass(!!errors.firstname)}
           />
-          {errors.firstname && <p className="mt-1 text-xs text-red-600">{errors.firstname.message}</p>}
+          {errors.firstname && <p className="mt-1 text-xs text-brand-400">{errors.firstname.message}</p>}
         </div>
 
         <div>
@@ -142,7 +143,7 @@ export function LeadMagnetForm({ assetId, assetTitle, formLocation, className }:
             inputMode="email"
             className={inputClass(!!errors.email)}
           />
-          {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>}
+          {errors.email && <p className="mt-1 text-xs text-brand-400">{errors.email.message}</p>}
         </div>
 
         <div>
@@ -157,7 +158,7 @@ export function LeadMagnetForm({ assetId, assetTitle, formLocation, className }:
             autoComplete="organization"
             className={inputClass(!!errors.company)}
           />
-          {errors.company && <p className="mt-1 text-xs text-red-600">{errors.company.message}</p>}
+          {errors.company && <p className="mt-1 text-xs text-brand-400">{errors.company.message}</p>}
         </div>
 
         <div>
@@ -177,18 +178,18 @@ export function LeadMagnetForm({ assetId, assetTitle, formLocation, className }:
               </option>
             ))}
           </select>
-          {errors.country && <p className="mt-1 text-xs text-red-600">{errors.country.message}</p>}
+          {errors.country && <p className="mt-1 text-xs text-brand-400">{errors.country.message}</p>}
         </div>
 
-        <label className="flex items-start gap-2 text-xs leading-relaxed text-slate-500">
-          <input type="checkbox" {...register('marketing')} className="mt-0.5 h-4 w-4 shrink-0 rounded accent-blue-600" />
+        <label className="flex items-start gap-2 text-xs leading-relaxed text-white/45">
+          <input type="checkbox" {...register('marketing')} className="mt-0.5 h-4 w-4 shrink-0 rounded accent-brand-600" />
           <span>{CONSENT_TEXT.marketing}</span>
         </label>
 
-        <TurnstileWidget onToken={setTurnstileToken} theme="light" resetKey={turnstileReset} />
+        <TurnstileWidget onToken={setTurnstileToken} theme="dark" resetKey={turnstileReset} />
 
         {serverError && (
-          <p role="alert" className="text-xs text-red-600">
+          <p role="alert" className="text-xs text-brand-400">
             {serverError}
           </p>
         )}
@@ -196,15 +197,15 @@ export function LeadMagnetForm({ assetId, assetTitle, formLocation, className }:
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-sm font-semibold text-white transition-all hover:bg-brand-500 disabled:opacity-60"
+          className="btn-primary w-full py-3 disabled:opacity-60"
         >
           {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
           {isSubmitting ? 'Sending…' : 'Get the free download'}
         </button>
 
-        <p className="text-center text-[11px] leading-relaxed text-slate-500">
+        <p className="text-center text-[11px] leading-relaxed text-white/40">
           {CONSENT_TEXT.processingLead}{' '}
-          <Link href="/privacy" className="underline hover:text-slate-700">
+          <Link href="/privacy" className="underline hover:text-white">
             Privacy Policy
           </Link>
           .

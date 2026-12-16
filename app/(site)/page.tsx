@@ -3,6 +3,7 @@ import { SITE_URL } from '@/data/company'
 import { HeroSection } from '@/components/sections/HeroSection'
 import { TrustBar } from '@/components/sections/TrustBar'
 import { ServicesGrid } from '@/components/sections/ServicesGrid'
+import { WhyAplicaSection } from '@/components/sections/WhyAplicaSection'
 import { CaseStudiesPreview } from '@/components/sections/CaseStudiesPreview'
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection'
 import { LeadMagnetsSection } from '@/components/sections/LeadMagnetsSection'
@@ -18,33 +19,35 @@ export const metadata: Metadata = {
 }
 
 /**
- * Homepage sections, one job each. Testimonials and the gated downloads were
- * restored at the owner's request (2026-12-11). Downloads submit through
+ * Homepage (Dec 2026 premium redesign, black + red). Six bands, one job each:
+ * hero (+ client strip), services, why Aplica, proof (case studies +
+ * testimonials), free guides, contact. Testimonials and the gated downloads
+ * were restored at the owner's request (2026-12-11). Downloads submit through
  * /api/lead to the HubSpot lead-magnet form, then deliver a signed file link.
  * FAQs live on /contact#faq.
  */
 export default function HomePage() {
   return (
     <>
-      {/* 1. Value proposition, primary CTA + WhatsApp, proof chips */}
+      {/* 1. Value proposition, primary CTA + WhatsApp, confirmed stats */}
       <HeroSection />
-
-      {/* 2. Client names + credentials */}
+      {/*    …continued: client names + credentials marquee */}
       <TrustBar />
 
-      {/* 3. Six core services + industry chips (#services) */}
+      {/* 2. Five service pillars + industry chips (#services) */}
       <ServicesGrid />
 
-      {/* 4. Case studies with results (#case-studies) */}
-      <CaseStudiesPreview />
+      {/* 3. Differentiators + how we work (#why) */}
+      <WhyAplicaSection />
 
-      {/* 5. Client testimonials carousel (#testimonials) */}
+      {/* 4. Proof: case studies (#case-studies) + testimonials (#testimonials) */}
+      <CaseStudiesPreview />
       <TestimonialsSection />
 
-      {/* 6. Gated guides: HubSpot lead-magnet form → signed download (#resources) */}
+      {/* 5. Gated guides: HubSpot lead-magnet form → signed download (#resources) */}
       <LeadMagnetsSection formLocation="home_resources" />
 
-      {/* 7. Contact form + direct lines (#contact) */}
+      {/* 6. Contact form + direct lines (#contact) */}
       <FinalCTASection />
     </>
   )
