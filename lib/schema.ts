@@ -4,6 +4,7 @@ import {
   offices,
   markets,
   credentials,
+  mapsLink,
   type Office,
   type OfficeId,
 } from '@/data/company'
@@ -116,6 +117,8 @@ export function localBusinessSchema(id: OfficeId) {
     telephone: o.phoneE164,
     email: o.email,
     address: postalAddress(o),
+    geo: { '@type': 'GeoCoordinates', latitude: o.geo.lat, longitude: o.geo.lng },
+    hasMap: mapsLink(o),
     ...(hours && { openingHoursSpecification: hours }),
     areaServed: countries(o.serves),
     parentOrganization: { '@id': ORG_ID },

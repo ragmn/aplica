@@ -1,14 +1,16 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Check } from 'lucide-react'
+import Image from 'next/image'
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { JsonLd } from '@/components/common/JsonLd'
 import { ConversionBlock } from '@/components/sections/ConversionBlock'
 import { breadcrumbSchema } from '@/lib/schema'
-import { offices, markets, stats, credentials, primaryOffice, whatsappLink, type OfficeId } from '@/data/company'
+import { offices, markets, stats, credentials, whatsappLink, mapsLink, technologyPartners, type OfficeId } from '@/data/company'
 import { PRIMARY_CTA, SECONDARY_CTA_LABEL } from '@/data/navigation'
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 import { PageHero } from '@/components/sections/PageHero'
 import { differentiators } from '@/data/services'
+import { GeoWhatsAppLink } from '@/components/common/GeoWhatsAppLink'
 
 export const metadata: Metadata = {
   title: 'About Us – Dynamics 365 Partner for the GCC and India',
@@ -82,16 +84,13 @@ export default function AboutPage() {
             {PRIMARY_CTA.label}
             <ArrowRight size={15} aria-hidden />
           </Link>
-          <a
-            href={whatsappLink(primaryOffice)}
-            target="_blank"
-            rel="noopener noreferrer"
+          <GeoWhatsAppLink
             className="btn-ghost-dark px-8 py-4"
             data-cta="about_hero_whatsapp"
           >
             <WhatsAppIcon size={15} />
             {SECONDARY_CTA_LABEL}
-          </a>
+          </GeoWhatsAppLink>
         </div>
 
         <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/[0.07] ring-1 ring-white/[0.07] sm:grid-cols-4">
@@ -168,8 +167,16 @@ export default function AboutPage() {
             {Object.values(offices).map((o) => (
               <div
                 key={o.id}
-                className="card-dark spotlight p-7"
+                className="card-dark spotlight overflow-hidden p-7"
               >
+                <iframe
+                  src={o.mapEmbedUrl}
+                  title={`Map of the Aplica ${o.locality} office`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="-mx-7 -mt-7 mb-6 block h-56 w-[calc(100%+3.5rem)] max-w-none border-0"
+                />
                 <p className="mb-3 text-2xl" aria-hidden>{flags[o.id]}</p>
                 <p className="mb-1 text-xs font-bold uppercase tracking-widest text-brand-500">{o.label}</p>
                 <p className="mb-1 font-bold text-slate-900">{o.legalName}</p>
@@ -193,6 +200,15 @@ export default function AboutPage() {
                     {o.email}
                   </a>
                   <p className="pt-1 text-xs text-slate-400">{o.hours}</p>
+                  <a
+                    href={mapsLink(o)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta={`about_directions_${o.id}`}
+                    className="inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-brand-400 hover:text-brand-300"
+                  >
+                    Get directions <ArrowUpRight size={14} aria-hidden />
+                  </a>
                 </div>
               </div>
             ))}
@@ -216,11 +232,25 @@ export default function AboutPage() {
       <section id="partners" className="section-padding section-alt">
         <div className="container-xl text-center">
           <span className="eyebrow">Technology partners</span>
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-4">
-            {/* OWNER-CONFIRM: partner list (from the live site's partners page) and logo permissions */}
-            {['Microsoft', 'Redington', 'Dynamics Mobile', 'ClearTax'].map((p) => (
-              <li key={p} className="card-dark px-7 py-5">
-                <span className="text-sm font-semibold text-slate-600">{p}</span>
+          <h2 className="display-lg mt-5 text-slate-900">Built with the partners behind your stack</h2>
+          <ul className="mx-auto mt-12 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {technologyPartners.map((p) => (
+              <li
+                key={p.name}
+                className="card-dark spotlight flex flex-col items-center px-6 pb-7 pt-8 text-center"
+              >
+                <div className="flex h-16 w-full items-center justify-center">
+                  <Image
+                    src={p.logo}
+                    alt={`${p.name} logo`}
+                    width={180}
+                    height={64}
+                    unoptimized
+                    className="max-h-12 w-auto max-w-[11rem] object-contain"
+                  />
+                </div>
+                <p className="mt-6 text-base font-bold text-white">{p.name}</p>
+                <p className="mt-1 text-sm leading-snug text-white/65">{p.role}</p>
               </li>
             ))}
           </ul>

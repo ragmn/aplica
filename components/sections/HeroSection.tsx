@@ -1,8 +1,9 @@
 import { ArrowRight } from 'lucide-react'
-import { credentials, primaryOffice, stats, whatsappLink } from '@/data/company'
+import { credentials, stats } from '@/data/company'
 import { PRIMARY_CTA, SECONDARY_CTA_LABEL } from '@/data/navigation'
 import { EcosystemGraphic } from './EcosystemGraphic'
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
+import { GeoWhatsAppLink } from '@/components/common/GeoWhatsAppLink'
 
 /**
  * Homepage hero. Server component: the headline, subhead and CTAs are visible
@@ -71,16 +72,14 @@ export function HeroSection() {
                 {PRIMARY_CTA.label}
                 <ArrowRight size={16} aria-hidden />
               </a>
-              <a
-                href={whatsappLink(primaryOffice, whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
+              <GeoWhatsAppLink
+                text={whatsappMessage}
                 className="btn-ghost-dark px-8 py-4 text-[0.9375rem]"
                 data-cta="hero_whatsapp"
               >
                 <WhatsAppIcon size={16} />
                 {SECONDARY_CTA_LABEL}
-              </a>
+              </GeoWhatsAppLink>
             </div>
           </div>
 

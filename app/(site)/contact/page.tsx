@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import { Mail, Phone, Clock, MapPin } from 'lucide-react'
+import { Mail, Phone, Clock, MapPin, ArrowUpRight, Briefcase, Info } from 'lucide-react'
 import { ContactForm } from '@/components/common/ContactForm'
 import { JsonLd } from '@/components/common/JsonLd'
 import { breadcrumbSchema, faqSchema, homepageFaqs, localBusinessSchema } from '@/lib/schema'
-import { offices, markets, whatsappLink, type OfficeId } from '@/data/company'
+import { company, offices, markets, whatsappLink, mapsLink, type OfficeId } from '@/data/company'
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 import { PageHero } from '@/components/sections/PageHero'
 
@@ -136,6 +136,15 @@ export default function ContactPage() {
                       >
                         <Phone size={11} aria-hidden /> {o.phoneDisplay}
                       </a>
+                      {o.altPhoneE164 && (
+                        <a
+                          href={`tel:${o.altPhoneE164}`}
+                          data-cta={`contact_call_${o.id}_alt`}
+                          className="flex items-center gap-2 text-xs text-slate-600 hover:text-white transition-colors"
+                        >
+                          <Phone size={11} aria-hidden /> {o.altPhoneDisplay}
+                        </a>
+                      )}
                       <a
                         href={whatsappLink(o, 'Hello Aplica, I would like to discuss a Dynamics 365 project.')}
                         target="_blank"
@@ -167,7 +176,74 @@ export default function ContactPage() {
                 </p>
               </div>
             </div>
+
+            {/* Other enquiries */}
+            <div className="card-dark p-7">
+              <h2 className="mb-4 text-sm font-bold text-slate-900">Other enquiries</h2>
+              <div className="space-y-2.5">
+                {[
+                  { label: 'Sales', email: company.primaryEmail, Icon: Mail },
+                  { label: 'Careers (send your CV)', email: company.careersEmail, Icon: Briefcase },
+                  { label: 'Everything else', email: company.infoEmail, Icon: Info },
+                ].map(({ label, email, Icon }) => (
+                  <a
+                    key={email}
+                    href={`mailto:${email}`}
+                    data-cta={`contact_email_${email.split('@')[0]}`}
+                    className="flex items-center justify-between gap-3 text-xs text-slate-600 transition-colors hover:text-white"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Icon size={11} aria-hidden /> {label}
+                    </span>
+                    <span className="font-medium">{email}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
           </aside>
+        </div>
+      </section>
+
+      {/* Office maps */}
+      <section id="locations" className="bg-[#080809] pb-24 md:pb-32">
+        <div className="container-xl">
+          <span className="eyebrow mb-4">Our offices</span>
+          <h2 className="display-lg mb-10 mt-5 text-white">Visit us in Dubai or Bengaluru</h2>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {Object.values(offices).map((o) => (
+              <div key={o.id} className="card-dark overflow-hidden p-0">
+                <iframe
+                  src={o.mapEmbedUrl}
+                  title={`Map of the Aplica ${o.locality} office`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="block h-72 w-full border-0 md:h-80"
+                />
+                <div className="flex flex-wrap items-start justify-between gap-4 p-6">
+                  <div>
+                    <p className="text-sm font-semibold text-white">
+                      <span aria-hidden>{flags[o.id]}</span> {o.label}
+                    </p>
+                    <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-500">
+                      {o.legalName}
+                      <br />
+                      {[o.street, o.locality, o.postalCode, o.countryName].filter(Boolean).join(', ')}
+                    </p>
+                  </div>
+                  <a
+                    href={mapsLink(o)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta={`contact_directions_${o.id}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-400 hover:text-brand-300"
+                  >
+                    Get directions <ArrowUpRight size={14} aria-hidden />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

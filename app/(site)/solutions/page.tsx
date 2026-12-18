@@ -12,7 +12,6 @@ import {
 } from '@/data/services'
 import { caseStudies } from '@/data/caseStudies'
 import { implementationSteps } from '@/data/content'
-import { primaryOffice, whatsappLink } from '@/data/company'
 import { PRIMARY_CTA, SECONDARY_CTA_LABEL } from '@/data/navigation'
 import { ProcessTimeline } from '@/components/common/ProcessTimeline'
 import { JsonLd } from '@/components/common/JsonLd'
@@ -21,6 +20,7 @@ import { ConversionBlock } from '@/components/sections/ConversionBlock'
 import { PageHero } from '@/components/sections/PageHero'
 import { serviceSchema, faqSchema, breadcrumbSchema, homepageFaqs } from '@/lib/schema'
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
+import { GeoWhatsAppLink } from '@/components/common/GeoWhatsAppLink'
 
 export const metadata: Metadata = {
   title: 'Dynamics 365 Services – ERP, CRM, Payroll, E-invoicing, Azure and AMC',
@@ -162,16 +162,14 @@ export default function SolutionsPage() {
             {PRIMARY_CTA.label}
             <ArrowRight size={15} aria-hidden />
           </Link>
-          <a
-            href={whatsappLink(primaryOffice, whatsappMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
+          <GeoWhatsAppLink
+            text={whatsappMessage}
             className="btn-ghost-dark px-8 py-4"
             data-cta="solutions_hero_whatsapp"
           >
             <WhatsAppIcon size={15} />
             {SECONDARY_CTA_LABEL}
-          </a>
+          </GeoWhatsAppLink>
         </div>
         <ul className="mt-12 flex flex-wrap gap-2" aria-label="Jump to a service area">
           {servicePillars.map((p, i) => (

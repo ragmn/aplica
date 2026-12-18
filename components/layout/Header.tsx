@@ -8,11 +8,12 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, Menu, X, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { navigation, PRIMARY_CTA, SECONDARY_CTA_LABEL } from '@/data/navigation'
-import { servicePillars, shortServiceName } from '@/data/services'
+import { servicePillars, shortServiceName, findService } from '@/data/services'
 import { NavItem } from '@/types'
-import { company, whatsappLink } from '@/data/company'
+import { company } from '@/data/company'
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
 import { ServiceIcon } from '@/components/sections/ServiceIcon'
+import { GeoWhatsAppLink } from '@/components/common/GeoWhatsAppLink'
 
 /**
  * Site header. The logo is the hero of the bar (owner request, Dec 2026):
@@ -99,17 +100,14 @@ export function Header() {
 
         {/* Desktop CTAs: WhatsApp (secondary) + one primary button */}
         <div className="hidden items-center gap-5 lg:flex">
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
+          <GeoWhatsAppLink
             className="flex items-center gap-1.5 text-sm font-semibold text-white/70 transition-colors hover:text-white"
             data-cta="header_whatsapp"
             aria-label="Chat with us on WhatsApp"
           >
             <WhatsAppIcon size={16} />
             WhatsApp
-          </a>
+          </GeoWhatsAppLink>
           <Link href={PRIMARY_CTA.href} className="btn-primary px-6 py-3 text-sm" data-cta="header_primary">
             {PRIMARY_CTA.label}
             <ArrowRight size={14} aria-hidden />
@@ -159,16 +157,13 @@ export function Header() {
                 <Link href={PRIMARY_CTA.href} className="btn-primary text-center text-sm" data-cta="mobile_primary">
                   {PRIMARY_CTA.label}
                 </Link>
-                <a
-                  href={whatsappLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <GeoWhatsAppLink
                   className="btn-ghost-dark"
                   data-cta="mobile_whatsapp"
                 >
                   <WhatsAppIcon size={15} />
                   {SECONDARY_CTA_LABEL}
-                </a>
+                </GeoWhatsAppLink>
               </div>
             </div>
           </motion.div>
@@ -259,7 +254,7 @@ function NavLink({
             role="menu"
           >
             <div
-              className="overflow-hidden rounded-3xl bg-[#0d0d10]/95 backdrop-blur-xl"
+              className="overflow-hidden rounded-3xl bg-[#09090b]"
               style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08), 0 30px 80px -20px rgba(0,0,0,0.8)' }}
             >
               {isMegaMenu ? (
@@ -271,7 +266,7 @@ function NavLink({
                       key={child.href + child.label}
                       href={child.href}
                       onClick={() => setActiveDropdown(null)}
-                      className="group/item flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-white/70 transition-colors hover:bg-white/5 hover:text-white"
+                      className="group/item flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-white/90 transition-colors hover:bg-white/[0.07] hover:text-white"
                       role="menuitem"
                     >
                       {child.label}
@@ -291,62 +286,133 @@ function NavLink({
   )
 }
 
-/** Services mega menu: one column per pillar (data/services.ts servicePillars). */
+/**
+ * Services mega menu: vertical pillar tabs on the left (hover, focus or click
+ * switches), the active pillar's services in the middle (70%) and the same
+ * "One Dynamics 365 partner" CTA on the right (30%) for every tab.
+ */
 function ServicesMegaMenu({ onNavigate }: { onNavigate: () => void }) {
+  const [activeId, setActiveId] = useState(servicePillars[0].id)
+  const active = servicePillars.find((p) => p.id === activeId) ?? servicePillars[0]
+
+  const onTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+    e.preventDefault()
+    const next = (index + (e.key === 'ArrowDown' ? 1 : -1) + servicePillars.length) % servicePillars.length
+    setActiveId(servicePillars[next].id)
+    document.getElementById(`mega-tab-${servicePillars[next].id}`)?.focus()
+  }
+
   return (
-    <div className="grid grid-cols-[1fr_1fr_1fr_1fr_1fr_17rem]">
-      {servicePillars.map((pillar) => (
-        <div key={pillar.id} className="border-r border-white/[0.06] p-5">
-          <div className="mb-4 flex items-center gap-2.5">
-            <ServiceIcon name={pillar.icon} size={16} className="h-8 w-8 rounded-xl" />
-            <p className="text-xs font-bold uppercase leading-tight tracking-wider text-white/50">{pillar.name}</p>
-          </div>
-          <ul className="space-y-0.5">
-            {pillar.serviceIds.map((id) => (
-              <li key={id}>
-                <Link
-                  href={`/solutions#${id}`}
-                  onClick={onNavigate}
-                  className="block rounded-lg px-2 py-2 text-sm font-medium leading-snug text-white/75 transition-colors hover:bg-white/5 hover:text-white"
-                  role="menuitem"
-                >
-                  {shortServiceName(id)}
-                </Link>
-              </li>
-            ))}
+    <div className="grid grid-cols-[18rem_1fr]">
+      <div
+        className="flex flex-col gap-1.5 bg-white/[0.03] p-4"
+        role="tablist"
+        aria-orientation="vertical"
+        aria-label="Service areas"
+        style={{ boxShadow: 'inset -1px 0 0 rgba(255,255,255,0.08)' }}
+      >
+        {servicePillars.map((pillar, i) => {
+          const selected = pillar.id === active.id
+          return (
+            <button
+              key={pillar.id}
+              id={`mega-tab-${pillar.id}`}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              aria-controls="mega-panel"
+              tabIndex={selected ? 0 : -1}
+              onMouseEnter={() => setActiveId(pillar.id)}
+              onFocus={() => setActiveId(pillar.id)}
+              onClick={() => setActiveId(pillar.id)}
+              onKeyDown={(e) => onTabKeyDown(e, i)}
+              className={cn(
+                'flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-semibold leading-snug transition-colors',
+                selected
+                  ? 'bg-gradient-to-r from-brand-600 to-brand-800 text-white shadow-lg shadow-brand-900/40'
+                  : 'text-white/85 ring-1 ring-inset ring-white/10 hover:bg-white/[0.06] hover:text-white',
+              )}
+            >
+              <ServiceIcon name={pillar.icon} size={16} className="h-8 w-8 shrink-0 rounded-xl" />
+              <span className="flex-1">{pillar.name}</span>
+              <ArrowRight size={14} aria-hidden className={cn('shrink-0', selected ? 'opacity-100' : 'opacity-0')} />
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="grid grid-cols-[7fr_3fr]">
+        <div
+          id="mega-panel"
+          role="tabpanel"
+          aria-labelledby={`mega-tab-${active.id}`}
+          className="p-7"
+        >
+          <p className="text-[13px] font-extrabold uppercase tracking-wider text-brand-400">{active.name}</p>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/75">{active.tagline}</p>
+          <ul className="mt-5 grid grid-cols-2 gap-1.5" style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)' }}>
+            {active.serviceIds.map((id) => {
+              const svc = findService(id)
+              const blurb = svc && ('oneLiner' in svc ? svc.oneLiner : svc.summary)
+              return (
+                <li key={id} className="pt-4">
+                  <Link
+                    href={`/solutions#${id}`}
+                    onClick={onNavigate}
+                    className="group/svc block rounded-xl p-3 transition-colors hover:bg-white/[0.07]"
+                    role="menuitem"
+                  >
+                    <span className="flex items-center gap-1.5 text-[15px] font-semibold text-white group-hover/svc:text-brand-300">
+                      {shortServiceName(id)}
+                      <ArrowRight
+                        size={13}
+                        aria-hidden
+                        className="-translate-x-1 opacity-0 transition-all group-hover/svc:translate-x-0 group-hover/svc:opacity-100"
+                      />
+                    </span>
+                    {blurb && <span className="mt-1 block text-[13px] leading-snug text-white/65">{blurb}</span>}
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
         </div>
-      ))}
-      <div
-        className="flex flex-col justify-between p-6"
-        style={{ background: 'radial-gradient(ellipse at 100% 0%, rgba(225,29,42,0.25), transparent 65%)' }}
-      >
-        <div>
-          <p className="font-display text-lg font-bold leading-snug text-white">
-            One Dynamics 365 partner, from licence to long-term support.
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-white/55">
-            In-house consultants in Dubai and Bengaluru. No subcontracting.
-          </p>
-        </div>
-        <div className="mt-6 flex flex-col gap-2">
-          <Link
-            href="/solutions"
-            onClick={onNavigate}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-brand-300"
-            role="menuitem"
-          >
-            All services <ArrowUpRight size={14} aria-hidden />
-          </Link>
-          <Link
-            href={PRIMARY_CTA.href}
-            onClick={onNavigate}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-400 hover:text-brand-300"
-            data-cta="nav_primary"
-            role="menuitem"
-          >
-            {PRIMARY_CTA.label} <ArrowRight size={14} aria-hidden />
-          </Link>
+
+        <div
+          className="flex flex-col justify-between p-6"
+          style={{
+            background: 'radial-gradient(ellipse at 100% 0%, rgba(225,29,42,0.25), transparent 65%)',
+            boxShadow: 'inset 1px 0 0 rgba(255,255,255,0.08)',
+          }}
+        >
+          <div>
+            <p className="font-display text-lg font-bold leading-snug text-white">
+              One Dynamics 365 partner, from licence to long-term support.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-white/75">
+              In-house consultants in Dubai and Bengaluru. No subcontracting.
+            </p>
+          </div>
+          <div className="mt-6 flex flex-col gap-2">
+            <Link
+              href="/solutions"
+              onClick={onNavigate}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-brand-300"
+              role="menuitem"
+            >
+              All services <ArrowUpRight size={14} aria-hidden />
+            </Link>
+            <Link
+              href={PRIMARY_CTA.href}
+              onClick={onNavigate}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-400 hover:text-brand-300"
+              data-cta="nav_primary"
+              role="menuitem"
+            >
+              {PRIMARY_CTA.label} <ArrowRight size={14} aria-hidden />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

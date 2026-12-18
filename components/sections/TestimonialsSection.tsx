@@ -59,7 +59,12 @@ export function TestimonialsSection() {
             </div>
 
             <div className="relative min-h-[16rem] flex-1" aria-live="polite">
-              <Quote size={56} className="absolute -left-2 -top-4 text-brand-600/30" aria-hidden />
+              <Quote
+                size={44}
+                strokeWidth={1.5}
+                className="mb-5 rotate-180 fill-brand-600/40 text-brand-500/70"
+                aria-hidden
+              />
               {/* initial={false}: first quote renders fully visible on server and client alike (no hydration mismatch) */}
               <AnimatePresence mode="wait" initial={false}>
                 <motion.figure
@@ -72,7 +77,7 @@ export function TestimonialsSection() {
                 >
                   <blockquote>
                     <p className="font-display text-xl font-medium leading-relaxed text-white/90 md:text-2xl">
-                      &ldquo;{t.quote}&rdquo;
+                      {t.quote}
                     </p>
                   </blockquote>
                   <figcaption className="mt-8 flex items-center gap-4">

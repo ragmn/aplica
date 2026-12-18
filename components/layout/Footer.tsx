@@ -6,6 +6,7 @@ import { servicePillars, shortServiceName } from '@/data/services'
 import { company, offices, credentials, whatsappLink } from '@/data/company'
 import { NewsletterForm } from '@/components/common/NewsletterForm'
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
+import { GeoWhatsAppLink } from '@/components/common/GeoWhatsAppLink'
 
 // Only claims we can evidence. The Solutions Partner designation is shown only
 // once verified in Partner Center (data/company.ts credentials).
@@ -79,9 +80,9 @@ export function Footer() {
               <a href={company.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Follow Aplica on Facebook" data-cta="footer_facebook" className={socialClass}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
               </a>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat with Aplica on WhatsApp" data-cta="footer_whatsapp_icon" className={socialClass}>
+              <GeoWhatsAppLink aria-label="Chat with Aplica on WhatsApp" data-cta="footer_whatsapp_icon" className={socialClass}>
                 <WhatsAppIcon size={15} />
-              </a>
+              </GeoWhatsAppLink>
               <a href={`mailto:${company.primaryEmail}`} aria-label="Email Aplica" data-cta="footer_email_icon" className={socialClass}>
                 <Mail size={15} aria-hidden />
               </a>

@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Script from 'next/script'
 import { ArrowRight, Layers, Building2, BookOpen, Briefcase, Phone, Mail } from 'lucide-react'
-import { company, primaryOffice, whatsappLink } from '@/data/company'
+import { company, primaryOffice } from '@/data/company'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
+import { GeoWhatsAppLink } from '@/components/common/GeoWhatsAppLink'
 
 export const metadata: Metadata = {
   title: 'Page not found',
@@ -41,10 +42,6 @@ const destinations = [
 ] as const
 
 export default function NotFound() {
-  const whatsappHref = whatsappLink(
-    primaryOffice,
-    'Hi Aplica, I could not find a page on your website. Can you help?'
-  )
 
   // Root not-found renders outside the (site) route group, so it brings its own chrome.
   return (
@@ -106,16 +103,14 @@ export default function NotFound() {
                 Contact our team
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
+              <GeoWhatsAppLink
+                text={'Hi Aplica, I could not find a page on your website. Can you help?'}
                 className="btn-ghost"
                 data-cta="404_whatsapp"
               >
                 <WhatsAppIcon size={16} />
                 WhatsApp us
-              </a>
+              </GeoWhatsAppLink>
             </div>
             <div className="mt-6 flex flex-col items-center justify-center gap-2 text-sm text-slate-500 sm:flex-row sm:gap-6">
               <a

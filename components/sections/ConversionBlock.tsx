@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { offices, whatsappLink, type OfficeId } from '@/data/company'
 import { PRIMARY_CTA, RESOURCES_HREF, RESPONSE_PROMISE, SECONDARY_CTA_LABEL } from '@/data/navigation'
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon'
+import { GeoWhatsAppLink } from '@/components/common/GeoWhatsAppLink'
 
 /**
  * End-of-page conversion block (marketing/content-strategy.md §3–4).
@@ -16,7 +17,7 @@ interface ConversionBlockProps {
   intro?: string
   /** Defaults to /contact#form */
   primaryHref?: string
-  /** WhatsApp desk (default: GCC) */
+  /** WhatsApp desk. Omit to follow the visitor's location (Middle East -> Dubai, else Bengaluru). */
   office?: OfficeId
   /** Show "Not ready yet? Get the free cost guide" */
   showResources?: boolean
@@ -31,7 +32,7 @@ export function ConversionBlock({
   heading = 'Planning a Dynamics 365 project?',
   intro = 'Talk to a senior consultant about scope, timeline and budget. No obligation.',
   primaryHref = PRIMARY_CTA.href,
-  office = 'uae',
+  office,
   showResources = true,
 }: ConversionBlockProps) {
   return (
@@ -60,16 +61,26 @@ export function ConversionBlock({
                 {PRIMARY_CTA.label}
                 <ArrowRight size={15} aria-hidden />
               </Link>
-              <a
-                href={whatsappLink(offices[office], whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
+              {office ? (
+                <a
+                  href={whatsappLink(offices[office], whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 className="btn-ghost-dark px-8 py-4"
                 data-cta={`${location}_final_whatsapp`}
               >
                 <WhatsAppIcon size={15} />
                 {SECONDARY_CTA_LABEL}
               </a>
+              ) : (
+                <GeoWhatsAppLink text={whatsappMessage}
+                className="btn-ghost-dark px-8 py-4"
+                data-cta={`${location}_final_whatsapp`}
+              >
+                <WhatsAppIcon size={15} />
+                {SECONDARY_CTA_LABEL}
+              </GeoWhatsAppLink>
+              )}
             </div>
 
             <p className="mt-5 text-xs text-white/40">{RESPONSE_PROMISE}</p>
