@@ -16,7 +16,7 @@ export function PainPoints({ id, tone, eyebrow, title, intro, items }: Props) {
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
         {items.map((it) => (
           <li key={it.title} className="surface-card flex flex-col gap-3 p-6">
-            <span className="sector-icon-bg !h-10 !w-10 text-cta">
+            <span className="sector-icon-bg !h-10 !w-10 text-brand-400">
               <CircleAlert size={18} aria-hidden />
             </span>
             <h3 className="font-display text-base font-bold text-slate-900">{it.title}</h3>

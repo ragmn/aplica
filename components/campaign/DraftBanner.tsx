@@ -13,7 +13,7 @@ export function DraftBanner({ slug, status, publicNote }: DraftBannerProps) {
   return (
     <aside
       role="status"
-      className="sticky top-0 z-50 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 bg-amber-400 px-4 py-2 text-center text-sm font-medium text-slate-900"
+      className="palette-fixed sticky top-0 z-50 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 bg-amber-400 px-4 py-2 text-center text-sm font-medium text-slate-900"
     >
       <span>
         Preview mode: you are viewing draft content (status: <strong>{status}</strong>).

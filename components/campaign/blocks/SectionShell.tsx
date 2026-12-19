@@ -22,7 +22,7 @@ export function SectionShell({ id, blockType, tone = 'light', eyebrow, title, in
       className={cn(
         'py-14 md:py-20',
         tone === 'alt' && 'section-alt',
-        dark && 'bg-[#131313]',
+        dark && 'section-dark',
         className
       )}
     >
@@ -31,7 +31,10 @@ export function SectionShell({ id, blockType, tone = 'light', eyebrow, title, in
           <div className="mb-10 max-w-3xl">
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}
             {title && (
-              <h2 className={cn('mt-3 font-display text-display-sm font-extrabold md:text-display-md', dark ? 'text-white' : 'text-slate-900')}>
+              // Template string, not cn(): tailwind-merge treats text-display-sm as a colour and drops it.
+              <h2
+                className={`mt-3 font-display text-display-sm font-extrabold md:text-display-md ${dark ? 'text-white' : 'text-slate-900'}`}
+              >
                 {title}
               </h2>
             )}

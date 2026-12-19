@@ -16,7 +16,13 @@ export function CtaBanner({ id, title, intro, primaryCta, secondaryCta, ctx }: P
   return (
     <section id={`lp-cta-${id}`} data-section="cta-banner" className="py-14 md:py-20">
       <div className="container-xl">
-        <div className="rounded-island bg-[#131313] px-6 py-12 text-center md:px-16 md:py-16">
+        <div
+          className="palette-fixed rounded-island px-6 py-12 text-center md:px-16 md:py-16"
+          style={{
+            background: 'radial-gradient(ellipse 80% 90% at 50% 0%, rgba(225,29,42,0.35), transparent 70%), #101013',
+            boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+          }}
+        >
           {title && <h2 className="mx-auto max-w-3xl font-display text-display-sm font-extrabold text-white md:text-display-md">{title}</h2>}
           {intro && <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300 md:text-lg">{intro}</p>}
           <div className="mt-8 flex flex-wrap justify-center gap-3">

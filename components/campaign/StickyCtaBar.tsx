@@ -33,7 +33,7 @@ export function StickyCtaBar({ formLabel, hasForm, meetingsUrl, whatsappHref, te
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-300 md:hidden ${hidden ? 'translate-y-full' : 'translate-y-0'}`}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0b0b0d]/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-300 md:hidden ${hidden ? 'translate-y-full' : 'translate-y-0'}`}
       aria-hidden={hidden}
     >
       <div className="flex items-center gap-2">
@@ -61,7 +61,7 @@ export function StickyCtaBar({ formLabel, hasForm, meetingsUrl, whatsappHref, te
         </a>
         <a
           href={telHref}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-night-900 text-white"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-inset ring-white/15"
           aria-label="Call us"
           data-cta="lp_call"
           data-cta-location="sticky"

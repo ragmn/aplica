@@ -53,7 +53,7 @@ export function PricingPackages({ id, tone, title, intro, packages, footnote, ct
                 <ul className="mt-5 space-y-2.5" role="list">
                   {p.features.map((f) => (
                     <li key={f} className="flex items-start gap-2.5 text-sm text-slate-700">
-                      <Check size={16} className="mt-0.5 shrink-0 text-cta" aria-hidden />
+                      <Check size={16} className="mt-0.5 shrink-0 text-brand-400" aria-hidden />
                       {f}
                     </li>
                   ))}

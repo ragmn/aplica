@@ -28,7 +28,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const TEL_RE = /^\+?[0-9 ()-]{7,20}$/
 
 const inputCls =
-  'w-full rounded-lg border bg-surface px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors focus:border-cta focus-visible:ring-2 focus-visible:ring-cta/40'
+  'w-full rounded-lg border bg-surface-alt px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors focus:border-cta focus-visible:ring-2 focus-visible:ring-cta/40'
 
 export function CampaignForm({
   config,
@@ -155,10 +155,10 @@ export function CampaignForm({
         </label>
       </div>
 
-      <TurnstileWidget onToken={setTurnstileToken} theme="light" resetKey={turnstileReset} />
+      <TurnstileWidget onToken={setTurnstileToken} theme="dark" resetKey={turnstileReset} />
 
       {serverError && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+        <p className="rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-300" role="alert">
           {serverError}
         </p>
       )}
@@ -183,7 +183,7 @@ export function CampaignForm({
       <p className="text-xs leading-relaxed text-slate-500">
         {config.consentText && <span className="mb-1 block">{config.consentText}</span>}
         {CONSENT_TEXT.processingLead}{' '}
-        <a href="/privacy" className="font-medium text-cta underline" target="_blank" rel="noopener">
+        <a href="/privacy" className="font-medium text-brand-400 underline" target="_blank" rel="noopener">
           Privacy Policy
         </a>
         .
@@ -247,7 +247,7 @@ function Field({
   const label = (
     <>
       {f.label}
-      {f.required && <span className="text-red-600"> *</span>}
+      {f.required && <span className="text-red-400"> *</span>}
     </>
   )
 
@@ -264,7 +264,7 @@ function Field({
           />
           <span>{label}</span>
         </label>
-        {error && <p id={`${id}-err`} className="mt-1 text-xs text-red-600">{error}</p>}
+        {error && <p id={`${id}-err`} className="mt-1 text-xs text-red-400">{error}</p>}
       </div>
     )
   }
@@ -313,7 +313,7 @@ function Field({
           {...register(f.name, rules)}
         />
       )}
-      {error && <p id={`${id}-err`} className="mt-1 text-xs text-red-600">{error}</p>}
+      {error && <p id={`${id}-err`} className="mt-1 text-xs text-red-400">{error}</p>}
     </div>
   )
 }

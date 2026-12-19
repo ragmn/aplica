@@ -22,7 +22,7 @@ export function StatsBlock({ id, title, items, footnote }: Props) {
           </div>
         ))}
       </dl>
-      {footnote && <p className="mt-8 text-center text-xs text-slate-500">{footnote}</p>}
+      {footnote && <p className="mt-8 text-center text-xs text-slate-400">{footnote}</p>}
     </SectionShell>
   )
 }

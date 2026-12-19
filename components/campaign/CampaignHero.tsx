@@ -25,6 +25,7 @@ export function CampaignHero({ hero, form, assetId, ctx }: CampaignHeroProps) {
       style={{ background: 'var(--hero-bg)' }}
       aria-labelledby="lp-hero-heading"
     >
+      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
       <div className="container-xl relative py-10 md:py-14 lg:py-20">
         <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <div className="flex flex-col items-start">
@@ -43,7 +44,7 @@ export function CampaignHero({ hero, form, assetId, ctx }: CampaignHeroProps) {
               <ul className="mt-6 space-y-3" role="list">
                 {hero.bullets.map((b) => (
                   <li key={b} className="flex items-start gap-3 text-sm text-slate-700 md:text-base">
-                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cta/10 text-cta">
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cta/20 text-brand-400">
                       <Check size={13} strokeWidth={3} aria-hidden />
                     </span>
                     <span>{b}</span>

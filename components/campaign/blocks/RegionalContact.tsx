@@ -33,7 +33,7 @@ export function RegionalContact({ id, tone, title, intro, office, whatsappText, 
           <div key={o.id} className="surface-card p-7">
             <h3 className="font-display text-lg font-bold text-slate-900">{o.label}</h3>
             <address className="mt-3 flex items-start gap-2.5 text-sm not-italic leading-relaxed text-slate-600">
-              <MapPin size={16} className="mt-0.5 shrink-0 text-cta" aria-hidden />
+              <MapPin size={16} className="mt-0.5 shrink-0 text-brand-400" aria-hidden />
               <span>
                 {[o.street, o.locality, o.region, o.postalCode, o.countryName].filter(Boolean).join(', ')}
               </span>

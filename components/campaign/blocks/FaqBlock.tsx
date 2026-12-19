@@ -14,7 +14,7 @@ export function FaqBlock({ id, tone, title, items }: Props) {
   if (!items.length) return null
   return (
     <SectionShell id={id} blockType="faq" tone={tone} title={title ?? 'Frequently asked questions'}>
-      <div className="max-w-3xl divide-y divide-slate-200 rounded-2xl bg-surface shadow-card">
+      <div className="max-w-3xl divide-y divide-slate-200 rounded-2xl bg-surface shadow-inner-border">
         {items.map((f) => (
           <details key={f.question} className="group px-6 py-5">
             <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">

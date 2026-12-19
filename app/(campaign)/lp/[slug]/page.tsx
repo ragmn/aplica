@@ -174,7 +174,7 @@ export default async function CampaignLandingPage({ params }: Props) {
 
       <CampaignHeader office={office} whatsappText={ctx.whatsappText} hasForm={ctx.hasForm} ctaLabel={formLabel} />
 
-      <main id="main" className={page.stickyCta ? 'pb-24 md:pb-0' : undefined}>
+      <main id="main">
         <CampaignHero hero={page.hero} form={page.form} assetId={page.offer?.assetId} ctx={ctx} />
 
         <SectionRenderer sections={page.sections} ctx={ctx} />

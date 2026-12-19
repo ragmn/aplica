@@ -5,8 +5,8 @@
 /*
  * ─── Theme tokens ────────────────────────────────────────────────────────────
  * Colours are RGB triplets so Tailwind opacity modifiers work
- * (tailwind.config.ts → v()). :root is the light palette (campaign pages);
- * .theme-dark (main site, app/(site)/layout.tsx) is the premium black + red
+ * (tailwind.config.ts → v()). :root is the light fallback palette;
+ * .theme-dark (main site and campaign layouts) is the premium black + red
  * palette. The slate scale inverts under .theme-dark so existing
  * text-slate-900 / bg-slate-50 utilities read correctly on black.
  * .palette-fixed restores the original light-mode values inside sections that
@@ -403,9 +403,10 @@
 }
 
 /* ─── Heading character reveal (GSAP SplitText, see HeadingReveal.tsx) ───── */
-/* Keep in sync with HEADING_SELECTOR. `split-pending` is set before first paint
+/* Campaign pages (.theme-campaign) do not load HeadingReveal, so never hide theirs.
+   Keep in sync with HEADING_SELECTOR. `split-pending` is set before first paint
    by the inline script in app/layout.tsx and removed once headings are split. */
-.split-pending :is(.theme-dark main h1, .theme-dark main h2, .theme-dark footer h2):not([data-split='off']) {
+.split-pending :is(.theme-dark:not(.theme-campaign) main h1, .theme-dark:not(.theme-campaign) main h2, .theme-dark:not(.theme-campaign) footer h2):not([data-split='off']) {
   visibility: hidden;
 }
 .split-pending .theme-dark main .prose-aplica h2 {

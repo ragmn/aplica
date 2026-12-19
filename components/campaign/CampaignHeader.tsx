@@ -13,11 +13,11 @@ interface CampaignHeaderProps {
 }
 
 /** Minimal LP header: logo (to home), regional phone + WhatsApp, one CTA. No site navigation.
- *  Dark bar (#131313) matches the main site header the logo is designed for. */
+ *  Black bar matches the main site header the logo is designed for. */
 export function CampaignHeader({ office, whatsappText, hasForm, ctaLabel = 'Get a call back' }: CampaignHeaderProps) {
   return (
-    <header className="sticky top-0 z-40 bg-[#131313]" style={{ boxShadow: 'inset 0 -1px 0 rgba(255,255,255,0.08)' }}>
-      <div className="container-xl flex h-16 items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 bg-[#080809]/95 backdrop-blur-xl" style={{ boxShadow: 'inset 0 -1px 0 rgba(255,255,255,0.08)' }}>
+      <div className="container-xl flex h-[4.5rem] items-center justify-between gap-4">
         <Link href="/" className="flex shrink-0 items-center" aria-label={`${company.brand} homepage`} data-cta="lp_logo" data-cta-location="header">
           <Image
             src={company.logoPath}
@@ -25,7 +25,7 @@ export function CampaignHeader({ office, whatsappText, hasForm, ctaLabel = 'Get 
             width={1486}
             height={567}
             priority
-            style={{ height: '1.75rem', width: 'auto' }}
+            style={{ height: '2.5rem', width: 'auto' }}
           />
         </Link>
 

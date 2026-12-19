@@ -12,7 +12,7 @@ import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvide
  * <body>, fonts, Organization JSON-LD and the analytics/consent layer.
  *
  * `.theme-dark` switches every token in globals.css to the black + red palette
- * for the whole main site. Campaign pages keep the light palette.
+ * for the whole main site. Campaign pages use it too, without the animations.
  */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (

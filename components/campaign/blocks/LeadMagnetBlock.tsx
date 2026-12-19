@@ -34,7 +34,7 @@ export function LeadMagnetBlock({ id, tone, title, intro, ctaLabel, leadMagnet, 
             className="h-48 w-auto rounded-xl object-contain shadow-card md:h-56"
           />
         ) : (
-          <span className="sector-icon-bg !h-16 !w-16 text-cta">
+          <span className="sector-icon-bg !h-16 !w-16 text-brand-400">
             <Download size={28} aria-hidden />
           </span>
         )}

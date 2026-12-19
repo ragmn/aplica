@@ -19,7 +19,7 @@ function Cell({ value }: { value: string }) {
   const v = value.trim().toLowerCase()
   if (YES.has(v))
     return (
-      <span className="inline-flex items-center text-emerald-600">
+      <span className="inline-flex items-center text-emerald-400">
         <Check size={18} strokeWidth={3} aria-hidden />
         <span className="sr-only">Yes</span>
       </span>
@@ -40,7 +40,7 @@ export function ComparisonTable({ id, tone, title, intro, columns, rows, footnot
   const head = Array.from({ length: width }, (_, i) => columns[i] ?? '')
   return (
     <SectionShell id={id} blockType="comparison" tone={tone} title={title} intro={intro}>
-      <div className="overflow-x-auto rounded-2xl bg-surface shadow-card">
+      <div className="overflow-x-auto rounded-2xl bg-surface shadow-inner-border">
         <table className="w-full min-w-[560px] border-collapse text-left text-sm">
           <thead>
             <tr className="bg-slate-50">
@@ -48,7 +48,7 @@ export function ComparisonTable({ id, tone, title, intro, columns, rows, footnot
                 <th
                   key={i}
                   scope="col"
-                  className={i === width - 1 ? 'px-5 py-4 font-display font-bold text-cta' : 'px-5 py-4 font-display font-bold text-slate-900'}
+                  className={i === width - 1 ? 'px-5 py-4 font-display font-bold text-brand-400' : 'px-5 py-4 font-display font-bold text-slate-900'}
                 >
                   {c}
                 </th>
